@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demander l’application · De Olho na Pele</title>
+<meta name="description" content="L’application SoLiz (patient, infirmerie et médecin) est gratuite et ne peut être utilisée que dans les services publics de santé. Le demandeur envoie">
+<style>:root{--bg:#fbfaf8;--fg:#1d1d1f;--mut:#6b6b70;--li:#e3e1dc;--az:#1f4e79;--az2:#2a6ba8;--ok:#1f6b3a;--no:#9c2b2b;--cx:#ffffff;--av:#fdf3e3;--avb:#c9a227;--cod:#f3f1ec}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15161a;--fg:#ececf0;--mut:#a0a0aa;--li:#2c2e35;--az:#7fb4e3;--az2:#9ac7ef;--ok:#6fd39a;--no:#ef9a9a;--cx:#1c1e24;--av:#2a2418;--avb:#c9a227;--cod:#23252c}}
+:root[data-theme="dark"]{--bg:#15161a;--fg:#ececf0;--mut:#a0a0aa;--li:#2c2e35;--az:#7fb4e3;--az2:#9ac7ef;--ok:#6fd39a;--no:#ef9a9a;--cx:#1c1e24;--av:#2a2418;--avb:#c9a227;--cod:#23252c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.w{max-width:860px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--li);padding:14px 0;margin-bottom:26px}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.marca{font-weight:600;font-size:14px;letter-spacing:.02em;color:var(--mut);text-decoration:none}
+h1{font-size:26px;line-height:1.25;margin:0 0 14px;letter-spacing:-.01em}
+h2{font-size:18px;margin:34px 0 10px}
+h3{font-size:15.5px;margin:22px 0 6px}
+p{margin:0 0 14px}
+.sub{color:var(--mut)}
+a{color:var(--az)}
+.cx{background:var(--cx);border:1px solid var(--li);border-radius:12px;padding:18px 20px;margin:18px 0}
+.aviso{background:var(--av);border-left:4px solid var(--avb);border-radius:0 8px 8px 0;padding:13px 15px;margin:20px 0;font-size:14.5px}
+.rot{font-size:12.5px;color:var(--mut);letter-spacing:.05em;text-transform:uppercase;margin:0 0 6px}
+code{background:var(--cod);border-radius:4px;padding:1px 5px;font-size:12.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all}
+pre{background:var(--cod);border:1px solid var(--li);border-radius:9px;padding:13px;overflow:auto;font-size:13px;line-height:1.55}
+pre code{background:none;padding:0;word-break:normal}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:12px 0 18px;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid var(--li);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-size:12.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.linha{position:relative;margin:22px 0 0;padding-left:26px;border-left:2px solid var(--li)}
+.ev{position:relative;margin:0 0 26px}
+.ev::before{content:"";position:absolute;left:-33px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--az);border:2px solid var(--bg)}
+.ev.nao::before{background:var(--bg);border:2px solid var(--no)}
+.ev .q{font-size:13px;color:var(--mut);font-weight:600;letter-spacing:.02em;margin:0 0 2px}
+.ev .t{font-weight:600;margin:0 0 4px}
+.ev .fala{border-left:3px solid var(--avb);padding:2px 0 2px 12px;margin:6px 0 6px;font-style:italic}
+.ev .reg{font-size:13.5px;color:var(--mut);margin:0}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--no);color:var(--no);border-radius:999px;padding:0 8px;margin-left:6px;vertical-align:2px}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin:16px 0}
+.fotos figure{margin:0;background:var(--cx);border:1px solid var(--li);border-radius:12px;overflow:hidden}
+.fotos img{width:100%;height:auto;display:block;background:var(--cod)}
+.fotos figcaption{padding:10px 13px 13px;font-size:14px}
+.fotos figcaption b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.m{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:1px 9px;margin-top:5px}
+.m.s{background:var(--ok);color:#fff}.m.n{background:var(--no);color:#fff}
+footer{border-top:1px solid var(--li);margin-top:44px;padding:22px 0 40px;font-size:13.5px;color:var(--mut)}
+@media(max-width:560px){h1{font-size:22px}}</style><style>label{display:block;font-weight:600;font-size:14.5px;margin:14px 0 4px}
+input,textarea,select{width:100%;font:inherit;font-size:15px;padding:9px 11px;border:1px solid var(--li);border-radius:8px;background:var(--bg);color:var(--fg)}
+textarea{min-height:80px}
+.btn{display:inline-block;margin-top:18px;background:#F5C400;color:#3a2e00;border:0;border-radius:999px;padding:11px 20px;font:700 15px inherit;cursor:pointer;text-decoration:none}
+.lang{font-size:13px;text-align:right}
+ul{padding-left:20px}li{margin:4px 0}.ok{color:var(--ok);font-weight:600}</style></head><body>
+<header><div class="w"><a class="marca" href="../../">De Olho na Pele · SoLiz</a><span class="lang"><a href="../en/">EN</a> · <a href="../">PT</a> · <b>FR</b></span></div></header>
+<main class="w">
+<h1>Demander l’application</h1>
+<p class="sub">L’application SoLiz (patient, infirmerie et médecin) est gratuite et ne peut être utilisée que dans les services publics de santé. Le demandeur envoie les informations de l’institution ; nous vérifions qu’il s’agit bien d’un service public, puis nous envoyons le code, le manuel et les conditions d’utilisation.</p>
+<div class="aviso">Il s’agit d’une application de recherche en cours de développement : ce n’est pas un dispositif médical, elle ne donne pas de diagnostic et n’a pas encore été utilisée avec des patients. Chaque service qui l’adopte doit la valider dans son propre contexte. Traduction française par Claude (Anthropic), non relue par un locuteur natif.</div>
+<h2>Qui peut la demander</h2><ul><li>Les secrétariats municipaux et régionaux de santé</li><li>Les unités et services publics de santé, et les consortiums publics de santé</li><li>Hors du Brésil : les services publics de santé dotés d’un enregistrement officiel</li></ul>
+<h2>Ce qu’il faut envoyer</h2><ul><li>Le nom de l’institution et son numéro d’enregistrement officiel (CNPJ au Brésil)</li><li>Le nom et la fonction du demandeur</li><li>Une adresse électronique institutionnelle</li><li>Une lettre officielle signée par le responsable, en pièce jointe</li><li>Le code CNES de l’unité, s’il existe (Brésil)</li></ul>
+<h2>Ce que nous vérifions avant l’envoi</h2><ul><li>Que l’enregistrement appartient à un organisme public (registre public)</li><li>Que l’adresse électronique appartient au domaine de l’institution</li><li>Que la lettre et le code CNES correspondent à l’institution</li><li>Hors du Brésil, l’enregistrement officiel du service de santé</li></ul>
+<h2>Ce que l’institution reçoit</h2><ul><li>Le code de l’application et le manuel</li><li>Un accord de cession d’usage, comme ceux conclus entre organismes publics : non exclusif, gratuit, de l’application en l’état ; uniquement dans les services publics, interdiction de la vendre ou de la céder à une entreprise privée ; les composants de tiers gardent leurs propres licences</li><li>Chaque service l’adapte à ses lois et à ses règles, la valide localement avec ses propres patients et répond de son usage</li><li>Les données des patients suivent la loi de protection des données du pays (au Brésil, la LGPD)</li></ul>
+<h2>Faire la demande</h2>
+<div class="cx"><p>Remplissez les champs et touchez le bouton : il ouvre votre messagerie avec la demande déjà rédigée. Joignez la lettre avant l’envoi. Rien de ce que vous tapez ici n’est enregistré sur ce site.</p><label for="f0">Institution</label><input id="f0" type="text"><label for="f1">Numéro d’enregistrement officiel</label><input id="f1" type="text"><label for="f2">Ville et région (ou pays)</label><input id="f2" type="text"><label for="f3">Nom du demandeur</label><input id="f3" type="text"><label for="f4">Fonction</label><input id="f4" type="text"><label for="f5">Adresse électronique institutionnelle</label><input id="f5" type="email"><label for="f6">Code CNES (le cas échéant)</label><input id="f6" type="text"><label for="f7">Service qui l’utilisera (facultatif)</label><textarea id="f7"></textarea>
+<a href="#" id="go" class="btn">Ouvrir le courriel avec la demande ▶</a>
+<p class="sub" style="margin-top:14px;font-size:14px">Vous préférez écrire directement ? Envoyez les mêmes informations à <a href="mailto:fabio@deolhonapele.com.br">fabio@deolhonapele.com.br</a>.</p></div>
+<p><a href="../../">Retour à la page d’accueil</a></p>
+</main><script>(function(){var N=["Institution", "Numéro d’enregistrement officiel", "Ville et région (ou pays)", "Nom du demandeur", "Fonction", "Adresse électronique institutionnelle", "Code CNES (le cas échéant)", "Service qui l’utilisera (facultatif)"];document.getElementById('go').addEventListener('click',function(e){e.preventDefault();var b="Je demande l’application SoLiz pour un service public de santé. Informations sur l’institution :"+"\n\n";for(var i=0;i<N.length;i++){var v=(document.getElementById('f'+i).value||'').trim();b+=N[i]+": "+v+"\n";}b+="\n"+"Pièce jointe : lettre signée par le responsable.";location.href="mailto:fabio@deolhonapele.com.br?subject="+encodeURIComponent("Demande de l’application SoLiz – service public")+"&body="+encodeURIComponent(b);});})();</script>
+<script data-goatcounter="https://deolhonapele.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
