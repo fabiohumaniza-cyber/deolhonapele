@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le moteur de règles · De Olho na Pele</title>
+<meta name="description" content="Fiche du moteur de règles SoLiz : ce qu’il est, la version livrée, les chiffres de chaque étude avec les dépôts, comment l’adapter et comment le demander.">
+<style>:root{--bg:#fbfaf8;--fg:#1d1d1f;--mut:#6b6b70;--li:#e3e1dc;--az:#1f4e79;--az2:#2a6ba8;--ok:#1f6b3a;--no:#9c2b2b;--cx:#ffffff;--av:#fdf3e3;--avb:#c9a227;--cod:#f3f1ec}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15161a;--fg:#ececf0;--mut:#a0a0aa;--li:#2c2e35;--az:#7fb4e3;--az2:#9ac7ef;--ok:#6fd39a;--no:#ef9a9a;--cx:#1c1e24;--av:#2a2418;--avb:#c9a227;--cod:#23252c}}
+:root[data-theme="dark"]{--bg:#15161a;--fg:#ececf0;--mut:#a0a0aa;--li:#2c2e35;--az:#7fb4e3;--az2:#9ac7ef;--ok:#6fd39a;--no:#ef9a9a;--cx:#1c1e24;--av:#2a2418;--avb:#c9a227;--cod:#23252c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.w{max-width:860px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--li);padding:14px 0;margin-bottom:26px}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.marca{font-weight:600;font-size:14px;letter-spacing:.02em;color:var(--mut);text-decoration:none}
+h1{font-size:26px;line-height:1.25;margin:0 0 14px;letter-spacing:-.01em}
+h2{font-size:18px;margin:34px 0 10px}
+h3{font-size:15.5px;margin:22px 0 6px}
+p{margin:0 0 14px}
+.sub{color:var(--mut)}
+a{color:var(--az)}
+.cx{background:var(--cx);border:1px solid var(--li);border-radius:12px;padding:18px 20px;margin:18px 0}
+.aviso{background:var(--av);border-left:4px solid var(--avb);border-radius:0 8px 8px 0;padding:13px 15px;margin:20px 0;font-size:14.5px}
+.rot{font-size:12.5px;color:var(--mut);letter-spacing:.05em;text-transform:uppercase;margin:0 0 6px}
+code{background:var(--cod);border-radius:4px;padding:1px 5px;font-size:12.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all}
+pre{background:var(--cod);border:1px solid var(--li);border-radius:9px;padding:13px;overflow:auto;font-size:13px;line-height:1.55}
+pre code{background:none;padding:0;word-break:normal}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:12px 0 18px;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid var(--li);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-size:12.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.linha{position:relative;margin:22px 0 0;padding-left:26px;border-left:2px solid var(--li)}
+.ev{position:relative;margin:0 0 26px}
+.ev::before{content:"";position:absolute;left:-33px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--az);border:2px solid var(--bg)}
+.ev.nao::before{background:var(--bg);border:2px solid var(--no)}
+.ev .q{font-size:13px;color:var(--mut);font-weight:600;letter-spacing:.02em;margin:0 0 2px}
+.ev .t{font-weight:600;margin:0 0 4px}
+.ev .fala{border-left:3px solid var(--avb);padding:2px 0 2px 12px;margin:6px 0 6px;font-style:italic}
+.ev .reg{font-size:13.5px;color:var(--mut);margin:0}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--no);color:var(--no);border-radius:999px;padding:0 8px;margin-left:6px;vertical-align:2px}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin:16px 0}
+.fotos figure{margin:0;background:var(--cx);border:1px solid var(--li);border-radius:12px;overflow:hidden}
+.fotos img{width:100%;height:auto;display:block;background:var(--cod)}
+.fotos figcaption{padding:10px 13px 13px;font-size:14px}
+.fotos figcaption b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.m{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:1px 9px;margin-top:5px}
+.m.s{background:var(--ok);color:#fff}.m.n{background:var(--no);color:#fff}
+footer{border-top:1px solid var(--li);margin-top:44px;padding:22px 0 40px;font-size:13.5px;color:var(--mut)}
+@media(max-width:560px){h1{font-size:22px}}</style><style>label{display:block;font-weight:600;font-size:14.5px;margin:14px 0 4px}
+input,textarea,select{width:100%;font:inherit;font-size:15px;padding:9px 11px;border:1px solid var(--li);border-radius:8px;background:var(--bg);color:var(--fg)}
+textarea{min-height:80px}
+.btn{display:inline-block;margin-top:18px;background:#F5C400;color:#3a2e00;border:0;border-radius:999px;padding:11px 20px;font:700 15px inherit;cursor:pointer;text-decoration:none}
+.lang{font-size:13px;text-align:right}
+ul{padding-left:20px}li{margin:4px 0}.ok{color:var(--ok);font-weight:600}</style><style>.ped{display:flex;gap:22px;align-items:flex-start;margin:22px 0 8px}
+.ped>img{width:120px;height:auto;flex:0 0 auto}
+.ped details{flex:1 1 auto;min-width:0}
+.ped summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 24px;background:#F5C400;color:#3a2e00;border-radius:999px;font-weight:700;font-size:16px}
+.ped summary::-webkit-details-marker{display:none}
+.ped summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-4px;transition:transform .2s}
+.ped details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.ped summary:focus-visible{outline:2px solid var(--az);outline-offset:3px}
+.ped .fecha,.ped details[open] .abre{display:none}.ped details[open] .fecha{display:inline}
+.ped .cx{margin-top:14px}
+@media(max-width:560px){.ped{flex-direction:column;align-items:center}.ped>img{width:96px}.ped details{width:100%;text-align:left}.ped summary{display:flex;justify-content:center}}</style><style>.hash{display:block;margin:8px 0 14px}.cta{text-align:center;margin:10px 0 4px}</style></head><body>
+<header><div class="w"><a class="marca" href="../../">De Olho na Pele · SoLiz</a><span class="lang"><a href="../">PT</a> · <a href="../en/">EN</a> · <b>FR</b></span></div></header>
+<main class="w">
+<h1>Le moteur de règles</h1>
+<p class="sub">Fiche technique de l’outil qui trace le contour de la lésion de peau, la mesure et refuse, avec le motif, quand il ne sait pas expliquer. Cette page réunit ce que contient le téléchargement et les chiffres de chaque étude, avec les dépôts pour les vérifier.</p>
+<div class="aviso">Outil de recherche : ce n’est pas un dispositif médical et il ne donne pas de diagnostic. Chaque institution qui l’adopte le valide dans sa propre réalité.</div>
+<h2>Ce que c’est</h2><ul><li>Des règles écrites par un infirmier en langage clinique, transformées en programme avec l’intelligence artificielle ; ce n’est pas un réseau de neurones.</li><li>Fonctionne sur un ordinateur ordinaire, hors ligne, sans entraînement sur des images tracées.</li><li>Donne le contour et la taille de la lésion, ou refuse et dit pourquoi ; la photo refusée passe à l’équipe infirmière ou au médecin.</li><li>Tout professionnel peut lire, modifier et ajouter des règles.</li></ul>
+<h2>La version livrée</h2><p>Paquet v2, scellé le 15 novembre 2026 à 21 h 55 (heure de Brasília). Empreinte SHA-256 du paquet, pour vérifier que l’on a reçu exactement le même :<code class="hash">6d8395ef4d833ddeaf96bded45c5d7d09ae724562d7510c27e118b4305715ba0</code>Enregistrement du lot sur lequel il a été testé pour la première fois : <a href="https://doi.org/10.5281/zenodo.24267497">10.5281/zenodo.24267497</a>.</p>
+<h2>Les chiffres, étude par étude</h2><table><thead><tr><th>Étude</th><th>Images</th><th>Résultat (Dice)</th><th>Comparaison</th><th>Dépôt</th></tr></thead><tbody><tr><td>Règle centrale v1.2, test aveugle unique (7 oct. 2026)</td><td>1 000 dermoscopies, ISIC 2018 (test)</td><td>médiane 0,882</td><td>—</td><td><a href="https://doi.org/10.5281/zenodo.23223876">10.5281/zenodo.23223876</a></td></tr><tr><td>Miniature de l’article : Otsu avec le juge de règles, plan déposé avant (26 nov. 2026)</td><td>326 dermoscopies IMA++, sans cadre</td><td>moyenne 0,689 ; médiane 0,781</td><td>U-Nets 0,760 et 0,885 ; Segment Anything 0,736 (moyenne)</td><td><a href="https://doi.org/10.5281/zenodo.24563509">10.5281/zenodo.24563509</a></td></tr><tr><td>Paquet v2 sur les mêmes photos, analyse a posteriori, hors plan (26 nov. 2026)</td><td>326 dermoscopies IMA++, sans cadre</td><td>médiane 0,854</td><td>U-Net 0,913 (médiane) ; différence −0,058 (IC 95 % −0,067 à −0,051), en faveur du réseau</td><td><a href="https://doi.org/10.5281/zenodo.24569539">10.5281/zenodo.24569539</a></td></tr></tbody></table>
+<p class="sub" style="font-size:14px">Dice : de 0 à 1, à quel point le contour recouvre le tracé de référence de la base, qui n’est pas toujours un étalon-or. Une photo refusée compte zéro. Les réseaux ont été devant dans ces tests ; ce que l’outil apporte, c’est de fonctionner sans entraînement, d’être lisible et de dire quand il refuse.</p>
+<h2>Les règles</h2><p>Chaque règle a une date, la phrase d’origine et ses chiffres. Les formules sont ouvertes à la lecture et à la vérification scientifique : <a href="../../formulas/">Le livre des formules</a>.</p>
+<h2>Ce que contient le paquet</h2><ul><li>Le code du moteur et du juge de règles</li><li>Le manuel d’utilisation et la façon d’écrire de nouvelles règles</li><li>La liste des empreintes SHA-256 de chaque fichier</li><li>Le contrat de cession d’usage, non exclusive et gratuite, pour usage public uniquement</li></ul>
+<h2>Comment l’adapter</h2><ul><li>Les règles peuvent être plus strictes ou plus souples, selon les besoins du service ou de l’étude.</li><li>Une institution peut utiliser le moteur seul, sans les plateformes de l’application.</li><li>Exemple : dans une étude de prévalence du cancer de la peau avec un million de photos, le moteur trace, mesure, refuse avec le motif ce qu’il ne sait pas expliquer et sépare ce qui va au médecin ; changer une règle change l’étude, sans rien réentraîner.</li></ul>
+<h2>Comment le demander</h2><div class="cx"><p>Gratuit pour les services publics de santé et les institutions publiques de recherche, après confirmation de l’institution. Les éditeurs et relecteurs de revue reçoivent le paquet complet, s’ils le demandent, par un lien exclusif à téléchargement unique.</p><p class="cta"><a class="btn" href="../../solicitar/fr/">Demander le moteur ▶</a></p></div>
+<div class="aviso" style="border-left-color:#9c2b2b"><strong>Demande de brevet.</strong> La carte en fausses couleurs utilisée par le moteur fait l’objet d’une demande de brevet de l’auteur déposée à l’INPI (Brésil). Le moteur est cédé gratuitement uniquement au secteur public, sur demande et confirmation. Tout autre usage, notamment commercial ou par une entreprise privée, exige l’autorisation écrite de l’auteur. <strong>Quiconque l’utilise hors de ces conditions pourra subir des conséquences juridiques à l’avenir :</strong> une fois le brevet accordé, la loi brésilienne permet de demander une indemnisation aussi pour l’usage fait depuis la publication de la demande (loi 9.279/1996, art. 44).</div>
+<p><a href="../../">Retour à la page d’accueil</a></p>
+</main>
+<script data-goatcounter="https://deolhonapele.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
