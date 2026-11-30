@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Glossário · De Olho na Pele</title>
+<meta name="description" content="Step by step and numbers of the rule judge, Otsu's method and the false-colour map used in the 343-photo test.">
+<style>:root{--bg:#fbfaf8;--fg:#1d1d1f;--mut:#6b6b70;--li:#e3e1dc;--az:#1f4e79;--az2:#2a6ba8;--ok:#1f6b3a;--no:#9c2b2b;--cx:#ffffff;--av:#fdf3e3;--avb:#c9a227;--cod:#f3f1ec}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15161a;--fg:#ececf0;--mut:#a0a0aa;--li:#2c2e35;--az:#7fb4e3;--az2:#9ac7ef;--ok:#6fd39a;--no:#ef9a9a;--cx:#1c1e24;--av:#2a2418;--avb:#c9a227;--cod:#23252c}}
+:root[data-theme="dark"]{--bg:#15161a;--fg:#ececf0;--mut:#a0a0aa;--li:#2c2e35;--az:#7fb4e3;--az2:#9ac7ef;--ok:#6fd39a;--no:#ef9a9a;--cx:#1c1e24;--av:#2a2418;--avb:#c9a227;--cod:#23252c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.w{max-width:860px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--li);padding:14px 0;margin-bottom:26px}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.marca{font-weight:600;font-size:14px;letter-spacing:.02em;color:var(--mut);text-decoration:none}
+h1{font-size:26px;line-height:1.25;margin:0 0 14px;letter-spacing:-.01em}
+h2{font-size:18px;margin:34px 0 10px}
+h3{font-size:15.5px;margin:22px 0 6px}
+p{margin:0 0 14px}
+.sub{color:var(--mut)}
+a{color:var(--az)}
+.cx{background:var(--cx);border:1px solid var(--li);border-radius:12px;padding:18px 20px;margin:18px 0}
+.aviso{background:var(--av);border-left:4px solid var(--avb);border-radius:0 8px 8px 0;padding:13px 15px;margin:20px 0;font-size:14.5px}
+.rot{font-size:12.5px;color:var(--mut);letter-spacing:.05em;text-transform:uppercase;margin:0 0 6px}
+code{background:var(--cod);border-radius:4px;padding:1px 5px;font-size:12.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all}
+pre{background:var(--cod);border:1px solid var(--li);border-radius:9px;padding:13px;overflow:auto;font-size:13px;line-height:1.55}
+pre code{background:none;padding:0;word-break:normal}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:12px 0 18px;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid var(--li);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-size:12.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.linha{position:relative;margin:22px 0 0;padding-left:26px;border-left:2px solid var(--li)}
+.ev{position:relative;margin:0 0 26px}
+.ev::before{content:"";position:absolute;left:-33px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--az);border:2px solid var(--bg)}
+.ev.nao::before{background:var(--bg);border:2px solid var(--no)}
+.ev .q{font-size:13px;color:var(--mut);font-weight:600;letter-spacing:.02em;margin:0 0 2px}
+.ev .t{font-weight:600;margin:0 0 4px}
+.ev .fala{border-left:3px solid var(--avb);padding:2px 0 2px 12px;margin:6px 0 6px;font-style:italic}
+.ev .reg{font-size:13.5px;color:var(--mut);margin:0}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--no);color:var(--no);border-radius:999px;padding:0 8px;margin-left:6px;vertical-align:2px}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin:16px 0}
+.fotos figure{margin:0;background:var(--cx);border:1px solid var(--li);border-radius:12px;overflow:hidden}
+.fotos img{width:100%;height:auto;display:block;background:var(--cod)}
+.fotos figcaption{padding:10px 13px 13px;font-size:14px}
+.fotos figcaption b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.m{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:1px 9px;margin-top:5px}
+.m.s{background:var(--ok);color:#fff}.m.n{background:var(--no);color:#fff}
+footer{border-top:1px solid var(--li);margin-top:44px;padding:22px 0 40px;font-size:13.5px;color:var(--mut)}
+@media(max-width:560px){h1{font-size:22px}}</style><style>dl.gl dt{margin-top:16px;font-size:16px}dl.gl dd{margin:4px 0 0 0}</style>
+</head><body><div style="font-size:13px;text-align:right;max-width:860px;margin:6px auto 0;padding:0 16px"><a href="../">EN</a> · <b>PT</b> · <a href="../fr/">FR</a></div>
+<header><div class="w"><a class="marca" href="../../">De Olho na Pele · SoLiz</a><a href="../../" style="font-size:14px">← página inicial</a></div></header>
+<main class="w"><p class="rot">O livro do alquimista · glossário</p><h1>Glossário</h1><p class="sub">As palavras usadas no artigo "O alquimista em <i>A exceção e a regra</i>", em linguagem simples, para quem não trabalha com inteligência artificial nem com análise de imagem. O mesmo glossário está no Material de apoio S2.</p>
+<div class="cx"><dl class="gl">
+<dt><b>Motor de regras (ferramenta de regras)</b></dt><dd>Programa que decide seguindo regras escritas, do tipo &quot;se acontece isto, faça aquilo&quot;, como um protocolo. Cada regra pode ser lida e conferida.</dd>
+<dt><b>Regra</b></dt><dd>Uma frase que diz ao programa o que fazer num caso; aqui, quase todas nasceram do que o autor via nas fotos.</dd>
+<dt><b>Juiz</b></dt><dd>O conjunto de regras que olha o contorno entregue e decide se aceita ou recusa, sem ver a resposta certa.</dd>
+<dt><b>Recusa</b></dt><dd>Quando o juiz decide não entregar o contorno e diz o motivo (&quot;encosta na borda da foto&quot;, &quot;é um pontinho&quot;).</dd>
+<dt><b>Rodada</b></dt><dd>Cada tentativa, em ordem fixa, com uma solução diferente; a foto recusada numa rodada passa à seguinte.</dd>
+<dt><b>Erro calado</b></dt><dd>Contorno errado entregue como se estivesse certo, sem nenhum aviso.</dd>
+<dt><b>Auditoria</b></dt><dd>Uma pessoa olha as fotos que ficaram sem contorno.</dd>
+<dt><b>Rede neural (caixa-preta)</b></dt><dd>Programa que aprende sozinho a partir de milhares de exemplos; acerta muito, mas não diz por que decidiu e não avisa quando erra.</dd>
+<dt><b>U-Net</b></dt><dd>Um tipo de rede neural muito usado para traçar contornos em imagens médicas.</dd>
+<dt><b>Segment Anything (SAM)</b></dt><dd>Uma rede neural geral, feita para recortar objetos em qualquer foto a partir de um clique ou de uma caixa.</dd>
+<dt><b>Limiar de Otsu</b></dt><dd>Método clássico, de 1979, que separa a imagem em parte clara e parte escura; não aprende nada.</dd>
+<dt><b>K-médias</b></dt><dd>Outro método clássico, que agrupa os pontos da imagem por cor.</dd>
+<dt><b>Falsa cor</b></dt><dd>Ferramenta do autor que troca as cores naturais da foto por um mapa de cores artificiais, aplicado junto com os tons de cinza, para que a lesão e a passagem para a pele apareçam melhor do que a olho nu; não cria nada que não esteja na foto e, sozinha, não traça o contorno. É objeto de pedido de patente do autor.</dd>
+<dt><b>Pixel</b></dt><dd>O menor ponto de uma foto digital; cada pixel tem uma cor, e a foto é uma grade com milhões deles. Medir em pixels é contar esses pontos.</dd>
+<dt><b>Tons de cinza</b></dt><dd>A foto vista sem cor, só do preto ao branco; mostra melhor onde a imagem fica mais clara ou mais escura.</dd>
+<dt><b>Dermatoscopia</b></dt><dd>Foto da pele feita com uma lente de aumento e luz própria, que mostra detalhes que o olho não vê.</dd>
+<dt><b>Traçado de referência</b></dt><dd>O contorno da lesão feito à mão (ou com ajuda de programa) por anotadores do banco de imagens. Não é um padrão ouro: duas pessoas traçam a mesma lesão de modos diferentes.</dd>
+<dt><b>Anotador &quot;expert&quot; e &quot;novice&quot;</b></dt><dd>Os nomes que o banco IMA++ dá aos que traçaram; o banco não diz se são médicos.</dd>
+<dt><b>Dice</b></dt><dd>Número de 0 a 1 que mede quanto dois contornos se sobrepõem: 1 é igual, 0 é nada em comum.</dd>
+<dt><b>Média e mediana</b></dt><dd>A média soma e divide; a mediana é o valor do meio quando se põem todos em ordem e sofre menos com casos extremos.</dd>
+<dt><b>IC 95% (intervalo de confiança)</b></dt><dd>A faixa em que o valor verdadeiro provavelmente está; se a faixa de uma diferença inclui o zero, não dá para dizer quem ganhou.</dd>
+<dt><b>Quadro</b></dt><dd>Quando a lesão passa da borda da foto ou do campo iluminado: parte dela ficou fora da imagem.</dd>
+<dt><b>Pré-registro</b></dt><dd>Escrever e depositar o plano e as previsões antes de rodar o teste, para não ajustar depois de ver o resultado.</dd>
+<dt><b>Resumo criptográfico (SHA-256)</b></dt><dd>Uma &quot;impressão digital&quot; do arquivo: se uma vírgula mudar, o número muda, o que prova que o arquivo não foi mexido.</dd>
+<dt><b>Análise posterior</b></dt><dd>Conta decidida depois de ver o resultado principal; vale como pista, não como prova.</dd>
+<dt><b>Mutirão</b></dt><dd>Dia em que a equipe reúne, num mesmo lugar, a avaliação, os exames e o procedimento de muitos pacientes da fila.</dd>
+<dt><b>Faixa branca</b></dt><dd>Caso em que nada indica algo que precise do médico; a enfermagem resolve no posto.</dd>
+<dt><b>Pescaria</b></dt><dd>O jeito de o caso chegar ao médico: ele aperta &quot;novo paciente&quot; e recebe o próximo caso da fila, sem escolher.</dd>
+<dt><b>Apoio (Método Paideia)</b></dt><dd>Papel de quem faz a ponte entre gestão, trabalhadores e usuários; aqui, a enfermagem.</dd>
+</dl></div><p class="sub">Veja também: <a href="../../historico/pt/">histórico de desenvolvimento</a> · <a href="../../painel-juiz/">painel do juiz de regras</a> · <a href="../../auditoria-343/pt/">auditoria das fotos sem contorno</a> · <a href="../../plataforma/">a plataforma em três telas</a></p></main></body></html>

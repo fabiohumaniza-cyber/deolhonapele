@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Glossaire · De Olho na Pele</title>
+<meta name="description" content="Step by step and numbers of the rule judge, Otsu's method and the false-colour map used in the 343-photo test.">
+<style>:root{--bg:#fbfaf8;--fg:#1d1d1f;--mut:#6b6b70;--li:#e3e1dc;--az:#1f4e79;--az2:#2a6ba8;--ok:#1f6b3a;--no:#9c2b2b;--cx:#ffffff;--av:#fdf3e3;--avb:#c9a227;--cod:#f3f1ec}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15161a;--fg:#ececf0;--mut:#a0a0aa;--li:#2c2e35;--az:#7fb4e3;--az2:#9ac7ef;--ok:#6fd39a;--no:#ef9a9a;--cx:#1c1e24;--av:#2a2418;--avb:#c9a227;--cod:#23252c}}
+:root[data-theme="dark"]{--bg:#15161a;--fg:#ececf0;--mut:#a0a0aa;--li:#2c2e35;--az:#7fb4e3;--az2:#9ac7ef;--ok:#6fd39a;--no:#ef9a9a;--cx:#1c1e24;--av:#2a2418;--avb:#c9a227;--cod:#23252c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.w{max-width:860px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--li);padding:14px 0;margin-bottom:26px}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.marca{font-weight:600;font-size:14px;letter-spacing:.02em;color:var(--mut);text-decoration:none}
+h1{font-size:26px;line-height:1.25;margin:0 0 14px;letter-spacing:-.01em}
+h2{font-size:18px;margin:34px 0 10px}
+h3{font-size:15.5px;margin:22px 0 6px}
+p{margin:0 0 14px}
+.sub{color:var(--mut)}
+a{color:var(--az)}
+.cx{background:var(--cx);border:1px solid var(--li);border-radius:12px;padding:18px 20px;margin:18px 0}
+.aviso{background:var(--av);border-left:4px solid var(--avb);border-radius:0 8px 8px 0;padding:13px 15px;margin:20px 0;font-size:14.5px}
+.rot{font-size:12.5px;color:var(--mut);letter-spacing:.05em;text-transform:uppercase;margin:0 0 6px}
+code{background:var(--cod);border-radius:4px;padding:1px 5px;font-size:12.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all}
+pre{background:var(--cod);border:1px solid var(--li);border-radius:9px;padding:13px;overflow:auto;font-size:13px;line-height:1.55}
+pre code{background:none;padding:0;word-break:normal}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:12px 0 18px;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid var(--li);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-size:12.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.linha{position:relative;margin:22px 0 0;padding-left:26px;border-left:2px solid var(--li)}
+.ev{position:relative;margin:0 0 26px}
+.ev::before{content:"";position:absolute;left:-33px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--az);border:2px solid var(--bg)}
+.ev.nao::before{background:var(--bg);border:2px solid var(--no)}
+.ev .q{font-size:13px;color:var(--mut);font-weight:600;letter-spacing:.02em;margin:0 0 2px}
+.ev .t{font-weight:600;margin:0 0 4px}
+.ev .fala{border-left:3px solid var(--avb);padding:2px 0 2px 12px;margin:6px 0 6px;font-style:italic}
+.ev .reg{font-size:13.5px;color:var(--mut);margin:0}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--no);color:var(--no);border-radius:999px;padding:0 8px;margin-left:6px;vertical-align:2px}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin:16px 0}
+.fotos figure{margin:0;background:var(--cx);border:1px solid var(--li);border-radius:12px;overflow:hidden}
+.fotos img{width:100%;height:auto;display:block;background:var(--cod)}
+.fotos figcaption{padding:10px 13px 13px;font-size:14px}
+.fotos figcaption b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.m{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:1px 9px;margin-top:5px}
+.m.s{background:var(--ok);color:#fff}.m.n{background:var(--no);color:#fff}
+footer{border-top:1px solid var(--li);margin-top:44px;padding:22px 0 40px;font-size:13.5px;color:var(--mut)}
+@media(max-width:560px){h1{font-size:22px}}</style><style>dl.gl dt{margin-top:16px;font-size:16px}dl.gl dd{margin:4px 0 0 0}</style>
+</head><body><div style="font-size:13px;text-align:right;max-width:860px;margin:6px auto 0;padding:0 16px"><a href="../">EN</a> · <a href="../pt/">PT</a> · <b>FR</b></div>
+<header><div class="w"><a class="marca" href="../../">De Olho na Pele · SoLiz</a><a href="../../" style="font-size:14px">← page d’accueil</a></div></header>
+<main class="w"><p class="rot">Le livre de l’alchimiste · glossaire</p><h1>Glossaire</h1><p class="sub">Les mots utilisés dans l’article « L’alchimiste dans <i>L’Exception et la Règle</i> », en langage simple, pour les lecteurs qui ne travaillent ni avec l’intelligence artificielle ni avec l’analyse d’images. Le même glossaire figure dans les Informations complémentaires S2.</p>
+<div class="cx"><dl class="gl">
+<dt><b>Moteur de règles (outil à règles)</b></dt><dd>Programme qui décide en suivant des règles écrites, du type « si ceci arrive, faites cela », comme un protocole. Chaque règle peut être lue et vérifiée.</dd>
+<dt><b>Règle</b></dt><dd>Une phrase qui dit au programme quoi faire dans un cas ; ici, presque toutes sont nées de ce que l’auteur voyait sur les photos.</dd>
+<dt><b>Juge</b></dt><dd>L’ensemble de règles qui regarde le contour livré et décide de l’accepter ou de le refuser, sans voir la bonne réponse.</dd>
+<dt><b>Refus</b></dt><dd>Quand le juge décide de ne pas livrer le contour et en donne la raison (« touche le bord de la photo », « c’est un petit point »).</dd>
+<dt><b>Tour</b></dt><dd>Chaque tentative, dans un ordre fixe, avec une solution différente ; la photo refusée à un tour passe au suivant.</dd>
+<dt><b>Erreur silencieuse</b></dt><dd>Contour faux livré comme s’il était juste, sans aucun avertissement.</dd>
+<dt><b>Audit</b></dt><dd>Une personne regarde les photos restées sans contour.</dd>
+<dt><b>Réseau de neurones (boîte noire)</b></dt><dd>Programme qui apprend seul à partir de milliers d’exemples ; il a souvent raison, mais ne dit pas pourquoi il a décidé et ne prévient pas quand il se trompe.</dd>
+<dt><b>U-Net</b></dt><dd>Un type de réseau de neurones très utilisé pour tracer des contours dans les images médicales.</dd>
+<dt><b>Segment Anything (SAM)</b></dt><dd>Un réseau de neurones général, conçu pour découper des objets dans n’importe quelle photo à partir d’un clic ou d’une boîte.</dd>
+<dt><b>Seuil d’Otsu</b></dt><dd>Méthode classique, de 1979, qui sépare l’image en une partie claire et une partie sombre ; elle n’apprend rien.</dd>
+<dt><b>K-moyennes</b></dt><dd>Une autre méthode classique, qui regroupe les points de l’image par couleur.</dd>
+<dt><b>Fausse couleur</b></dt><dd>Outil de l’auteur qui remplace les couleurs naturelles de la photo par une carte de couleurs artificielles, appliquée avec les niveaux de gris, pour que la lésion et le passage vers la peau apparaissent mieux qu’à l’œil nu ; il ne crée rien qui ne soit sur la photo et, seul, ne trace pas le contour. Il fait l’objet d’une demande de brevet de l’auteur.</dd>
+<dt><b>Pixel</b></dt><dd>Le plus petit point d’une photo numérique ; chaque pixel a une couleur, et la photo est une grille de millions de pixels. Mesurer en pixels, c’est compter ces points.</dd>
+<dt><b>Niveaux de gris</b></dt><dd>La photo vue sans couleur, du noir au blanc ; elle montre mieux où l’image devient plus claire ou plus sombre.</dd>
+<dt><b>Dermoscopie</b></dt><dd>Photo de la peau prise avec une loupe et sa propre lumière, qui montre des détails que l’œil ne voit pas.</dd>
+<dt><b>Tracé de référence</b></dt><dd>Le contour de la lésion dessiné à la main (ou avec l’aide d’un logiciel) par les annotateurs de la banque d’images. Ce n’est pas un étalon-or : deux personnes tracent la même lésion différemment.</dd>
+<dt><b>Annotateur « expert » et « novice »</b></dt><dd>Les noms que la banque IMA++ donne à ceux qui ont tracé ; la banque ne dit pas s’ils sont médecins.</dd>
+<dt><b>Dice</b></dt><dd>Nombre de 0 à 1 qui mesure combien deux contours se superposent : 1 est identique, 0 rien en commun.</dd>
+<dt><b>Moyenne et médiane</b></dt><dd>La moyenne additionne et divise ; la médiane est la valeur du milieu quand on les met toutes en ordre, et elle souffre moins des cas extrêmes.</dd>
+<dt><b>IC à 95 % (intervalle de confiance)</b></dt><dd>La plage où se trouve probablement la vraie valeur ; si la plage d’une différence inclut zéro, on ne peut pas dire qui a gagné.</dd>
+<dt><b>Cadre</b></dt><dd>Quand la lésion dépasse le bord de la photo ou du champ éclairé : une partie est restée hors de l’image.</dd>
+<dt><b>Préenregistrement</b></dt><dd>Écrire et déposer le plan et les prédictions avant de lancer le test, pour ne rien ajuster après avoir vu le résultat.</dd>
+<dt><b>Empreinte cryptographique (SHA-256)</b></dt><dd>Une « empreinte digitale » du fichier : si une virgule change, le nombre change, ce qui prouve que le fichier n’a pas été modifié.</dd>
+<dt><b>Analyse a posteriori</b></dt><dd>Calcul décidé après avoir vu le résultat principal ; il vaut comme piste, pas comme preuve.</dd>
+<dt><b>Mutirão (journée de soins groupés)</b></dt><dd>Journée où l’équipe réunit, en un même lieu, l’évaluation, les examens et l’intervention pour de nombreux patients de la file d’attente.</dd>
+<dt><b>Bande blanche</b></dt><dd>Cas où rien n’indique un besoin du médecin ; l’équipe infirmière le règle au centre de santé.</dd>
+<dt><b>La pêche</b></dt><dd>La façon dont le cas arrive au médecin : il appuie sur « nouveau patient » et reçoit le cas suivant de la file, sans choisir.</dd>
+<dt><b>Appui (méthode Paideia)</b></dt><dd>Rôle de celui qui fait le pont entre la gestion, les travailleurs et les usagers ; ici, l’équipe infirmière.</dd>
+</dl></div><p class="sub">Voir aussi : <a href="../../historico/fr/">historique du développement</a> · <a href="../../painel-juiz/">panneau du juge de règles</a> · <a href="../../auditoria-343/fr/">audit des photos sans contour</a> · <a href="../../plataforma/">la plateforme en trois écrans</a></p></main></body></html>
