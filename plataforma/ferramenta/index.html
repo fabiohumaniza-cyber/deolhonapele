@@ -1907,9 +1907,11 @@ function bkInicia(J){
   rot.className='bkrot on'; if(rot.parentNode!==document.body||document.body.firstChild!==rot) document.body.insertBefore(rot,document.body.firstChild);
   document.getElementById('bkCarregando').style.display='none';
   bkSemeia(); bkContaFilas(); bkOpcoes(); bkMontaEst(); bkMontaSobre(); bkVaiFila();
-  bkPescar();
+  bkPescar(); bkAbreCasoURL();
 }
 /* 01/12/2026 (Fabio): pescaria vinda da estacao do medico (/plataforma/medico/): ?pescar=1 abre a proxima lesao de 'A laudar', pela ordem de revisao. O medico nao escolhe. */
+/* 01/12/2026 (Fabio): ?caso=N abre a lesao ligada a esse paciente (demonstracao: cada paciente inventado fica ligado a uma lesao fixa do banco). */
+function bkAbreCasoURL(){ var m=/[?&]caso=(\d+)/.exec(location.search); if(!m||!LES.length) return; var L=LES[(+m[1]*7)%LES.length]; setTimeout(function(){ try{ abrirPincel(L.id); }catch(e){} },300); }
 function bkPescar(){
   if(!/[?&]pescar=1\b/.test(location.search)) return;
   var L=LES.filter(function(x){ return bkFilaDe(x).f==='alaudar'; });
