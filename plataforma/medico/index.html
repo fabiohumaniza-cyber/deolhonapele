@@ -213,7 +213,7 @@ details.antigas summary{cursor:pointer;font-size:13px;color:var(--verde);font-we
 </div>
 
 <dialog class="fic" id="fic" aria-labelledby="ficT">
-  <div class="cabf"><div><h2 id="ficT"></h2><p id="ficS"></p></div><button class="x" onclick="document.getElementById('fic').close()">Close</button></div>
+  <div class="cabf"><div><h2 id="ficT"></h2><p id="ficS"></p></div><a class="x" id="ficLes" href="#" target="_blank" rel="noopener" style="text-decoration:none">🔍 Open the patient’s lesion</a><button class="x" style="margin-left:8px" onclick="document.getElementById('fic').close()">Close</button></div>
   <div class="cf" id="ficC"></div>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
@@ -392,7 +392,7 @@ function envia(k){
 function abre(id,foco){ ATUAL=P.filter(function(p){return p.id===id;})[0]; PEDIDO=null; ficha(); var d=document.getElementById('fic'); if(!d.open) d.showModal(); if(foco){ var e=document.getElementById('msgsP'); if(e) e.scrollIntoView(); } }
 function ficha(){
   var p=ATUAL; if(!p) return;
-  document.getElementById('ficT').textContent=p.n; document.getElementById('ficS').textContent=p.i+' years · '+p.l+' · '+p.mun+' · now in '+nomeCat(p.cat);
+  document.getElementById('ficT').textContent=p.n; document.getElementById('ficLes').href='../ferramenta/?caso='+p.id; document.getElementById('ficS').textContent=p.i+' years · '+p.l+' · '+p.mun+' · now in '+nomeCat(p.cat);
   var c='<div class="h3">The cycle of this patient</div><ul class="ck">'+p.ck.map(function(x){ return '<li class="'+(x.e==='pend'?'':x.e)+'"><span class="mk">'+(x.e==='ok'?'✓':(x.e==='pend'?'':'!'))+'</span>'+esc(x.t)+'<small>'+esc(x.q)+'</small></li>'; }).join('')+'</ul><p class="nota">Example steps. Each service writes its own cycle.</p>';
   var ms=p.m||[];
   c+='<div class="h3" id="msgsP">Messages about this patient</div>';

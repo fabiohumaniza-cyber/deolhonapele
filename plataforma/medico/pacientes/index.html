@@ -321,7 +321,7 @@ function desenha(){
 function ficha(){
   var el=document.getElementById('ficha'), p=SEL;
   if(!p){ el.innerHTML='<p class="sp-nota">Choose a patient.</p>'; return; }
-  var c='<h2>'+esc(p.n)+'</h2><p class="sb">'+p.i+' years · '+esc(p.l)+' · now in <b>'+esc(NOMEF[p.f])+'</b></p>';
+  var c='<a class="btn" style="float:right;text-decoration:none" href="../../ferramenta/?caso='+p.id+'" target="_blank" rel="noopener">🔍 Open the patient’s lesion</a><h2>'+esc(p.n)+'</h2><p class="sb">'+p.i+' years · '+esc(p.l)+' · now in <b>'+esc(NOMEF[p.f])+'</b></p>';
   c+='<div class="sp-h3">The cycle of this patient</div><ul class="sp-ck">'+p.ck.map(function(x){ return '<li class="'+(x.e==='pend'?'':x.e)+'"><span class="mk">'+(x.e==='ok'?'✓':(x.e==='pend'?'':'!'))+'</span>'+esc(x.t)+'<small>'+esc(x.q)+'</small></li>'; }).join('')+'</ul>';
   c+='<p class="sp-nota">Example steps. Each service writes its own cycle.</p>';
   if(p.m) c+='<div class="sp-h3">Messages</div>'+p.m.map(function(m){return '<div class="sp-msg"><b>'+esc(m[0])+'</b>'+esc(m[1])+'</div>';}).join('');
