@@ -233,6 +233,7 @@ a.btn-pesca[aria-disabled="true"]{background:rgba(255,255,255,.28);color:rgba(25
 
   <!-- TAGS -->
   <div class="sec">My patients’ status</div>
+  <p class="resumo-geral" style="margin-bottom:4px"><a href="pacientes/" style="color:var(--verde);font-weight:700">Open all my patients →</a></p>
   <p class="resumo-geral"><b>48</b> open patients · <b class="r">5</b> need attention · the oldest has waited <b>10 days</b> · <span class="leg"><i class="dot verd"></i>on time <i class="dot ama"></i>near the limit <i class="dot ver"></i>past the limit</span></p>
 
   <div class="grade">
@@ -246,7 +247,7 @@ a.btn-pesca[aria-disabled="true"]{background:rgba(255,255,255,.28);color:rgba(25
       <div class="st"><div>Blind: by priority and waiting time</div><div class="ln"><i class="dot ama"></i>Oldest lesion in the queue waiting 3 days</div></div>
     </button>
 
-    <button class="tg alerta" onclick="painel('Sent to the nursing team','You asked for something and the answer has not come back yet. What goes past the deadline moves up.')">
+    <button class="tg alerta" onclick="location.href='pacientes/?fila=enviados'">
       <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
       <div class="n">6</div>
       <div class="t">Sent to the nursing team</div>
@@ -255,7 +256,7 @@ a.btn-pesca[aria-disabled="true"]{background:rgba(255,255,255,.28);color:rgba(25
       <div class="st"><div>2 second photo · 1 second dermoscopy · 3 complementary exams</div><div class="ln"><i class="dot ver"></i>Exams for José F. asked 9 days ago</div></div>
     </button>
 
-    <button class="tg pronto" onclick="painel('Returned by the nursing team','What you asked for has arrived. The ball is with you.')">
+    <button class="tg pronto" onclick="location.href='pacientes/?fila=devolvidos'">
       <div class="ic"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></div>
       <div class="n">3</div>
       <div class="t">Returned by the nursing team</div>
@@ -264,7 +265,7 @@ a.btn-pesca[aria-disabled="true"]{background:rgba(255,255,255,.28);color:rgba(25
       <div class="st"><div>Decide: release, advise, biopsy, or ask again</div><div class="ln"><i class="dot ama"></i>Photo of Maria S. received 4 days ago</div></div>
     </button>
 
-    <button class="tg" onclick="painel('Received my advice','You gave advice and are waiting for a new answer from the patient or the team.')">
+    <button class="tg" onclick="location.href='pacientes/?fila=conselho'">
       <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="3.2"/></svg></div>
       <div class="n">9</div>
       <div class="t">Received my advice</div>
@@ -273,7 +274,7 @@ a.btn-pesca[aria-disabled="true"]{background:rgba(255,255,255,.28);color:rgba(25
       <div class="st"><div>Waiting for the patient or the team to answer</div><div class="ln"><i class="dot verd"></i>Oldest answer awaited 2 days</div></div>
     </button>
 
-    <button class="tg azul" onclick="painel('Selection for biopsy','Sub-platform: biopsy days, signed consent, pending exams, allergies, risk and history.')">
+    <button class="tg azul" onclick="location.href='pacientes/?fila=selecao'">
       <span class="sub">Sub-platform</span>
       <div class="ic"><svg viewBox="0 0 24 24"><path d="M14 3l7 7-9 9H5v-7l9-9z"/><path d="M12 5l7 7"/></svg></div>
       <div class="n">11</div>
@@ -283,7 +284,7 @@ a.btn-pesca[aria-disabled="true"]{background:rgba(255,255,255,.28);color:rgba(25
       <div class="st"><div>Thu 10 Dec: 6 of 8 places · Tue 15 Dec: 3 of 8</div><div class="ln"><i class="dot verd"></i>The session doctor may be another one</div></div>
     </button>
 
-    <button class="tg pronto" onclick="painelPrazo('Biopsy results','The pathology report is back. The 60-day clock started when the report was signed.')">
+    <button class="tg pronto" onclick="location.href='pacientes/?fila=resultados'">
       <div class="ic"><svg viewBox="0 0 24 24"><path d="M7 3h10v18H7z"/><path d="M10 8h4M10 12h4M10 16h2"/></svg></div>
       <span class="alr">1 due in 11 days</span>
       <div class="n">2</div>
@@ -293,7 +294,7 @@ a.btn-pesca[aria-disabled="true"]{background:rgba(255,255,255,.28);color:rgba(25
       <div class="st"><div>1 to verify · 1 already sent to the nursing team</div><div class="ln"><i class="dot ver"></i>60-day clock: 11 days left for Sebastião N.</div></div>
     </button>
 
-    <button class="tg" onclick="painel('In-person assessment or minor procedure','List for the day of the biopsy session: who confirmed, who still has to confirm.')">
+    <button class="tg" onclick="location.href='pacientes/?fila=presencial'">
       <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2.4"/></svg></div>
       <div class="n">8</div>
       <div class="t">In-person assessment or minor procedure</div>
@@ -302,7 +303,7 @@ a.btn-pesca[aria-disabled="true"]{background:rgba(255,255,255,.28);color:rgba(25
       <div class="st"><div>5 confirmed · 3 still to confirm</div><div class="ln"><i class="dot ama"></i>Oldest pending confirmation: 6 days</div></div>
     </button>
 
-    <button class="tg azul" onclick="painel('Watch over time: new photo scheduled','Few, on purpose: only those who really need a new photo over time.')">
+    <button class="tg azul" onclick="location.href='pacientes/?fila=tempo'">
       <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 8v4.4l2.8 1.6"/></svg></div>
       <div class="n">4</div>
       <div class="t">Watch over time: new photo scheduled</div>
@@ -311,7 +312,7 @@ a.btn-pesca[aria-disabled="true"]{background:rgba(255,255,255,.28);color:rgba(25
       <div class="st"><div>The system calls the patient on the date</div><div class="ln"><i class="dot verd"></i>Next photo due in 12 days</div></div>
     </button>
 
-    <button class="tg alerta" onclick="painelPrazo('Referred to oncology','Referring is not closing: the patient stays here until the other service confirms it received them.')">
+    <button class="tg alerta" onclick="location.href='pacientes/?fila=oncologia'">
       <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 12h6l2-4 3 8 2-4h3"/></svg></div>
       <span class="alr">1 due in 11 days</span>
       <div class="n">3</div>
@@ -321,7 +322,7 @@ a.btn-pesca[aria-disabled="true"]{background:rgba(255,255,255,.28);color:rgba(25
       <div class="st"><div>1 not yet confirmed by the other service</div><div class="ln"><i class="dot ver"></i>11 days left on the legal clock</div></div>
     </button>
 
-    <button class="tg alerta" onclick="painel('No answer from the patient','Did not send the photo or missed the exam or the session. The nursing team does the active search; the case does not disappear.')">
+    <button class="tg alerta" onclick="location.href='pacientes/?fila=semresposta'">
       <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.5v5M12 16v.5"/></svg></div>
       <div class="n">2</div>
       <div class="t">No answer from the patient</div>
@@ -329,7 +330,7 @@ a.btn-pesca[aria-disabled="true"]{background:rgba(255,255,255,.28);color:rgba(25
       <div class="st"><div>1 missed the biopsy session · 1 did not send the photo</div><div class="ln"><i class="dot ver"></i>Oldest without answer: 10 days</div></div>
     </button>
 
-    <button class="tg zero" onclick="painel('Closed','History. The full trail stays in the record of each lesion.')">
+    <button class="tg zero" onclick="location.href='pacientes/?fila=fechados'">
       <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <div class="n">37</div>
       <div class="t">Closed</div>
