@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Doctor’s station · De Olho na Pele</title>
+<style>
+:root{
+  --verde:#2F7A5C; --verde-esc:#1E4736; --verde-claro:#F1F7F3;
+  --creme:#F7F5F0; --card:#FFFFFF; --linha:#E4DFD4;
+  --tinta:#2B2925; --tinta2:#6E675C; --tinta3:#9A9285;
+  --ambar:#C08A2E; --ambar-bg:#FDF6E7;
+  --vermelho:#B23A3F; --vermelho-bg:#FCF1F1;
+  --azul:#3A5A93; --azul-bg:#EFF2F9;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--tinta);
+  font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  -webkit-font-smoothing:antialiased}
+
+/* ── topo ── */
+.topo{background:var(--verde-esc);color:#fff;padding:0 26px;height:60px;
+  display:flex;align-items:center;justify-content:space-between}
+.marca{display:flex;align-items:center;gap:11px;font-weight:700;font-size:16px;letter-spacing:.2px}
+.pt{width:11px;height:11px;border-radius:50%;background:#6FCF97;box-shadow:0 0 0 4px rgba(111,207,151,.2)}
+.topo-dir{display:flex;align-items:center;gap:14px;font-size:13px}
+.chip{background:rgba(255,255,255,.12);padding:5px 12px;border-radius:20px;font-size:12.5px}
+.av{width:32px;height:32px;border-radius:50%;background:#6FCF97;color:var(--verde-esc);
+  display:grid;place-items:center;font-weight:800;font-size:12.5px}
+
+.wrap{max-width:1120px;margin:0 auto;padding:30px 26px 70px}
+
+/* ── saudação ── */
+.ola{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:20px}
+.ola h1{margin:0;font-size:29px;font-weight:800;letter-spacing:-.5px}
+.ola .dia{font-size:13.5px;color:var(--tinta2);margin-top:4px}
+.ola .prod{font-size:13px;color:var(--tinta2);text-align:right;white-space:nowrap}
+.ola .prod b{display:block;font-size:26px;color:var(--verde);font-weight:800;line-height:1}
+
+/* ── banner de novidades: fino, fechável, nunca empurra o clínico ── */
+.novi{display:flex;align-items:center;gap:13px;background:linear-gradient(90deg,#EAF3EE,#F6F2E9);
+  border:1px solid #DCE6DE;border-radius:13px;padding:11px 15px;margin-bottom:22px;font-size:13.5px}
+.novi .tagn{background:var(--verde);color:#fff;font-size:11px;font-weight:800;letter-spacing:.5px;
+  padding:3px 9px;border-radius:20px;text-transform:uppercase;white-space:nowrap}
+.novi a{color:var(--verde);font-weight:700;text-decoration:none;border-bottom:1.5px solid #BBD9C9}
+.novi .x{margin-left:auto;background:none;border:0;color:var(--tinta3);font-size:19px;cursor:pointer;line-height:1;padding:0 3px}
+
+/* ── faixa principal: trava + pescaria ── */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-bottom:12px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+
+.gate{background:var(--card);border:1px solid var(--linha);border-radius:18px;padding:20px 22px;position:relative;overflow:hidden}
+.gate.aberto{border-color:#EBCFA6;background:linear-gradient(180deg,#FFFDF8,#fff)}
+.gate .faixa{position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--ambar)}
+.gate.livre .faixa{background:#CFCABC}
+.gate h2{margin:0 0 3px;font-size:13px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--tinta3)}
+.gate .nome{font-size:21px;font-weight:800;letter-spacing:-.3px;margin:6px 0 2px}
+.gate .les{font-size:14px;color:var(--tinta2)}
+.gate .pend{margin:13px 0 16px;font-size:13.5px;background:var(--ambar-bg);border:1px solid #F0DFBC;
+  border-radius:11px;padding:10px 13px;color:#7A5C1C;line-height:1.45}
+.gate .pend b{color:#5E4713}
+.gate .vazio{font-size:14.5px;color:var(--tinta2);margin:14px 0 4px;line-height:1.5}
+
+.pesca{border-radius:18px;padding:22px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;
+  background:linear-gradient(150deg,#2F7A5C,#1E4736);box-shadow:0 12px 30px rgba(30,71,54,.22)}
+.pesca.travada{background:linear-gradient(150deg,#8E9A93,#6E7A74);box-shadow:none}
+.pesca h2{margin:0;font-size:25px;font-weight:800;letter-spacing:-.4px}
+.pesca p{margin:9px 0 0;font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.86)}
+.pesca .fila{display:flex;align-items:baseline;gap:8px;margin:16px 0 4px}
+.pesca .fila b{font-size:38px;font-weight:800;line-height:1}
+.pesca .fila span{font-size:13px;color:rgba(255,255,255,.8)}
+.btn-pesca{margin-top:16px;width:100%;background:#fff;color:var(--verde-esc);border:0;border-radius:12px;
+  padding:14px;font-size:15.5px;font-weight:800;cursor:pointer;transition:.14s;letter-spacing:.2px}
+.btn-pesca:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,.16)}
+.btn-pesca:disabled{background:rgba(255,255,255,.28);color:rgba(255,255,255,.75);cursor:not-allowed;transform:none;box-shadow:none}
+
+.btn{background:var(--verde);color:#fff;border:0;border-radius:11px;padding:12px 20px;
+  font-size:14.5px;font-weight:700;cursor:pointer;transition:.14s}
+.btn:hover{background:#276849}
+.btn.claro{background:#fff;color:var(--tinta);border:1.5px solid var(--linha)}
+.btn.claro:hover{border-color:#C9C0AE;background:#FBFAF7}
+
+.nota{font-size:12.5px;color:var(--tinta3);margin:0 0 26px;line-height:1.5}
+
+
+/* ── as duas travas ── */
+.passos{margin:14px 0 16px;display:flex;flex-direction:column;gap:9px}
+.pas{display:flex;align-items:flex-start;gap:11px;background:#FBFAF7;border:1px solid var(--linha);
+  border-radius:12px;padding:11px 13px;transition:.18s}
+.pas.ok{background:var(--verde-claro);border-color:#BEDBCB}
+.pas .mk{width:23px;height:23px;border-radius:50%;border:2px solid #CFC8B8;flex:0 0 auto;
+  display:grid;place-items:center;margin-top:1px;font-size:12px;font-weight:800;color:var(--tinta3);background:#fff}
+.pas.ok .mk{background:var(--verde);border-color:var(--verde);color:#fff}
+.pas .tx b{font-size:14px;display:block}
+.pas .tx span{font-size:12.5px;color:var(--tinta2);line-height:1.45;display:block;margin-top:2px}
+.pas.ok .tx span{color:#3D6B55}
+.esc{font-size:12px;color:var(--tinta3);margin-top:9px;line-height:1.5}
+.esc a{color:var(--tinta2);text-decoration:underline;cursor:pointer}
+
+
+/* ── relógio da lei: 30 e 60 dias (Lei 12.732/2012) ── */
+.lei{margin-top:16px;background:#fff;border:1px solid var(--linha);border-radius:16px;overflow:hidden}
+.lei-top{display:flex;align-items:center;gap:12px;padding:14px 18px;background:linear-gradient(100deg,#FCF1F1,#FDF6E7);border-bottom:1px solid #F0E2D6}
+.lei-top .ico{width:38px;height:38px;border-radius:11px;background:#fff;border:1px solid #EFD9D9;display:grid;place-items:center;flex:0 0 auto}
+.lei-top .ico svg{width:19px;height:19px;stroke:var(--vermelho);fill:none;stroke-width:1.9;stroke-linecap:round}
+.lei-top b{font-size:14.5px;display:block}
+.lei-top p{margin:2px 0 0;font-size:12.5px;color:var(--tinta2);line-height:1.45}
+.lei-lin{display:flex;align-items:center;gap:14px;padding:13px 18px;border-bottom:1px dashed #ECE7DB}
+.lei-lin:last-child{border-bottom:0}
+.lei-lin .quem{flex:1;min-width:0}
+.lei-lin .quem b{font-size:14.5px;display:block}
+.lei-lin .quem span{font-size:12.5px;color:var(--tinta2)}
+.cont{display:flex;align-items:baseline;gap:6px;padding:7px 13px;border-radius:11px;white-space:nowrap;flex:0 0 auto}
+.cont b{font-size:22px;font-weight:800;line-height:1}
+.cont span{font-size:11.5px;font-weight:700;letter-spacing:.3px}
+.cont.ok{background:var(--verde-claro);color:#25604A}
+.cont.aten{background:var(--ambar-bg);color:#7A5C1C}
+.cont.grave{background:var(--vermelho-bg);color:#8E2A2F}
+.avisolei{background:var(--ambar-bg);border:1px solid #F0DFBC;border-radius:11px;padding:11px 14px;
+  font-size:12.5px;color:#7A5C1C;line-height:1.5;margin-bottom:6px}
+.lei-nota{padding:12px 18px;font-size:12px;color:var(--tinta3);line-height:1.55;background:#FBFAF7}
+
+/* ── tags ── */
+.sec{font-size:12.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--tinta3);
+  margin:30px 0 13px;display:flex;align-items:center;gap:12px}
+.sec::after{content:'';flex:1;height:1px;background:var(--linha)}
+
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:14px}
+.tg{background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:17px 18px;
+  cursor:pointer;transition:.15s;text-align:left;position:relative;display:flex;flex-direction:column;gap:9px}
+.tg:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.07);border-color:#D3CCBC}
+.tg .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--verde-claro)}
+.tg .ic svg{width:18px;height:18px;stroke:var(--verde);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tg .n{font-size:31px;font-weight:800;line-height:1;letter-spacing:-1px}
+.tg .t{font-size:14px;font-weight:700;line-height:1.3}
+.tg .d{font-size:12.5px;color:var(--tinta2);line-height:1.45}
+.tg.zero{opacity:.62}
+.tg.zero .n{color:var(--tinta3)}
+.tg.alerta .ic{background:var(--vermelho-bg)} .tg.alerta .ic svg{stroke:var(--vermelho)} .tg.alerta .n{color:var(--vermelho)}
+.tg.pronto .ic{background:var(--verde-claro)} .tg.pronto .n{color:var(--verde)}
+.tg.azul .ic{background:var(--azul-bg)} .tg.azul .ic svg{stroke:var(--azul)} .tg.azul .n{color:var(--azul)}
+.tg .alr{position:absolute;top:15px;right:16px;font-size:11px;font-weight:800;letter-spacing:.3px;
+  color:#8E2A2F;background:var(--vermelho-bg);border:1px solid #EFD2D2;padding:3px 9px;border-radius:20px}
+.tg .sub{position:absolute;top:15px;right:16px;font-size:11px;font-weight:800;letter-spacing:.4px;
+  text-transform:uppercase;color:var(--azul);background:var(--azul-bg);padding:3px 9px;border-radius:20px}
+
+.tg .st{border-top:1px dashed var(--linha);padding-top:8px;margin-top:auto;font-size:12px;color:var(--tinta2);line-height:1.45;display:flex;flex-direction:column;gap:4px}
+.tg .st .ln{display:flex;align-items:center;gap:7px;font-weight:600;color:var(--tinta)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.dot.verd{background:#2E8B57}.dot.ama{background:#D4A017}.dot.ver{background:#C0392B}
+.resumo-geral{margin:-4px 0 14px;font-size:14px;color:var(--tinta2)}.resumo-geral b{color:var(--tinta)}.resumo-geral b.r{color:var(--vermelho)}
+.resumo-geral .leg{display:inline-flex;align-items:center;gap:6px;margin-left:8px;font-size:12px}.resumo-geral .leg .dot{margin-left:6px}
+.tg.pesc{background:linear-gradient(160deg,#5E6E66,#7D8A83);border-color:#5E6E66;color:#fff}
+.tg.pesc .n,.tg.pesc .t{color:#fff}.tg.pesc .d,.tg.pesc .st{color:rgba(255,255,255,.85)}.tg.pesc .st{border-color:rgba(255,255,255,.3)}.tg.pesc .st .ln{color:#fff}
+.tg.pesc .ic{background:rgba(255,255,255,.18)}.tg.pesc .ic svg{stroke:#fff}
+.tg.pesc.livre{background:linear-gradient(160deg,#1F6B4E,#2F8A64);border-color:#1F6B4E}
+.tg.pesc .sub{background:rgba(255,255,255,.2);color:#fff}
+/* ── porta de comunicação ── */
+.avisos{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
+.avi{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1px solid var(--linha,#E6E0D3);border-radius:14px;padding:12px 16px;cursor:pointer;font:inherit;color:inherit}
+.avi:hover{border-color:#9DB8AC;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.avi .avt{flex:0 0 auto;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+.avi .avt.med{background:#EAF0FA;color:#2E4F86}.avi .avt.enf{background:#E6F2EC;color:#22604a}.avi .avt.pac{background:#FBF1E1;color:#8A5A12}.avi .avt.lab{background:#F4E8EC;color:#8A2E45}
+.avi .avx{flex:1}.avi .avx b{font-size:14.5px}.avi .avx p{margin:2px 0 0;font-size:12.5px;color:var(--tinta2)}
+.avi .avq{flex:0 0 auto;font-size:12px;color:var(--tinta2)}
+.av-vazio{font-size:13px;color:var(--tinta2);padding:6px 2px}
+.nav-n{display:inline-block;min-width:20px;padding:1px 7px;border-radius:999px;background:#B5462F;color:#fff;font-size:11px;margin-left:6px;vertical-align:1px}
+dialog.jan{border:0;border-radius:18px;padding:0;width:min(640px,94vw);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog.jan::backdrop{background:rgba(20,30,26,.45)}
+.jan .cab{background:#1F4D3D;color:#fff;padding:16px 20px}.jan .cab h3{margin:0;font-size:19px}.jan .cab p{margin:3px 0 0;font-size:13px;opacity:.85}
+.jan .cor{padding:16px 20px}
+.jan .chega{border-left:4px solid #C08A2E;background:#FFF8EC;border-radius:8px;padding:10px 12px;margin:0 0 12px;font-size:14px}
+.jan .chega small{display:block;color:var(--tinta2);font-size:12px;margin-bottom:3px}
+.jan .resp{display:flex;gap:8px;margin-top:10px}.jan .resp input{flex:1;padding:9px 11px;border:1px solid #D9D2C3;border-radius:10px;font:inherit}
+.jan .pe{display:flex;justify-content:flex-end;padding:0 20px 16px}
+.porta{margin-top:16px;background:linear-gradient(100deg,#EFF2F9,#F7F5F0);border:1px solid #D3DCEC;
+  border-radius:15px;padding:15px 18px;display:flex;align-items:center;gap:15px}
+.porta .ico{width:40px;height:40px;border-radius:11px;background:#fff;border:1px solid #D3DCEC;
+  display:grid;place-items:center;flex:0 0 auto}
+.porta .ico svg{width:20px;height:20px;stroke:var(--azul);fill:none;stroke-width:1.9;stroke-linecap:round}
+.porta b{font-size:14px}
+.porta p{margin:3px 0 0;font-size:12.5px;color:var(--tinta2);line-height:1.45}
+.porta button{margin-left:auto;flex:0 0 auto}
+
+/* ── painel demo ── */
+.painel{margin-top:16px;background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:18px 20px}
+.painel h3{margin:0 0 4px;font-size:16px}
+.painel .ph{font-size:12.5px;color:var(--tinta2);margin-bottom:14px}
+.lin{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px dashed #ECE7DB}
+.lin:last-child{border-bottom:0}
+.lin .a{font-weight:700;font-size:14.5px}
+.lin .b{font-size:12.5px;color:var(--tinta2);margin-top:2px}
+.lin .q{font-size:12px;color:var(--tinta3);white-space:nowrap;font-variant-numeric:tabular-nums}
+.fechar{background:none;border:0;color:var(--tinta3);cursor:pointer;font-size:13px;text-decoration:underline}
+
+.rodape{margin-top:34px;padding-top:18px;border-top:1px solid var(--linha);font-size:12px;color:var(--tinta3);line-height:1.6}
+
+.demo-faixa{background:#fdf3dc;color:#7a5410;text-align:center;font-size:13.5px;padding:7px 16px}
+.demo-faixa a{color:#7a5410}
+a.btn-pesca{display:block;text-align:center;text-decoration:none}
+a.btn-pesca[aria-disabled="true"]{background:rgba(255,255,255,.28);color:rgba(255,255,255,.75);cursor:not-allowed;transform:none;box-shadow:none}
+</style>
+</head>
+<body>
+<div class="demo-faixa">Research demonstration · invented doctors, patients and numbers · nothing is sent or stored · <a href="../../">back to the platform</a></div>
+<div class="topo">
+  <div class="marca"><span class="pt"></span> De Olho na Pele</div>
+  <div class="topo-dir">
+    <span class="chip">Today: <b id="nHoje">4</b> reports</span>
+    <span class="chip">DERMATOLOGY · RQE 00000</span>
+    <span>Dr. Marina Alves</span>
+    <span class="av">MA</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="ola">
+    <div>
+      <h1 id="saud">Good morning, Dr. Marina</h1>
+      <div class="dia"><span id="hoje"></span> · Example municipality and 3 more</div>
+    </div>
+    <div class="prod"><b id="nHoje2">4</b>reports today</div>
+  </div>
+
+  <div class="novi">
+    <span class="tagn">New</span>
+    <div>The nursing panel now shows the patient’s ecomap and support network.
+      <a href="../../enfermagem/" target="_blank" rel="noopener">See how it works</a></div>
+    <button class="x" onclick="this.parentNode.remove()" title="close" aria-label="Close">×</button>
+  </div>
+
+  <!-- TAGS -->
+  <div class="sec">My patients’ status</div>
+  <p class="resumo-geral" style="margin-bottom:4px"><a href="../pacientes/" style="color:var(--verde);font-weight:700">Open all my patients →</a></p>
+  <p class="resumo-geral"><b>48</b> open patients · <b class="r">5</b> need attention · the oldest has waited <b>10 days</b> · <span class="leg"><i class="dot verd"></i>on time <i class="dot ama"></i>near the limit <i class="dot ver"></i>past the limit</span></p>
+
+  <div class="grade">
+
+    <button class="tg pesc" id="tgPesca" onclick="tagPesca()">
+      <span class="sub" id="tgPescaSub">Locked</span>
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12c3-4 7-5 11-3l5-3-1 6 1 6-5-3c-4 2-8 1-11-3z"/><circle cx="8" cy="11" r=".9"/></svg></div>
+      <div class="n">23</div>
+      <div class="t">Fishing: next patient for report</div>
+      <div class="d" id="tgPescaD">Record the assessment of Aparecida R. to unlock it.</div>
+      <div class="st"><div>Blind: by priority and waiting time</div><div class="ln"><i class="dot ama"></i>Oldest lesion in the queue waiting 3 days</div></div>
+    </button>
+
+    <button class="tg alerta" onclick="location.href='../pacientes/?fila=enviados'">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="n">6</div>
+      <div class="t">Sent to the nursing team</div>
+      <div class="d">Waiting for a photo, an exam or information you asked for.</div>
+    
+      <div class="st"><div>2 second photo · 1 second dermoscopy · 3 complementary exams</div><div class="ln"><i class="dot ver"></i>Exams for José F. asked 9 days ago</div></div>
+    </button>
+
+    <button class="tg pronto" onclick="location.href='../pacientes/?fila=devolvidos'">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></div>
+      <div class="n">3</div>
+      <div class="t">Returned by the nursing team</div>
+      <div class="d">The answer arrived and waits for your reading.</div>
+    
+      <div class="st"><div>Decide: release, advise, biopsy, or ask again</div><div class="ln"><i class="dot ama"></i>Photo of Maria S. received 4 days ago</div></div>
+    </button>
+
+    <button class="tg" onclick="location.href='../pacientes/?fila=conselho'">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="3.2"/></svg></div>
+      <div class="n">9</div>
+      <div class="t">Received my advice</div>
+      <div class="d">Advised by you; some are waiting for a new answer.</div>
+    
+      <div class="st"><div>Waiting for the patient or the team to answer</div><div class="ln"><i class="dot verd"></i>Oldest answer awaited 2 days</div></div>
+    </button>
+
+    <button class="tg azul" onclick="location.href='../pacientes/?fila=selecao'">
+      <span class="sub">Sub-platform</span>
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M14 3l7 7-9 9H5v-7l9-9z"/><path d="M12 5l7 7"/></svg></div>
+      <div class="n">11</div>
+      <div class="t">Selection for biopsy</div>
+      <div class="d">Schedule, consent, exams, allergies and risk, all in one place.</div>
+    
+      <div class="st"><div>Thu 10 Dec: 6 of 8 places · Tue 15 Dec: 3 of 8</div><div class="ln"><i class="dot verd"></i>The session doctor may be another one</div></div>
+    </button>
+
+    <button class="tg pronto" onclick="location.href='../pacientes/?fila=resultados'">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M7 3h10v18H7z"/><path d="M10 8h4M10 12h4M10 16h2"/></svg></div>
+      <span class="alr">1 due in 11 days</span>
+      <div class="n">2</div>
+      <div class="t">Biopsy results</div>
+      <div class="d">The report arrived; decide the destination. The legal deadline is already running.</div>
+    
+      <div class="st"><div>1 to verify · 1 already sent to the nursing team</div><div class="ln"><i class="dot ver"></i>60-day clock: 11 days left for Sebastião N.</div></div>
+    </button>
+
+    <button class="tg" onclick="location.href='../pacientes/?fila=presencial'">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2.4"/></svg></div>
+      <div class="n">8</div>
+      <div class="t">In-person assessment or minor procedure</div>
+      <div class="d">For the biopsy-session window. Confirmed and pending.</div>
+    
+      <div class="st"><div>5 confirmed · 3 still to confirm</div><div class="ln"><i class="dot ama"></i>Oldest pending confirmation: 6 days</div></div>
+    </button>
+
+    <button class="tg azul" onclick="location.href='../pacientes/?fila=tempo'">
+      <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 8v4.4l2.8 1.6"/></svg></div>
+      <div class="n">4</div>
+      <div class="t">Watch over time: new photo scheduled</div>
+      <div class="d">You asked to see it again over time. The system calls the patient.</div>
+    
+      <div class="st"><div>The system calls the patient on the date</div><div class="ln"><i class="dot verd"></i>Next photo due in 12 days</div></div>
+    </button>
+
+    <button class="tg alerta" onclick="location.href='../pacientes/?fila=oncologia'">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 12h6l2-4 3 8 2-4h3"/></svg></div>
+      <span class="alr">1 due in 11 days</span>
+      <div class="n">3</div>
+      <div class="t">Referred to oncology</div>
+      <div class="d">Beyond what we treat here. Leaves the list only when the other service confirms.</div>
+    
+      <div class="st"><div>1 not yet confirmed by the other service</div><div class="ln"><i class="dot ver"></i>11 days left on the legal clock</div></div>
+    </button>
+
+    <button class="tg alerta" onclick="location.href='../pacientes/?fila=semresposta'">
+      <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.5v5M12 16v.5"/></svg></div>
+      <div class="n">2</div>
+      <div class="t">No answer from the patient</div>
+      <div class="d">Missed the session or did not send what was asked. The nursing team is calling.</div>
+      <div class="st"><div>1 missed the biopsy session · 1 did not send the photo</div><div class="ln"><i class="dot ver"></i>Oldest without answer: 10 days</div></div>
+    </button>
+
+    <button class="tg zero" onclick="location.href='../pacientes/?fila=fechados'">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <div class="n">37</div>
+      <div class="t">Closed</div>
+      <div class="d">Closed by you, with the trail kept.</div>
+    
+      <div class="st"><div>4 closed this week</div></div>
+    </button>
+
+  </div>
+
+  <div id="painel"></div>
+
+  <!-- LOCK + FISHING -->
+  <div class="hero">
+
+    <div class="gate aberto" id="gate">
+      <div class="faixa"></div>
+      <h2>My last patient</h2>
+      <div class="nome">Aparecida R.</div>
+      <div class="les">Lump · right collarbone · 57 years · Example municipality</div>
+
+      <div class="passos" id="passos">
+        <div class="pas" id="p2" onclick="marcar()" role="button" tabindex="0">
+          <div class="mk" id="mk2">1</div>
+          <div class="tx"><b>Record the assessment and give the destination</b>
+            <span>Your signed reading, and where the case goes: refer, advise and close,
+            to the patient or to the nursing team. It is the medical act that closes this patient.</span></div>
+        </div>
+      </div>
+
+      <div class="pend" id="pend">
+        <b>Until you record it, fishing stays closed.</b><br>
+        No patient is left half done, and nothing leaves here without a recorded medical act.
+      </div>
+
+      <button class="btn" onclick="marcar()">Open the patient and report</button>
+      <div class="esc">Outlining the lesion in the tool is <b>optional</b>: it helps when the photo allows,
+        and does not block when the photo came out poor. What closes the patient is your report.</div>
+    </div>
+
+    <div class="pesca travada" id="pesca">
+      <div>
+        <h2 id="pescatit">Shall we fish?</h2>
+        <p id="pescatxt">Finish the patient who is already yours to unlock the next fishing.</p>
+        <div class="fila"><b>23</b><span>lesions waiting for a report now</span></div>
+      </div>
+      <a class="btn-pesca" id="btnpesca" aria-disabled="true" href="https://fabiohumaniza-cyber.github.io/soliz-panel/?pescar=1" target="_blank" rel="noopener">Fetch the next patient for report</a>
+    </div>
+
+  </div>
+
+  <p class="nota">Fishing is <b>blind</b>: the system hands over the next lesion by priority and waiting time.
+    You do not choose the patient, and that is what makes sure nobody is left behind.
+    In this demonstration, the next lesion opens in the doctor’s tool, with public images from the ISIC Archive.</p>
+
+  <!-- UPDATES: each one belongs to a patient; the conversation lives only inside that patient's window -->
+  <div class="sec">Updates on my patients <span class="nav-n" id="nAv"></span></div>
+  <div class="avisos" id="avisos"></div>
+
+
+  <div class="rodape">
+    <b>Demonstration: the layout only.</b> No number here is real and no button calculates anything;
+    it is for browsing and feeling the shape of the doctor’s station.<br>
+    The <b>lock</b> is strict and single: without recording the report and the destination, there is no fishing again. Outlining is a tool, not a duty. The <b>legal deadline</b> lives inside the patient’s tag, not in a loose banner, and the tag warns when someone is close to it (Brazil: Law 12,732/2012, 60 days to the first treatment). The station also follows <b>what it does not treat</b>: referring is not closing; the hand is let go only when someone on the other side has taken it. Each <b>lesion is an island</b>: fishing hands over lesions, not people. Two doctors may fish the same patient with different lesions. Messages from other doctors, the nursing team, the patient or the laboratory arrive as updates tied to the patient, and open in that patient’s window.
+  </div>
+
+</div>
+<dialog class="jan" id="jan" aria-labelledby="janT"><div class="cab"><h3 id="janT"></h3><p id="janS"></p></div><div class="cor" id="janC"></div><div class="pe"><button class="btn" onclick="document.getElementById('jan').close()">Close</button></div></dialog>
+
+<script>
+var F={feito:false};
+(function(){ var d=new Date(); document.getElementById('hoje').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  var h=d.getHours(); document.getElementById('saud').textContent=(h<12?'Good morning':(h<18?'Good afternoon':'Good evening'))+', Dr. Marina'; })();
+/* 30/08 (Fabio): a single lock — what unlocks is the MEDICAL ACT (report + destination). Outlining is optional. */
+function tagPesca(){
+  if(F.feito){ window.open(document.getElementById('btnpesca').href,'_blank','noopener'); return; }
+  var g=document.getElementById('gate'); g.scrollIntoView({behavior:'smooth',block:'center'});
+  var p=document.getElementById('pend'); p.style.outline='3px solid #C08A2E'; setTimeout(function(){ p.style.outline=''; },1200);
+}
+function marcar(){ F.feito=!F.feito; pinta(); }
+document.getElementById('p2').addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); marcar(); } });
+function pinta(){
+  var livre=F.feito;
+  document.getElementById('p2').className='pas'+(livre?' ok':'');
+  document.getElementById('mk2').textContent=livre?'✓':'1';
+  document.getElementById('gate').className='gate '+(livre?'livre':'aberto');
+  document.getElementById('pend').style.display=livre?'none':'';
+  document.getElementById('pesca').className='pesca'+(livre?'':' travada');
+  document.getElementById('pescatxt').textContent = livre
+    ? 'The next lesion in the queue opens the full patient area. What you decide sends the patient to one of the tags below.'
+    : 'Record the assessment of the patient who is already yours to unlock the next fishing.';
+  var b=document.getElementById('btnpesca'); b.setAttribute('aria-disabled',livre?'false':'true');
+  document.getElementById('tgPesca').className='tg pesc'+(livre?' livre':'');
+  document.getElementById('tgPescaSub').textContent=livre?'Open':'Locked';
+  document.getElementById('tgPescaD').textContent=livre?'Open: the next lesion is waiting for you.':'Record the assessment of Aparecida R. to unlock it.';
+  var n=livre?5:4; document.getElementById('nHoje').textContent=n; document.getElementById('nHoje2').textContent=n;
+}
+document.getElementById('btnpesca').addEventListener('click',function(e){ if(this.getAttribute('aria-disabled')==='true'){ e.preventDefault(); var p=document.getElementById('pend'); p.style.outline='3px solid #C08A2E'; setTimeout(function(){ p.style.outline=''; },900); } });
+/* 01/12/2026 (Fabio): nothing loose on the main screen. Each update says who sent it and which patient; clicking opens that patient's window, where the conversation, the exam or the new information lives. */
+var PAC={
+ apa:{n:'Aparecida R.',s:'57 years · lump on the right collarbone · your lesion; Dr. Henrique holds a spot on the forearm',h:['Patient sent 3 photos with the ball · 28 Nov','Nursing checked the case · 29 Nov']},
+ jos:{n:'José F.',s:'64 years · spot on the left forearm · you asked for a blood test before the biopsy',h:['You asked for a blood count and coagulation · 25 Nov']},
+ mar:{n:'Maria S.',s:'49 years · lower lip · watch over time',h:['You advised a new photo in 3 months · 2 Sep']},
+ seb:{n:'Sebastião N.',s:'71 years · back of the right hand · biopsy taken on 18 Nov',h:['Biopsy session · 18 Nov']}
+};
+var AV=[
+ {p:'apa',de:'med',quem:'Dr. Henrique Sales',o:'Conversation about another lesion of the same patient',q:'08:12',
+  m:[['Dr. Henrique Sales','“The forearm spot has a regular border; I am asking for a new photo in 3 months. Anything on your side?”','08:12']],resp:true},
+ {p:'jos',de:'enf',quem:'Nursing · Example health post',o:'Exam results arrived',q:'07:55',
+  m:[['Nursing','“Blood count and coagulation are attached; platelets normal. He can go to the biopsy session.”','07:55']]},
+ {p:'mar',de:'pac',quem:'Patient',o:'New information: “the spot bled when I shaved”',q:'yesterday',
+  m:[['Maria S.','“The spot bled when I shaved. I sent a new photo.”','yesterday · 19:40']],resp:true},
+ {p:'seb',de:'lab',quem:'Pathology',o:'Biopsy report received · the legal deadline starts',q:'yesterday',
+  m:[['Pathology','Report signed on 30 Nov. Invented text for the demonstration.','30 Nov']]}
+];
+var TAG={med:'Doctor',enf:'Nursing',pac:'Patient',lab:'Exam'};
+function desenhaAvisos(){
+  var el=document.getElementById('avisos'), n=AV.filter(function(a){return !a.lido;}).length;
+  document.getElementById('nAv').textContent=n||''; document.getElementById('nAv').style.display=n?'':'none';
+  if(!n){ el.innerHTML='<div class="av-vazio">No new updates. Everything that arrives shows here, already tied to its patient.</div>'; return; }
+  el.innerHTML='';
+  AV.forEach(function(a,i){ if(a.lido) return;
+    var b=document.createElement('button'); b.type='button'; b.className='avi';
+    b.innerHTML='<span class="avt '+a.de+'">'+TAG[a.de]+'</span><span class="avx"><b>'+PAC[a.p].n+'</b><p>'+a.quem+' · '+a.o+'</p></span><span class="avq">'+a.q+'</span>';
+    b.addEventListener('click',function(){ abrePac(i); }); el.appendChild(b); });
+}
+function abrePac(i){
+  var a=AV[i], P=PAC[a.p];
+  document.getElementById('janT').textContent=P.n; document.getElementById('janS').textContent=P.s;
+  var c='<div class="chega"><small>Just arrived · '+a.quem+'</small>'+a.o+'</div>';
+  a.m.forEach(function(m){ c+=linha(m[0],m[1],m[2]); });
+  if(a.resp) c+='<div class="resp"><input id="janR" aria-label="Reply" placeholder="Reply inside this patient’s window"><button class="btn" onclick="responde('+i+')">Send</button></div>';
+  c+='<div class="sec" style="margin-top:16px">Case history</div>'+P.h.map(function(h){return '<div class="lin"><div class="b">'+h+'</div></div>';}).join('');
+  document.getElementById('janC').innerHTML=c;
+  a.lido=true; desenhaAvisos(); document.getElementById('jan').showModal();
+}
+function responde(i){ var r=document.getElementById('janR'); if(!r.value.trim()) return; var a=AV[i]; a.m.push(['Dr. Marina Alves','“'+r.value.trim()+'”','now']); a.resp=true; a.lido=false; abrePac(i); }
+desenhaAvisos();
+function painelPrazo(t,d){
+  document.getElementById('painel').innerHTML=
+   '<div class="painel"><h3>'+t+'</h3><div class="ph">'+d+'</div>'+
+   '<div class="avisolei">⏱ <b>Brazil, Law 12,732/2012</b>: 60 days to the first treatment, counted from the '+
+   '<b>signature of the pathology report</b>. When 10 days or fewer remain, the patient moves to the top of this list.</div>'+
+   prazo('Sebastião N.','SCC · back of the right hand · report on 12 Nov · referred on 15 Nov','11','days','grave')+
+   prazo('Terezinha M.','Melanoma · left leg · report on 2 Oct · waiting for a slot in regulation','34','days','aten')+
+   prazo('João R.','Main hypothesis malignant · exams requested on 25 Nov','25','days · 30-day rule','ok')+
+   '<div style="margin-top:14px"><button class="fechar" onclick="fecha()">close</button></div></div>';
+  rola();
+}
+function prazo(a,b,n,u,cor){ return '<div class="lin"><div><div class="a">'+a+'</div><div class="b">'+b+'</div></div><div class="cont '+cor+'"><b>'+n+'</b><span>'+u+'</span></div></div>'; }
+var LISTA={
+ 'Sent to the nursing team':[['José F.','Complementary exams · blood count, coagulation',9,'ver'],['Helena F.','Second dermoscopy at the post',5,'ama'],['Rita S.','Second photo with the ball',2,'verd']],
+ 'Returned by the nursing team':[['Maria S.','New photo of the lower lip arrived',4,'ama'],['Antônio R.','Exams arrived, normal',1,'verd'],['Lúcia B.','Consent signed',0,'verd']],
+ 'Received my advice':[['Clara V.','Advised a new photo in 3 months',2,'verd'],['Teresa G.','Reassured, waiting for confirmation',1,'verd']],
+ 'Selection for biopsy':[['Sônia T.','Thu 10 Dec · Dr. Paulo Matos does the biopsy',6,'verd'],['Lúcia B.','Thu 10 Dec · stop aspirin 7 days before',4,'verd'],['Pedro L.','Tue 15 Dec · allergy to check',2,'verd']],
+ 'In-person assessment or minor procedure':[['Raul D.','Not yet confirmed',6,'ama'],['Bruno K.','Confirmed for Thu 10 Dec',3,'verd']],
+ 'Watch over time: new photo scheduled':[['Clara V.','New photo due in 12 days',0,'verd'],['Maria S.','New photo due in 40 days',0,'verd']],
+ 'No answer from the patient':[['Jorge N.','Missed the biopsy session · nursing called twice',10,'ver'],['Ana C.','Did not send the second photo',7,'ama']],
+ 'Closed':[['Teresa G.','Closed by you · reassured',8,'verd'],['Bruno K.','Closed at the post by protocol',12,'verd']]
+};
+function painel(t,d){
+  var L=(LISTA[t]||[]).slice().sort(function(a,b){return b[2]-a[2];});
+  document.getElementById('painel').innerHTML=
+   '<div class="painel"><h3>'+t+'</h3><div class="ph">'+d+' Oldest first.</div>'+
+   L.map(function(r){ return '<div class="lin"><div><div class="a">'+r[0]+'</div><div class="b">'+r[1]+'</div></div><div class="q" style="display:flex;align-items:center;gap:7px"><i class="dot '+r[3]+'"></i>'+(r[2]?r[2]+' days':'today')+'</div></div>'; }).join('')+
+   '<div style="margin-top:14px"><button class="fechar" onclick="fecha()">close</button></div></div>';
+  rola();
+}
+function linha(a,b,q){ return '<div class="lin"><div><div class="a">'+a+'</div><div class="b">'+b+'</div></div><div class="q">'+q+'</div></div>'; }
+function fecha(){ document.getElementById('painel').innerHTML=''; }
+function rola(){ document.getElementById('painel').scrollIntoView({behavior:'smooth',block:'nearest'}); }
+</script>
+<script data-goatcounter="https://deolhonapele.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+</body>
+</html>
