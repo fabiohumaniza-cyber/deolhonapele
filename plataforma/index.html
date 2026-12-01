@@ -197,7 +197,7 @@ footer p{margin:0 0 6px}
 .marca figcaption{margin-top:10px;font-size:14px;line-height:1.4;color:#4a5550}
 @media (max-width:900px){.paideia-linha{flex-direction:column;align-items:stretch;gap:14px}.marca{flex:none;align-self:center;width:250px}}
 [data-lang="en"] .diario .l::before,[data-lang="fr"] .diario .l::before{content:"seal "}
-.barra-lingua{display:flex;justify-content:flex-end;gap:8px;max-width:1120px;margin:10px auto 0;padding:0 16px}
+.barra-lingua{position:sticky;top:0;z-index:50;display:flex;justify-content:flex-end;gap:8px;padding:10px 16px;background:rgba(244,242,236,.94);backdrop-filter:blur(4px);border-bottom:1px solid rgba(0,0,0,.06)}
 .barra-lingua button{font:600 15px/1 var(--body,inherit);letter-spacing:.04em;padding:9px 16px;border-radius:999px;border:2px solid #2f7a5c;background:#fff;color:#2f7a5c;cursor:pointer}
 .barra-lingua button:hover{background:#e8f4ef}
 .barra-lingua button[aria-pressed="true"]{background:#2f7a5c;color:#fff;cursor:default}
