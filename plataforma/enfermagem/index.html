@@ -138,6 +138,25 @@ button.barra:hover .trilho span{background:var(--enf-esc)}
 .eco-lado{background:#faf8f3;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px}
 .eco-lado label{display:block;margin:8px 0 2px;font-weight:600;font-size:13.5px}
 .eco-lado select,.eco-lado input{font:inherit;font-size:14px;width:100%;padding:5px 6px;border:1px solid var(--line);border-radius:8px}
+.inicio h2{font:600 28px/1.2 var(--display);margin:6px 0 2px}
+.i-hero{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin:16px 0 8px}
+@media (max-width:860px){.i-hero{grid-template-columns:1fr}}
+.i-cx{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.i-cx h3{margin:0 0 8px;font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.i-nums{display:flex;gap:18px;flex-wrap:wrap;margin:4px 0 8px}
+.i-nums div b{display:block;font:600 30px/1.1 var(--display);color:var(--enf-esc)}
+.i-nums div span{font-size:13.5px;color:var(--muted)}
+.i-alerta{border-left:5px solid var(--alerta)}
+.i-alerta ul{margin:6px 0 0;padding-left:18px;font-size:14.5px}
+.i-sec{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:22px 0 10px}
+.i-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.i-tg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-align:left;display:flex;flex-direction:column;gap:4px}
+.i-tg:hover{border-color:var(--enf);box-shadow:0 6px 16px rgba(0,0,0,.06)}
+.i-tg b{font:600 28px/1 var(--display);color:var(--enf-esc)}
+.i-tg.zero{opacity:.6}
+.i-tg.atr b{color:var(--alerta)}
+.i-tg span{font-weight:600}
+.i-tg small{color:var(--muted);font-size:13px;line-height:1.35}
 .creditos{font-size:12.5px;color:var(--muted);margin-top:24px}
 [hidden]{display:none!important}
 </style>
@@ -147,12 +166,28 @@ button.barra:hover .trilho span{background:var(--enf-esc)}
 <header class="topo">
   <div><h1>Nursing panel</h1><div class="sub">De Olho na Pele · <span id="posto">Example health post</span></div></div>
   <div class="abas" role="group" aria-label="View">
-    <button type="button" data-aba="casos" aria-pressed="true">Cases</button>
+    <button type="button" data-aba="inicio" aria-pressed="true">Start</button>
+    <button type="button" data-aba="casos" aria-pressed="false">Cases</button>
     <button type="button" data-aba="est" aria-pressed="false">Statistics</button>
   </div>
 </header>
 <main>
-  <div id="vCasos">
+  <section id="vInicio" class="inicio">
+    <h2 id="iSaud">Good morning, Nurse Rita</h2>
+    <p class="quem"><span id="iHoje"></span> · Example health post · Example municipality</p>
+    <div class="i-hero">
+      <div class="i-cx">
+        <h3>Today at the post</h3>
+        <div class="i-nums" id="iNums"></div>
+        <p class="quem">Everything goes through the nursing team before it reaches the doctor, and comes back here after. Each case stays linked to its responsible doctor.</p>
+        <button type="button" class="bt pri" id="iAbre">Open the work list</button>
+      </div>
+      <div class="i-cx i-alerta" id="iAtras"></div>
+    </div>
+    <h3 class="i-sec">My queues</h3>
+    <div class="i-grade" id="iGrade"></div>
+  </section>
+  <div id="vCasos" hidden>
     <div class="filas" id="filas" role="group" aria-label="Work queues"></div>
     <div class="grade">
       <div class="lista" id="lista" aria-label="Cases in this queue"></div>
@@ -281,7 +316,7 @@ var CASOS=[];
   novo('DOP-0981','Hugo E.',74,'M','Nose · lesion after biopsy','phone at the post','d3','encaminhado',5,[['enf','Nursing check done'],['med','Biopsy indicated','preparo'],['enf','Biopsy done','laudo_esp'],['enf','Report received','laudo_ok'],['med','Referred to surgery (another level of care)']],{motivoFim:'Referred to surgery'});
 })();
 
-var FILA='conferir', ATUAL=null, ABA='casos';
+var FILA='conferir', ATUAL=null, ABA='inicio';
 
 /* O que falta para fechar o ciclo, em linguagem da enfermagem. */
 function falta(c){
@@ -663,10 +698,32 @@ function desenhaEst(){
   [].forEach.call(el.querySelectorAll('button.barra'),function(b){ b.addEventListener('click',function(){ FILA=porEtapa[+b.dataset.i].id; ATUAL=null; trocaAba('casos'); }); });
 }
 
+/* ---------- inicio ---------- */
+var DESC={conferir:'New cases to check: registration, consent, destination.',medico:'Waiting for the doctor’s assessment.',dermato:'The doctor asked for a dermoscopy at the post.',exames:'Waiting for exam results.',preparo:'Consent, anticoagulants and pre-biopsy exams.',mutirao:'Scheduled for the biopsy session.',laudo_esp:'Biopsy done; waiting for the pathology report.',laudo_ok:'Report arrived; send it to the responsible doctor.',retorno:'New photo of the same lesion scheduled.',fechado:'Cycle closed.',encaminhado:'Referred to another level of care.'};
+function desenhaInicio(){
+  var d=new Date(), hh=d.getHours();
+  document.getElementById('iSaud').textContent=(hh<12?'Good morning':(hh<18?'Good afternoon':'Good evening'))+', Nurse Rita';
+  document.getElementById('iHoje').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  var abertos=CASOS.filter(function(c){return c.etapa!=='fechado'&&c.etapa!=='encaminhado';});
+  var minha=CASOS.filter(function(c){return ['conferir','dermato','exames','preparo','mutirao','laudo_esp','laudo_ok','retorno'].indexOf(c.etapa)>=0;}).length;
+  document.getElementById('iNums').innerHTML='<div><b>'+abertos.length+'</b><span>open cases</span></div><div><b>'+minha+'</b><span>with the nursing team</span></div><div><b>'+CASOS.filter(function(c){return c.etapa==='medico';}).length+'</b><span>with the doctors</span></div>';
+  var atr=abertos.filter(urgente);
+  document.getElementById('iAtras').innerHTML='<h3>Needs attention</h3>'+(atr.length?'<ul>'+atr.map(function(c){return '<li><b>'+esc(c.nome)+'</b> · '+esc(ET[c.etapa].nome)+' · '+dias(c.desde)+' days</li>';}).join('')+'</ul>':'<p class="quem">Nothing overdue.</p>');
+  var g=document.getElementById('iGrade'); g.innerHTML='';
+  ORDEM_FILAS.filter(function(id){return id!=='todos';}).forEach(function(id){
+    var L=CASOS.filter(function(c){return c.etapa===id;}), n=L.length, at=L.filter(urgente).length;
+    var b=document.createElement('button'); b.type='button'; b.className='i-tg'+(n?'':' zero')+(at?' atr':'');
+    b.innerHTML='<b>'+n+'</b><span>'+esc(ET[id].fila)+'</span><small>'+esc(DESC[id])+(at?' · '+at+' overdue':'')+'</small>';
+    b.addEventListener('click',function(){ FILA=id; ATUAL=null; trocaAba('casos'); });
+    g.appendChild(b);
+  });
+}
+document.getElementById('iAbre').addEventListener('click',function(){ trocaAba('casos'); });
+
 /* ---------- geral ---------- */
-function desenha(){ desenhaFilas(); desenhaLista(); desenhaFicha(); if(ABA==='est') desenhaEst(); }
+function desenha(){ desenhaFilas(); desenhaLista(); desenhaFicha(); if(ABA==='est') desenhaEst(); if(ABA==='inicio') desenhaInicio(); }
 function trocaAba(a){
-  ABA=a; document.getElementById('vCasos').hidden=a!=='casos'; document.getElementById('vEst').hidden=a!=='est';
+  ABA=a; document.getElementById('vCasos').hidden=a!=='casos'; document.getElementById('vEst').hidden=a!=='est'; document.getElementById('vInicio').hidden=a!=='inicio';
   [].forEach.call(document.querySelectorAll('[data-aba]'),function(b){ b.setAttribute('aria-pressed',b.dataset.aba===a?'true':'false'); });
   desenha();
 }
