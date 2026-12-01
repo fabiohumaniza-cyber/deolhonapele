@@ -57,3 +57,23 @@ var SESSOES=[{dia:'Thu 10 Dec',med:'Dr. Paulo Matos',vagas:8},{dia:'Tue 15 Dec',
 var CHAVE_REDE='dop_rede_demo_v1';
 function redeCarrega(){ try{ var r=JSON.parse(localStorage.getItem(CHAVE_REDE)||'null'); if(r&&r.P) return r; }catch(e){} return {P:JSON.parse(JSON.stringify(BASE)),F:{feito:false},MED:JSON.parse(JSON.stringify(MEDICOS)),SES:JSON.parse(JSON.stringify(SESSOES))}; }
 function redeSalva(R){ try{ localStorage.setItem(CHAVE_REDE,JSON.stringify(R)); }catch(e){} }
+
+/* 01/12/2026 (Fabio): what the patient answered in the phone app, for the doctor and the nursing team to check (invented, derived from the case). */
+function respostasHtml(p){
+  var ele=/raised|bump|nodule|lump/i.test(p.l), abc=(p.id%4)+1, efg=ele?2:null, rf=(p.id%3)+2, monk=(p.id%6)+2;
+  var al=[]; if(/bleed/i.test(p.l+p.it)) al.push('Bleeding'); if(/not heal|sore/i.test(p.l)) al.push('Sore that does not heal'); if(/grew|changed/i.test(p.l)) al.push('New or changed lesion'); if(/back|shoulder|scalp/i.test(p.l)) al.push('Blind spot: the person cannot see it'); if(/nose|cheek|lip|ear|forehead/i.test(p.l)) al.push('H zone of the face'); if(/hand|foot|nail|palm/i.test(p.l)) al.push('Hand, foot or nail'); if(!al.length) al.push('No alert');
+  function r(q,a){ return '<tr><td>'+q+'</td><td>'+a+'</td></tr>'; }
+  return '<table class="tab"><tr><th colspan="2">The lesion (ABCDE · EFG)</th></tr>'+
+   r('Where on the body',p.l.split(' · ').pop())+r('How long has it been there?',abc>2?'More than a year':'A few months')+
+   r('Has it grown?',abc>2?'Yes':'I think so')+r('Has it changed colour?',abc>3?'Yes':'No')+r('Has it changed shape?',abc>2?'I think so':'No')+
+   r('Halves (figure)',abc>1?'Different halves':'I think they are equal')+r('Border (figure)',abc>2?'Jagged, like a map':'Smooth')+r('Colour (figure)',abc>3?'Two or more colours':'One colour')+
+   r('Bleeds, itches, hurts?',/bleed/i.test(p.l+p.it)?'Bleeds':'No')+r('Is it raised?',ele?'Yes, firm when pressed':'No')+r('Different from the other moles?',abc>2?'Yes':'No')+
+   r('Reference photo chosen',abc>3?'“Brown spot with a jagged edge, like a map”':'None: general path')+
+   '<tr><th colspan="2">The person (risk factors and background)</th></tr>'+
+   r('Skin that burns easily in the sun',rf>3?'Yes':'No')+r('Long time in the sun (work)',rf>2?'Yes':'No')+r('Strong sunburn with blisters',rf>4?'Yes':'No')+r('Skin cancer in the family',rf>3?'Yes':'No')+r('Many moles',rf>4?'Yes':'No')+
+   r('Skin tone (Monk scale)',monk+' of 10')+r('Background','Hypertension; uses aspirin')+
+   '<tr><th colspan="2">Scores (never added together)</th></tr>'+
+   r('ABCDE (lesion)','<b>'+abc+'</b> of 5')+r('EFG (lesion)',efg?'<b>'+efg+'</b> of 3':'not asked (flat lesion)')+r('Risk factors (person)','<b>'+rf+'</b> of 5')+
+   '<tr><th colspan="2">Alerts</th></tr>'+al.map(function(a){return '<tr><td colspan="2">⚠ '+a+'</td></tr>';}).join('')+
+   '</table><p class="nota">Invented answers. The scores are the author’s counts from published instruments, not validated.</p>';
+}
