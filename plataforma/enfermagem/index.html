@@ -157,6 +157,17 @@ button.barra:hover .trilho span{background:var(--enf-esc)}
 .i-tg.atr b{color:var(--alerta)}
 .i-tg span{font-weight:600}
 .i-tg small{color:var(--muted);font-size:13px;line-height:1.35}
+.avisos{display:flex;flex-direction:column;gap:8px}
+.av{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;cursor:pointer;font:inherit;color:inherit}
+.av:hover{border-color:var(--enf);box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.av .tag{flex:0 0 auto;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+.av .tag.med{background:#EAF0FA;color:#2E4F86}.av .tag.pac{background:#FBF1E1;color:#8A5A12}.av .tag.lab{background:#F4E8EC;color:#8A2E45}
+.av .tx{flex:1}.av .tx b{font-size:15px}.av .tx p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.av .q{flex:0 0 auto;font-size:12.5px;color:var(--muted)}
+.av-vazio{font-size:14px;color:var(--muted)}
+.nav-n{display:inline-block;min-width:20px;padding:1px 7px;border-radius:999px;background:var(--alerta);color:#fff;font-size:11px;margin-left:6px;letter-spacing:0;vertical-align:1px}
+.chega{border-left:5px solid #C08A2E;background:#FFF8EC;border-radius:10px;padding:10px 14px;margin:12px 0}
+.chega small{display:block;color:var(--muted);font-size:12.5px;margin-bottom:2px}
 .creditos{font-size:12.5px;color:var(--muted);margin-top:24px}
 [hidden]{display:none!important}
 </style>
@@ -184,6 +195,8 @@ button.barra:hover .trilho span{background:var(--enf-esc)}
       </div>
       <div class="i-cx i-alerta" id="iAtras"></div>
     </div>
+    <h3 class="i-sec">Updates on my patients <span class="nav-n" id="nAv"></span></h3>
+    <div class="avisos" id="avisos"></div>
     <h3 class="i-sec">My queues</h3>
     <div class="i-grade" id="iGrade"></div>
   </section>
@@ -377,6 +390,7 @@ function desenhaFicha(){
   html+='<label class="quem" style="display:block;margin-top:4px">Change<br><select id="selMed"><option value="">—</option>';
   for(var k in MEDICOS) html+='<option value="'+k+'"'+(c.medico===k?' selected':'')+'>'+esc(MEDICOS[k])+'</option>';
   html+='</select></label><div class="lig">Every stage of this case is linked to this doctor: exams, biopsy, report and messages.</div></div></div>';
+  if(c._chega) html+='<div class="chega"><small>Just arrived · '+esc(c._chega.quem)+'</small>'+esc(c._chega.o)+'</div>';
 
   /* onde o caso esta */
   html+='<section class="bloco"><h3>Where the case stands</h3><ul class="ciclo">';
@@ -720,8 +734,39 @@ function desenhaInicio(){
 }
 document.getElementById('iAbre').addEventListener('click',function(){ trocaAba('casos'); });
 
+/* 01/12/2026 (Fabio): updates tied to the patient. Clicking opens that patient's record, with what arrived on top. */
+var AV=[
+ {cod:'DOP-1022',de:'med',quem:'Dr. Ana Ribeiro',o:'“Ask her to stop aspirin 7 days before the biopsy, if her doctor agrees.”',q:'08:05',chat:'med'},
+ {cod:'DOP-1027',de:'lab',quem:'Laboratory',o:'Coagulation tests arrived: normal.',q:'07:40',exame:'Coagulation tests'},
+ {cod:'DOP-0998',de:'pac',quem:'Patient',o:'“I sent the new photo of the mole, as you asked.”',q:'yesterday',chat:'pac'},
+ {cod:'DOP-1008',de:'lab',quem:'Pathology',o:'Biopsy report arrived; it goes to the responsible doctor.',q:'yesterday'}
+];
+var TAGAV={med:'Doctor',pac:'Patient',lab:'Exam'};
+function casoCod(k){ for(var i=0;i<CASOS.length;i++) if(CASOS[i].cod===k) return CASOS[i]; }
+function desenhaAvisos(){
+  var el=document.getElementById('avisos'), n=AV.filter(function(a){return !a.lido;}).length, b=document.getElementById('nAv');
+  b.textContent=n||''; b.style.display=n?'':'none';
+  if(!n){ el.innerHTML='<p class="av-vazio">No new updates. Everything that arrives shows here, already tied to its patient.</p>'; return; }
+  el.innerHTML='';
+  AV.forEach(function(a){ if(a.lido) return; var c=casoCod(a.cod);
+    var x=document.createElement('button'); x.type='button'; x.className='av';
+    x.innerHTML='<span class="tag '+a.de+'">'+TAGAV[a.de]+'</span><span class="tx"><b>'+esc(c.nome)+'</b><p>'+esc(a.quem)+' · '+esc(a.o)+'</p></span><span class="q">'+a.q+'</span>';
+    x.addEventListener('click',function(){ abreAviso(a); }); el.appendChild(x); });
+}
+function abreAviso(a){
+  var c=casoCod(a.cod);
+  if(!a.feito){ a.feito=true;
+    if(a.chat==='med') c.chatMed.push({de:'ele',t:a.o.replace(/[“”]/g,'')});
+    if(a.chat==='pac') c.chatPac.push({de:'ele',t:a.o.replace(/[“”]/g,'')});
+    if(a.exame&&c.exames) c.exames.forEach(function(e){ if(e.nome===a.exame) e.ok=true; });
+    h(c,a.de==='lab'?'sis':a.de,a.quem+': '+a.o.replace(/[“”]/g,''));
+  }
+  a.lido=true; c._chega=a; FILA=c.etapa; ATUAL=c; trocaAba('casos'); desenhaAvisos();
+  window.scrollTo(0,0);
+}
+
 /* ---------- geral ---------- */
-function desenha(){ desenhaFilas(); desenhaLista(); desenhaFicha(); if(ABA==='est') desenhaEst(); if(ABA==='inicio') desenhaInicio(); }
+function desenha(){ desenhaFilas(); desenhaLista(); desenhaFicha(); if(ABA==='est') desenhaEst(); if(ABA==='inicio'){ desenhaInicio(); desenhaAvisos(); } }
 function trocaAba(a){
   ABA=a; document.getElementById('vCasos').hidden=a!=='casos'; document.getElementById('vEst').hidden=a!=='est'; document.getElementById('vInicio').hidden=a!=='inicio';
   [].forEach.call(document.querySelectorAll('[data-aba]'),function(b){ b.setAttribute('aria-pressed',b.dataset.aba===a?'true':'false'); });

@@ -146,6 +146,23 @@ body{margin:0;background:var(--creme);color:var(--tinta);
   text-transform:uppercase;color:var(--azul);background:var(--azul-bg);padding:3px 9px;border-radius:20px}
 
 /* ── porta de comunicação ── */
+.avisos{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
+.avi{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1px solid var(--linha,#E6E0D3);border-radius:14px;padding:12px 16px;cursor:pointer;font:inherit;color:inherit}
+.avi:hover{border-color:#9DB8AC;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.avi .avt{flex:0 0 auto;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+.avi .avt.med{background:#EAF0FA;color:#2E4F86}.avi .avt.enf{background:#E6F2EC;color:#22604a}.avi .avt.pac{background:#FBF1E1;color:#8A5A12}.avi .avt.lab{background:#F4E8EC;color:#8A2E45}
+.avi .avx{flex:1}.avi .avx b{font-size:14.5px}.avi .avx p{margin:2px 0 0;font-size:12.5px;color:var(--tinta2)}
+.avi .avq{flex:0 0 auto;font-size:12px;color:var(--tinta2)}
+.av-vazio{font-size:13px;color:var(--tinta2);padding:6px 2px}
+.nav-n{display:inline-block;min-width:20px;padding:1px 7px;border-radius:999px;background:#B5462F;color:#fff;font-size:11px;margin-left:6px;vertical-align:1px}
+dialog.jan{border:0;border-radius:18px;padding:0;width:min(640px,94vw);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog.jan::backdrop{background:rgba(20,30,26,.45)}
+.jan .cab{background:#1F4D3D;color:#fff;padding:16px 20px}.jan .cab h3{margin:0;font-size:19px}.jan .cab p{margin:3px 0 0;font-size:13px;opacity:.85}
+.jan .cor{padding:16px 20px}
+.jan .chega{border-left:4px solid #C08A2E;background:#FFF8EC;border-radius:8px;padding:10px 12px;margin:0 0 12px;font-size:14px}
+.jan .chega small{display:block;color:var(--tinta2);font-size:12px;margin-bottom:3px}
+.jan .resp{display:flex;gap:8px;margin-top:10px}.jan .resp input{flex:1;padding:9px 11px;border:1px solid #D9D2C3;border-radius:10px;font:inherit}
+.jan .pe{display:flex;justify-content:flex-end;padding:0 20px 16px}
 .porta{margin-top:16px;background:linear-gradient(100deg,#EFF2F9,#F7F5F0);border:1px solid #D3DCEC;
   border-radius:15px;padding:15px 18px;display:flex;align-items:center;gap:15px}
 .porta .ico{width:40px;height:40px;border-radius:11px;background:#fff;border:1px solid #D3DCEC;
@@ -246,16 +263,9 @@ a.btn-pesca[aria-disabled="true"]{background:rgba(255,255,255,.28);color:rgba(25
     You do not choose the patient, and that is what makes sure nobody is left behind.
     In this demonstration, the next lesion opens in the doctor’s tool, with public images from the ISIC Archive.</p>
 
-  <!-- COMMUNICATION DOOR -->
-  <div class="porta">
-    <div class="ico"><svg viewBox="0 0 24 24"><path d="M8 10h8M8 14h5"/><path d="M21 12a8 8 0 1 1-3.2-6.4"/></svg></div>
-    <div>
-      <b>Dr. Henrique Sales has another lesion of the same patient</b>
-      <p>Aparecida R. · he assesses a spot on the forearm; you, the lump on the collarbone.
-        The conversation opened by itself: what one sees may change the other’s report.</p>
-    </div>
-    <button class="btn claro" onclick="conversa()">Open the conversation</button>
-  </div>
+  <!-- UPDATES: each one belongs to a patient; the conversation lives only inside that patient's window -->
+  <div class="sec">Updates on my patients <span class="nav-n" id="nAv"></span></div>
+  <div class="avisos" id="avisos"></div>
 
   <!-- TAGS -->
   <div class="sec">My patients</div>
@@ -335,10 +345,11 @@ a.btn-pesca[aria-disabled="true"]{background:rgba(255,255,255,.28);color:rgba(25
   <div class="rodape">
     <b>Demonstration: the layout only.</b> No number here is real and no button calculates anything;
     it is for browsing and feeling the shape of the doctor’s station.<br>
-    The <b>lock</b> is strict and single: without recording the report and the destination, there is no fishing again. Outlining is a tool, not a duty. The <b>legal deadline</b> lives inside the patient’s tag, not in a loose banner, and the tag warns when someone is close to it (Brazil: Law 12,732/2012, 60 days to the first treatment). The station also follows <b>what it does not treat</b>: referring is not closing; the hand is let go only when someone on the other side has taken it. Each <b>lesion is an island</b>: fishing hands over lesions, not people. Two doctors may fish the same patient with different lesions, and the conversation door between them opens by itself.
+    The <b>lock</b> is strict and single: without recording the report and the destination, there is no fishing again. Outlining is a tool, not a duty. The <b>legal deadline</b> lives inside the patient’s tag, not in a loose banner, and the tag warns when someone is close to it (Brazil: Law 12,732/2012, 60 days to the first treatment). The station also follows <b>what it does not treat</b>: referring is not closing; the hand is let go only when someone on the other side has taken it. Each <b>lesion is an island</b>: fishing hands over lesions, not people. Two doctors may fish the same patient with different lesions. Messages from other doctors, the nursing team, the patient or the laboratory arrive as updates tied to the patient, and open in that patient’s window.
   </div>
 
 </div>
+<dialog class="jan" id="jan" aria-labelledby="janT"><div class="cab"><h3 id="janT"></h3><p id="janS"></p></div><div class="cor" id="janC"></div><div class="pe"><button class="btn" onclick="document.getElementById('jan').close()">Close</button></div></dialog>
 
 <script>
 var F={feito:false};
@@ -361,13 +372,46 @@ function pinta(){
   var n=livre?5:4; document.getElementById('nHoje').textContent=n; document.getElementById('nHoje2').textContent=n;
 }
 document.getElementById('btnpesca').addEventListener('click',function(e){ if(this.getAttribute('aria-disabled')==='true'){ e.preventDefault(); var p=document.getElementById('pend'); p.style.outline='3px solid #C08A2E'; setTimeout(function(){ p.style.outline=''; },900); } });
-function conversa(){
-  document.getElementById('painel').innerHTML='<div class="painel"><h3>Conversation · Aparecida R.</h3><div class="ph">Between the two doctors who hold lesions of the same patient. Invented messages.</div>'+
-   linha('Dr. Henrique Sales','“The forearm spot has a regular border; I am asking for a new photo in 3 months. Anything on your side?”','08:12')+
-   linha('Dr. Marina Alves','“The lump looks deeper; I will ask for an in-person assessment on the biopsy-session day.”','08:20')+
-   '<div style="margin-top:14px"><button class="fechar" onclick="fecha()">close</button></div></div>';
-  rola();
+/* 01/12/2026 (Fabio): nothing loose on the main screen. Each update says who sent it and which patient; clicking opens that patient's window, where the conversation, the exam or the new information lives. */
+var PAC={
+ apa:{n:'Aparecida R.',s:'57 years · lump on the right collarbone · your lesion; Dr. Henrique holds a spot on the forearm',h:['Patient sent 3 photos with the ball · 28 Nov','Nursing checked the case · 29 Nov']},
+ jos:{n:'José F.',s:'64 years · spot on the left forearm · you asked for a blood test before the biopsy',h:['You asked for a blood count and coagulation · 25 Nov']},
+ mar:{n:'Maria S.',s:'49 years · lower lip · watch over time',h:['You advised a new photo in 3 months · 2 Sep']},
+ seb:{n:'Sebastião N.',s:'71 years · back of the right hand · biopsy taken on 18 Nov',h:['Biopsy session · 18 Nov']}
+};
+var AV=[
+ {p:'apa',de:'med',quem:'Dr. Henrique Sales',o:'Conversation about another lesion of the same patient',q:'08:12',
+  m:[['Dr. Henrique Sales','“The forearm spot has a regular border; I am asking for a new photo in 3 months. Anything on your side?”','08:12']],resp:true},
+ {p:'jos',de:'enf',quem:'Nursing · Example health post',o:'Exam results arrived',q:'07:55',
+  m:[['Nursing','“Blood count and coagulation are attached; platelets normal. He can go to the biopsy session.”','07:55']]},
+ {p:'mar',de:'pac',quem:'Patient',o:'New information: “the spot bled when I shaved”',q:'yesterday',
+  m:[['Maria S.','“The spot bled when I shaved. I sent a new photo.”','yesterday · 19:40']],resp:true},
+ {p:'seb',de:'lab',quem:'Pathology',o:'Biopsy report received · the legal deadline starts',q:'yesterday',
+  m:[['Pathology','Report signed on 30 Nov. Invented text for the demonstration.','30 Nov']]}
+];
+var TAG={med:'Doctor',enf:'Nursing',pac:'Patient',lab:'Exam'};
+function desenhaAvisos(){
+  var el=document.getElementById('avisos'), n=AV.filter(function(a){return !a.lido;}).length;
+  document.getElementById('nAv').textContent=n||''; document.getElementById('nAv').style.display=n?'':'none';
+  if(!n){ el.innerHTML='<div class="av-vazio">No new updates. Everything that arrives shows here, already tied to its patient.</div>'; return; }
+  el.innerHTML='';
+  AV.forEach(function(a,i){ if(a.lido) return;
+    var b=document.createElement('button'); b.type='button'; b.className='avi';
+    b.innerHTML='<span class="avt '+a.de+'">'+TAG[a.de]+'</span><span class="avx"><b>'+PAC[a.p].n+'</b><p>'+a.quem+' · '+a.o+'</p></span><span class="avq">'+a.q+'</span>';
+    b.addEventListener('click',function(){ abrePac(i); }); el.appendChild(b); });
 }
+function abrePac(i){
+  var a=AV[i], P=PAC[a.p];
+  document.getElementById('janT').textContent=P.n; document.getElementById('janS').textContent=P.s;
+  var c='<div class="chega"><small>Just arrived · '+a.quem+'</small>'+a.o+'</div>';
+  a.m.forEach(function(m){ c+=linha(m[0],m[1],m[2]); });
+  if(a.resp) c+='<div class="resp"><input id="janR" aria-label="Reply" placeholder="Reply inside this patient’s window"><button class="btn" onclick="responde('+i+')">Send</button></div>';
+  c+='<div class="sec" style="margin-top:16px">Case history</div>'+P.h.map(function(h){return '<div class="lin"><div class="b">'+h+'</div></div>';}).join('');
+  document.getElementById('janC').innerHTML=c;
+  a.lido=true; desenhaAvisos(); document.getElementById('jan').showModal();
+}
+function responde(i){ var r=document.getElementById('janR'); if(!r.value.trim()) return; var a=AV[i]; a.m.push(['Dr. Marina Alves','“'+r.value.trim()+'”','now']); a.resp=true; a.lido=false; abrePac(i); }
+desenhaAvisos();
 function painelPrazo(t,d){
   document.getElementById('painel').innerHTML=
    '<div class="painel"><h3>'+t+'</h3><div class="ph">'+d+'</div>'+
