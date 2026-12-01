@@ -275,12 +275,7 @@ dialog.sp-d::backdrop{background:rgba(20,30,26,.45)}
   </div>
 </div>
 
-<dialog class="sp-d" id="dBio" aria-labelledby="dBioT">
-  <h3 id="dBioT">Indicate biopsy</h3>
-  <p class="sp-nota">Choose the session day by the places left. The doctor who does the biopsy may be another one. The nursing team then takes care of consent, anticoagulants, exams and allergies.</p>
-  <div class="op" id="dBioOp"></div>
-  <div class="pe"><button type="button" class="btn claro" onclick="this.closest('dialog').close()">Cancel</button><button type="button" class="btn" id="dBioOk">Indicate</button></div>
-</dialog>
+
 
 <script>
 var FILAS=[
@@ -297,10 +292,10 @@ var P=[
  {id:4,n:'Maria S.',i:49,l:'Lower lip',f:'devolvidos',d:4,s:'ama',ck:[st('Photo taken','ok','2 Sep'),st('New photo of the same lesion','ok','27 Nov'),st('Treatment plan defined','ama','waiting for you 4 days')],h:['2 Sep · You advised a new photo in 3 months','27 Nov · The new photo arrived'],m:[['Maria S.','“The spot bled when I shaved.”']]},
  {id:5,n:'Antônio R.',i:61,l:'Pearly bump · chest',f:'devolvidos',d:1,s:'verd',ck:[st('Photo taken','ok','20 Nov'),st('Complementary exams in','ok','30 Nov'),st('Treatment plan defined','pend','waiting for you')],h:['24 Nov · You asked for exams','30 Nov · Exams arrived: normal'],m:[['Nursing','“Coagulation tests normal.”']]},
  {id:6,n:'Clara V.',i:35,l:'Small regular mole · arm',f:'conselho',d:2,s:'verd',ck:[st('Photo taken','ok','10 Nov'),st('Advice given','ok','29 Nov'),st('Patient confirmed','pend','2 days')],h:['29 Nov · You advised a new photo in 3 months']},
- {id:7,n:'Lúcia B.',i:59,l:'Black mole, irregular · back',f:'selecao',d:4,s:'verd',ck:[st('Photo taken','ok','18 Nov'),st('Biopsy indicated','ok','27 Nov'),st('Biopsy scheduled','ok','Thu 10 Dec'),st('Biopsy reported'),st('Treatment plan defined')],h:['27 Nov · You indicated biopsy','28 Nov · Scheduled for Thu 10 Dec']},
- {id:8,n:'Sebastião N.',i:71,l:'Back of the right hand',f:'resultados',d:1,s:'ver',ck:[st('Photo taken','ok','2 Nov'),st('Biopsy scheduled','ok','18 Nov'),st('Biopsy reported','ok','30 Nov'),st('Treatment plan defined','ver','60-day clock: 11 days left')],h:['18 Nov · Biopsy in the session (Dr. Paulo Matos)','30 Nov · Report signed']},
+ {id:7,n:'Lúcia B.',i:59,l:'Black mole, irregular · back',f:'selecao',d:4,s:'verd',ck:[st('Photo taken','ok','18 Nov'),st('Biopsy indicated','ok','27 Nov'),st('Biopsy scheduled by the nursing team for Thu 10 Dec','ok','28 Nov'),st('Biopsy reported'),st('Treatment plan defined')],h:['27 Nov · You indicated biopsy','28 Nov · The nursing team scheduled the biopsy for Thu 10 Dec']},
+ {id:8,n:'Sebastião N.',i:71,l:'Back of the right hand',f:'resultados',d:1,s:'ver',ck:[st('Photo taken','ok','2 Nov'),st('Biopsy scheduled by the nursing team for 18 Nov','ok','6 Nov'),st('Biopsy reported','ok','30 Nov'),st('Treatment plan defined','ver','60-day clock: 11 days left')],h:['18 Nov · Biopsy in the session (Dr. Paulo Matos)','30 Nov · Report signed']},
  {id:9,n:'Raul D.',i:66,l:'Raised mole · back',f:'presencial',d:6,s:'ama',ck:[st('Photo taken','ok','15 Nov'),st('In-person assessment confirmed','ama','pending 6 days'),st('Treatment plan defined')],h:['25 Nov · You asked for an in-person assessment']},
- {id:10,n:'Jorge N.',i:58,l:'Mole that grew · shoulder',f:'semresposta',d:10,s:'ver',ck:[st('Photo taken','ok','1 Nov'),st('Biopsy scheduled','ok','19 Nov'),st('Came to the session','ver','missed · 10 days')],h:['19 Nov · Missed the biopsy session','24 Nov · Nursing called twice']},
+ {id:10,n:'Jorge N.',i:58,l:'Mole that grew · shoulder',f:'semresposta',d:10,s:'ver',ck:[st('Photo taken','ok','1 Nov'),st('Biopsy scheduled by the nursing team for 19 Nov','ok','8 Nov'),st('Came to the session','ver','missed · 10 days')],h:['19 Nov · Missed the biopsy session','24 Nov · Nursing called twice']},
  {id:11,n:'Terezinha M.',i:68,l:'Melanoma · left leg',f:'oncologia',d:26,s:'ver',ck:[st('Biopsy reported','ok','2 Oct'),st('Referred to oncology','ok','5 Oct'),st('Other service confirmed','ver','not yet · 34 days of 60 used')],h:['5 Oct · Referred to oncology']},
  {id:12,n:'Teresa G.',i:52,l:'Regular mole · hand',f:'fechados',d:8,s:'verd',ck:[st('Photo taken','ok','15 Nov'),st('Advice given','ok','23 Nov'),st('Cycle closed','ok','23 Nov')],h:['23 Nov · Reassured and closed']}
 ];
@@ -333,7 +328,7 @@ function ficha(){
   if(p.f!=='fechados'){
     c+='<div class="sp-h3">Requests</div><div class="sp-acoes">'+
      '<button class="enf" onclick="pede(\'photo\')">New photo</button><button class="enf" onclick="pede(\'dermo\')">New dermoscopy</button><button class="enf" onclick="pede(\'exams\')">Complementary exams</button>'+
-     '<button class="bio" onclick="abreBio()">Indicate biopsy</button><button class="bio" onclick="vai(\'presencial\',\'In-person assessment confirmed\',\'You asked for an in-person assessment or minor procedure\')">In-person / minor procedure</button>'+
+     '<button class="bio" onclick="indicaBio()">Indicate biopsy</button><button class="bio" onclick="vai(\'presencial\',\'In-person assessment confirmed\',\'You asked for an in-person assessment or minor procedure\')">In-person / minor procedure</button>'+
      '<button onclick="vai(\'tempo\',\'New photo of the same lesion\',\'You asked to watch over time: new photo in 3 months\')">Watch over time</button>'+
      '<button class="fim" onclick="vai(\'fechados\',\'Cycle closed\',\'You advised and closed the case\',true)">Advise and close</button><button class="fim" onclick="vai(\'oncologia\',\'Other service confirmed\',\'You referred to oncology\')">Refer to oncology</button>'+
      '<button onclick="fala()">Talk to the nursing team</button></div>';
@@ -345,9 +340,9 @@ function hoje(){ return new Date().toLocaleDateString('en-GB',{day:'numeric',mon
 function vai(fila,passo,hist,ok){ var p=SEL; p.f=fila; p.d=0; p.s='verd'; p.ck=p.ck.filter(function(x){ return !(x.t==='Treatment plan defined'&&x.e!=='ok'); }); p.ck.forEach(function(x){ if(x.e==='ver'||x.e==='ama'){ if(ok||/waiting for you/.test(x.q)){ x.e='ok'; x.q=hoje(); } } });
   p.ck.push(st(passo,ok?'ok':'pend',ok?hoje():'just asked')); p.h.push(hoje()+' · '+hist); FILA=fila; try{history.replaceState(null,'','?fila='+FILA);}catch(e){} desenha(); }
 function pede(q){ var t={photo:['Second photo with the ball','You asked the nursing team for a new photo'],dermo:['Dermoscopy taken','You asked for a dermoscopy at the post'],exams:['Complementary exams in','You asked for complementary exams']}[q]; vai('enviados',t[0],t[1]); }
-function abreBio(){ var o=document.getElementById('dBioOp'); o.innerHTML=DIAS.map(function(d,i){ var cheio=d[1]>=d[2]; return '<label><input type="radio" name="dia" value="'+i+'"'+(cheio?' disabled':'')+(i===0?' checked':'')+'> '+d[0]+' · '+d[1]+' of '+d[2]+' places · '+d[3]+'</label>'; }).join(''); document.getElementById('dBio').showModal(); }
-document.getElementById('dBioOk').addEventListener('click',function(){ var r=document.querySelector('input[name=dia]:checked'); if(!r) return; var d=DIAS[+r.value]; d[1]++;
-  document.getElementById('dBio').close(); var p=SEL; p.ck.push(st('Biopsy indicated','ok',hoje())); vai('selecao','Biopsy scheduled','You indicated biopsy · session '+d[0]+' ('+d[3]+')'); p.ck[p.ck.length-1].q=d[0]; p.ck[p.ck.length-1].e='ok'; p.ck.push(st('Biopsy reported')); p.ck.push(st('Treatment plan defined')); ficha(); });
+function indicaBio(){ var p=SEL; p.ck.push(st('Biopsy indicated','ok',hoje()));
+  vai('selecao','Biopsy waiting for confirmation by the nursing team','You indicated biopsy; the nursing team schedules the session day');
+  p.ck[p.ck.length-1].q='the nursing team picks the day by the places'; p.ck.push(st('Biopsy reported')); p.ck.push(st('Treatment plan defined')); ficha(); }
 function fala(){ var p=SEL; p.m=p.m||[]; p.m.push(['Dr. Marina Alves','“Please check with the patient and tell me.” (example message)']); p.h.push(hoje()+' · You wrote to the nursing team'); ficha(); }
 desenha();
 </script>
