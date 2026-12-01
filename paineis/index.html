@@ -1146,6 +1146,12 @@ function mosExemploPronto(){
   mosStatus('<b>Example.</b> The three overlapping photos above, joined into one by the app. In the service, the app does this by itself on the health unit computer; then the examiner marks the lesion on the joined photo.');
   document.getElementById('btMosUsa').disabled=false;
 }
+
+/* 01/12/2026 (Fabio): ?abrir=enfermagem|paciente|medico abre direto o painel pedido (botoes da pagina /plataforma/) */
+window.addEventListener('load',function(){
+  var m=/[?&]abrir=(enfermagem|paciente|medico)\b/.exec(location.search); if(!m) return;
+  setTimeout(function(){ try{ ({enfermagem:ferrEnf,paciente:ferrPac,medico:ferrMed})[m[1]](); }catch(e){} },300);
+});
 </script>
 </body>
 </html>
