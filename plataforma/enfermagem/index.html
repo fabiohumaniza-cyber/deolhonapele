@@ -119,6 +119,9 @@ button.barra:hover .trilho span{background:var(--enf-esc)}
 .trilho{height:16px;background:#eeece6;border-radius:4px;overflow:hidden}
 .trilho span{display:block;height:100%;background:var(--enf);border-radius:0 4px 4px 0}
 .barra .val{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.apoio{margin:10px 0 0;padding-left:20px;font-size:14.5px}
+.apoio li{margin:3px 0}
+#aProf button[aria-pressed="true"]{background:var(--enf);color:#fff}
 .creditos{font-size:12.5px;color:var(--muted);margin-top:24px}
 [hidden]{display:none!important}
 </style>
@@ -162,6 +165,14 @@ button.barra:hover .trilho span{background:var(--enf-esc)}
     <div class="palco" id="fPalco"><img id="fImg" alt="Photo to be marked"><svg id="fSvg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div>
   </div>
   <div class="pe"><button type="button" class="bt" id="fCancela">Cancel</button><button type="button" class="bt pri" id="fSalva" disabled>Save to the case</button></div>
+</div></dialog>
+
+<dialog id="dApoio"><div class="dlg">
+  <h3>Refer to a support professional</h3>
+  <p class="nota">The referral goes into the case history. The responsible doctor sees it.</p>
+  <div class="acoes" id="aProf" role="group" aria-label="Support professional"></div>
+  <textarea id="aTxt" placeholder="Reason for the referral (optional)"></textarea>
+  <div class="pe"><button type="button" class="bt" id="aFecha">Cancel</button><button type="button" class="bt pri" id="aEnvia" disabled>Refer</button></div>
 </div></dialog>
 
 <dialog id="dChat"><div class="dlg">
@@ -325,6 +336,11 @@ function desenhaFicha(){
   /* conversas */
   html+='<section class="bloco"><h3>Talk</h3><div class="acoes"><button type="button" class="bt med" data-chat="med">Talk to the doctor'+(c.chatMed.length?' ('+c.chatMed.length+')':'')+'</button><button type="button" class="bt pac" data-chat="pac">Talk to the patient'+(c.chatPac.length?' ('+c.chatPac.length+')':'')+'</button></div></section>';
 
+  /* rede de apoio */
+  html+='<section class="bloco"><h3>Support professionals</h3><div class="acoes"><button type="button" class="bt" id="btApoio">Refer to a support professional</button></div>';
+  if(c.apoio&&c.apoio.length){ html+='<ul class="apoio">'+c.apoio.map(function(a){ return '<li><b>'+esc(a.prof)+'</b> · '+fmt(a.d)+(a.nota?' · '+esc(a.nota):'')+'</li>'; }).join('')+'</ul>'; }
+  html+='</section>';
+
   /* historico */
   html+='<section class="bloco"><h3>History of this patient</h3><ul class="hist">';
   c.hist.slice().reverse().forEach(function(x){ html+='<li class="'+x.quem+'"><span class="h">'+fmt(x.d)+' · '+({enf:'nursing',med:'doctor',pac:'patient',sis:'system'}[x.quem])+'</span>'+esc(x.txt)+'</li>'; });
@@ -339,6 +355,7 @@ function desenhaFicha(){
   });
   [].forEach.call(el.querySelectorAll('[data-foto]'),function(b){ b.addEventListener('click',function(){ abreFoto(b.dataset.foto); }); });
   [].forEach.call(el.querySelectorAll('[data-chat]'),function(b){ b.addEventListener('click',function(){ abreChat(b.dataset.chat); }); });
+  document.getElementById('btApoio').addEventListener('click',abreApoio);
   acoesDaEtapa(c);
 }
 function nomeFoto(t){ return {telefone:'Phone photo',dermato:'Dermatoscope photo',exame:'Dermoscopy exam'}[t]; }
@@ -470,6 +487,22 @@ document.getElementById('cEnvia').addEventListener('click',function(){
   (CH==='med'?c.chatMed:c.chatPac).push({de:'eu',t:t});
   h(c,'enf',(CH==='med'?'Message to '+MEDICOS[c.medico]:'Message to the patient')+': '+t);
   document.getElementById('cTxt').value=''; desenhaChat();
+});
+
+/* ---------- encaminhamento a profissional de apoio ---------- */
+var PROFS=['Social worker','Psychologist','Psychiatrist','Nutritionist'], dA=document.getElementById('dApoio'), PROF=null;
+function abreApoio(){
+  PROF=null; var box=document.getElementById('aProf'); box.innerHTML='';
+  PROFS.forEach(function(p){ var b=document.createElement('button'); b.type='button'; b.className='bt'; b.textContent=p; b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',function(){ PROF=p; [].forEach.call(box.children,function(x){ x.setAttribute('aria-pressed',x===b?'true':'false'); }); document.getElementById('aEnvia').disabled=false; }); box.appendChild(b); });
+  document.getElementById('aTxt').value=''; document.getElementById('aEnvia').disabled=true; dA.showModal();
+}
+document.getElementById('aFecha').addEventListener('click',function(){ dA.close(); });
+document.getElementById('aEnvia').addEventListener('click',function(){
+  var c=ATUAL, nota=document.getElementById('aTxt').value.trim(); if(!PROF) return;
+  (c.apoio=c.apoio||[]).push({prof:PROF,nota:nota,d:new Date()});
+  h(c,'enf','Referred to the '+PROF.toLowerCase()+(nota?': '+nota:''));
+  dA.close(); desenha();
 });
 
 /* ---------- estatistica ---------- */
