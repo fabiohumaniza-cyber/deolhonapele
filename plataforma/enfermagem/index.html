@@ -126,6 +126,18 @@ button.barra:hover .trilho span{background:var(--enf-esc)}
 .ecobox svg{width:100%;height:auto;display:block}
 .ecol{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
 .ecol select{font:inherit;font-size:14px;padding:4px 6px;border-radius:8px;border:1px solid var(--line)}
+.eco-dlg{max-width:min(1040px,96vw)}
+.eco-barra{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.eco-barra select,.eco-barra input{font:inherit;font-size:14.5px;padding:6px 8px;border:1px solid var(--line);border-radius:8px}
+.eco-barra input{flex:1 1 200px}
+.eco-grade{display:grid;grid-template-columns:1fr 250px;gap:12px}
+@media (max-width:760px){.eco-grade{grid-template-columns:1fr}}
+.eco-tela{background:#faf8f3;border:1px solid var(--line);border-radius:12px;overflow:hidden;touch-action:none}
+.eco-tela svg{display:block;width:100%;height:auto;user-select:none}
+.eco-tela g.no{cursor:grab}
+.eco-lado{background:#faf8f3;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px}
+.eco-lado label{display:block;margin:8px 0 2px;font-weight:600;font-size:13.5px}
+.eco-lado select,.eco-lado input{font:inherit;font-size:14px;width:100%;padding:5px 6px;border:1px solid var(--line);border-radius:8px}
 .creditos{font-size:12.5px;color:var(--muted);margin-top:24px}
 [hidden]{display:none!important}
 </style>
@@ -179,11 +191,20 @@ button.barra:hover .trilho span{background:var(--enf-esc)}
   <div class="pe"><button type="button" class="bt" id="aFecha">Cancel</button><button type="button" class="bt pri" id="aEnvia" disabled>Refer</button></div>
 </div></dialog>
 
-<dialog id="dEco"><div class="dlg">
+<dialog id="dEco" class="eco-dlg"><div class="dlg">
   <h3>Patient’s ecomap</h3>
-  <p class="nota">For each part of the patient’s life, mark the bond. It shows who can help along the cycle (getting to the biopsy, the waiting, the report) and where the strain is.</p>
-  <div id="eLista"></div>
-  <div class="pe"><button type="button" class="bt" id="eFecha">Cancel</button><button type="button" class="bt pri" id="eSalva">Save the ecomap</button></div>
+  <p class="nota">Drag the circles. Tap a circle to choose the bond and its direction. Add people and places by name.</p>
+  <div class="eco-barra">
+    <select id="eAddSel" aria-label="Add from the list"><option value="">Add from the list…</option></select>
+    <input id="eAddTxt" placeholder="or type a name (e.g. daughter Ana)" aria-label="Name">
+    <button type="button" class="bt" id="eAdd">Add</button>
+  </div>
+  <div class="eco-grade">
+    <div class="eco-tela"><svg id="eSvg" viewBox="0 0 640 440" role="img" aria-label="Ecomap editor"></svg></div>
+    <div class="eco-lado" id="eLado"><p class="quem">Tap a circle to edit its bond.</p></div>
+  </div>
+  <p class="quem" style="font-size:13px;margin:8px 0 0">Solid line: strong bond · dashed: weak · red zigzag: stressful · arrows: which way the support or energy flows.</p>
+  <div class="pe"><button type="button" class="bt" id="ePng">Download as image</button><button type="button" class="bt" id="eFecha">Cancel</button><button type="button" class="bt pri" id="eSalva">Save the ecomap</button></div>
 </div></dialog>
 
 <dialog id="dChat"><div class="dlg">
@@ -518,40 +539,92 @@ document.getElementById('aEnvia').addEventListener('click',function(){
   dA.close(); desenha();
 });
 
-/* ---------- ecomapa ---------- */
-var SISTEMAS=['Family at home','Extended family','Friends and neighbours','Work','Religious community','Health post','Social assistance (CRAS)','School','Transport to the biopsy','Other health services'];
-var LIG={'':'No bond / not applicable',forte:'Strong bond',fraco:'Weak bond',estresse:'Stressful bond'};
-var dE=document.getElementById('dEco');
-function abreEco(){
-  var c=ATUAL, box=document.getElementById('eLista'), atual=(c.eco&&c.eco.lig)||{}; box.innerHTML='';
-  SISTEMAS.forEach(function(sis,i){ var row=document.createElement('div'); row.className='ecol';
-    row.innerHTML='<span>'+esc(sis)+'</span><select data-i="'+i+'">'+Object.keys(LIG).map(function(k){return '<option value="'+k+'"'+(atual[sis]===k?' selected':'')+'>'+esc(LIG[k])+'</option>';}).join('')+'</select>';
-    box.appendChild(row); });
-  dE.showModal();
+/* ---------- ecomapa (editor proprio, na ideia dos programas de genograma e ecomapa) ---------- */
+var SISTEMAS=['Family at home','Extended family','Friends and neighbours','Work','Religious community','Health post','Community health agent','Social assistance (CRAS)','School','Transport to the biopsy','Other health services','Leisure'];
+var TIPOS={forte:'Strong bond',fraco:'Weak bond',estresse:'Stressful bond'};
+var DIRS={nenhuma:'No direction',para:'Support flows to the patient',de:'Energy flows from the patient',ambos:'Both ways'};
+var EW=640, EH=440, ED=null, ESEL=null, dE=document.getElementById('dEco');
+function ecoNovo(c){ return {centro:{x:EW/2,y:EH/2},nos:[],d:null}; }
+function ecoCopia(e){ return JSON.parse(JSON.stringify(e)); }
+function posLivre(n){ var a=-Math.PI/2+n*0.9, r=165; return {x:Math.round(EW/2+r*1.25*Math.cos(a)),y:Math.round(EH/2+r*0.95*Math.sin(a))}; }
+function svgEcoDados(E,nome,editor){
+  var s='', cx=E.centro.x, cy=E.centro.y;
+  s+='<defs><marker id="ponta'+(editor?'E':'F')+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f7a5c"/></marker><marker id="pontaR'+(editor?'E':'F')+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b5462f"/></marker></defs>';
+  E.nos.forEach(function(n){
+    var dx=n.x-cx, dy=n.y-cy, L=Math.sqrt(dx*dx+dy*dy)||1, ux=dx/L, uy=dy/L;
+    var x1=cx+ux*58, y1=cy+uy*36, x2=n.x-ux*64, y2=n.y-uy*26, cor=n.tipo==='estresse'?'#b5462f':'#2f7a5c', mk=n.tipo==='estresse'?'pontaR':'ponta';
+    mk+=(editor?'E':'F');
+    var ini=(n.dir==='de'||n.dir==='ambos')?' marker-end="url(#'+mk+')"':'', fim=(n.dir==='para'||n.dir==='ambos')?' marker-start="url(#'+mk+')"':'';
+    if(n.tipo==='estresse'){ var k=10, pts=[]; for(var j=0;j<=k;j++){ var px=x1+(x2-x1)*j/k, py=y1+(y2-y1)*j/k, off=(j===0||j===k)?0:(j%2?6:-6); pts.push((px-off*uy).toFixed(1)+','+(py+off*ux).toFixed(1)); }
+      s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+cor+'" stroke-width="2.5"'+ini+fim+'/>'; }
+    else s+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+cor+'" stroke-width="'+(n.tipo==='forte'?4:2)+'"'+(n.tipo==='fraco'?' stroke-dasharray="7 6"':'')+ini+fim+'/>';
+  });
+  E.nos.forEach(function(n,i){
+    var t=n.nome.length>26?n.nome.slice(0,25)+'…':n.nome;
+    s+='<g class="no" data-i="'+i+'"><ellipse cx="'+n.x+'" cy="'+n.y+'" rx="64" ry="26" fill="#fff" stroke="'+(editor&&ESEL===i?'#2f7a5c':'#c9c3b5')+'" stroke-width="'+(editor&&ESEL===i?3:1.5)+'"/><text x="'+n.x+'" y="'+(n.y+4)+'" text-anchor="middle" font-size="11.5" fill="#1f2a26" font-family="Source Sans 3, sans-serif">'+esc(t)+'</text></g>';
+  });
+  s+='<g class="no" data-i="c"><ellipse cx="'+cx+'" cy="'+cy+'" rx="58" ry="36" fill="#e8f4ef" stroke="#2f7a5c" stroke-width="2.5"/><text x="'+cx+'" y="'+(cy+5)+'" text-anchor="middle" font-size="14" font-weight="600" fill="#22604a" font-family="Source Sans 3, sans-serif">'+esc(nome)+'</text></g>';
+  if(!E.nos.length) s+='<text x="'+cx+'" y="'+(cy+70)+'" text-anchor="middle" font-size="13" fill="#5f6b66">Add people and places around the patient</text>';
+  return s;
 }
+function svgEco(c){ var E=c.eco; if(E.lig) E=migraEco(c); return '<svg viewBox="0 0 '+EW+' '+EH+'" role="img" aria-label="Ecomap of '+esc(c.nome)+'">'+svgEcoDados(E,c.nome,false)+'</svg>'; }
+function migraEco(c){ var E=ecoNovo(c), n=0; Object.keys(c.eco.lig).forEach(function(k){ var p=posLivre(n++); E.nos.push({nome:k,tipo:c.eco.lig[k],dir:'nenhuma',x:p.x,y:p.y}); }); E.d=c.eco.d; c.eco=E; return E; }
+function abreEco(){
+  var c=ATUAL; if(c.eco&&c.eco.lig) migraEco(c);
+  ED=c.eco?ecoCopia(c.eco):ecoNovo(c); ESEL=null;
+  var sel=document.getElementById('eAddSel'); sel.innerHTML='<option value="">Add from the list…</option>'+SISTEMAS.map(function(x){return '<option>'+esc(x)+'</option>';}).join('');
+  document.getElementById('eAddTxt').value=''; desenhaEditor(); dE.showModal();
+}
+function desenhaEditor(){
+  document.getElementById('eSvg').innerHTML=svgEcoDados(ED,ATUAL.nome,true);
+  var lado=document.getElementById('eLado');
+  if(ESEL===null||!ED.nos[ESEL]){ lado.innerHTML='<p class="quem">Tap a circle to edit its bond. Drag to move it. The patient stays at the centre, but can be moved too.</p>'; return; }
+  var n=ED.nos[ESEL];
+  lado.innerHTML='<label for="eNome">Name</label><input id="eNome" value="'+esc(n.nome)+'">'+
+    '<label for="eTipo">Bond</label><select id="eTipo">'+Object.keys(TIPOS).map(function(k){return '<option value="'+k+'"'+(n.tipo===k?' selected':'')+'>'+TIPOS[k]+'</option>';}).join('')+'</select>'+
+    '<label for="eDir">Direction</label><select id="eDir">'+Object.keys(DIRS).map(function(k){return '<option value="'+k+'"'+(n.dir===k?' selected':'')+'>'+DIRS[k]+'</option>';}).join('')+'</select>'+
+    '<div class="acoes" style="margin-top:12px"><button type="button" class="bt" id="eDel">Remove</button></div>';
+  document.getElementById('eNome').addEventListener('input',function(){ n.nome=this.value||'—'; document.getElementById('eSvg').innerHTML=svgEcoDados(ED,ATUAL.nome,true); });
+  document.getElementById('eTipo').addEventListener('change',function(){ n.tipo=this.value; desenhaEditor(); });
+  document.getElementById('eDir').addEventListener('change',function(){ n.dir=this.value; desenhaEditor(); });
+  document.getElementById('eDel').addEventListener('click',function(){ ED.nos.splice(ESEL,1); ESEL=null; desenhaEditor(); });
+}
+document.getElementById('eAdd').addEventListener('click',function(){
+  var nome=document.getElementById('eAddTxt').value.trim()||document.getElementById('eAddSel').value; if(!nome) return;
+  var p=posLivre(ED.nos.length); ED.nos.push({nome:nome,tipo:'forte',dir:'nenhuma',x:p.x,y:p.y}); ESEL=ED.nos.length-1;
+  document.getElementById('eAddTxt').value=''; document.getElementById('eAddSel').value=''; desenhaEditor();
+});
+(function arrasto(){
+  var svg=document.getElementById('eSvg'), alvo=null, moveu=false, ox=0, oy=0;
+  function pt(ev){ var r=svg.getBoundingClientRect(); return {x:(ev.clientX-r.left)/r.width*EW, y:(ev.clientY-r.top)/r.height*EH}; }
+  svg.addEventListener('pointerdown',function(ev){
+    var g=ev.target.closest('g.no'); if(!g) return; ev.preventDefault();
+    alvo=g.dataset.i==='c'?ED.centro:ED.nos[+g.dataset.i]; alvo._i=g.dataset.i; var p=pt(ev); ox=p.x-alvo.x; oy=p.y-alvo.y; moveu=false;
+    svg.setPointerCapture(ev.pointerId);
+  });
+  svg.addEventListener('pointermove',function(ev){
+    if(!alvo) return; var p=pt(ev);
+    alvo.x=Math.round(Math.max(66,Math.min(EW-66,p.x-ox))); alvo.y=Math.round(Math.max(30,Math.min(EH-30,p.y-oy))); moveu=true;
+    svg.innerHTML=svgEcoDados(ED,ATUAL.nome,true);
+  });
+  svg.addEventListener('pointerup',function(){
+    if(!alvo) return; var i=alvo._i; delete alvo._i; alvo=null;
+    if(i!=='c'){ ESEL=+i; } desenhaEditor();
+  });
+})();
+document.getElementById('ePng').addEventListener('click',function(){
+  var xml='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+EW+' '+EH+'" width="'+EW*2+'" height="'+EH*2+'"><rect width="100%" height="100%" fill="#faf8f3"/>'+svgEcoDados(ED,ATUAL.nome,false)+'</svg>';
+  var img=new Image(); img.onload=function(){ var cv=document.createElement('canvas'); cv.width=EW*2; cv.height=EH*2; var g=cv.getContext('2d'); g.drawImage(img,0,0,cv.width,cv.height);
+    var a=document.createElement('a'); a.download='ecomap_'+ATUAL.cod+'.png'; a.href=cv.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove(); };
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);
+});
 document.getElementById('eFecha').addEventListener('click',function(){ dE.close(); });
 document.getElementById('eSalva').addEventListener('click',function(){
-  var c=ATUAL, lig={};
-  [].forEach.call(document.querySelectorAll('#eLista select'),function(sel){ if(sel.value) lig[SISTEMAS[+sel.dataset.i]]=sel.value; });
-  var novo=!c.eco; c.eco={lig:lig,d:new Date()};
-  var est=Object.keys(lig).filter(function(k){return lig[k]==='estresse';}), fortes=Object.keys(lig).filter(function(k){return lig[k]==='forte';});
+  var c=ATUAL, novo=!c.eco; c.eco=ecoCopia(ED); c.eco.d=new Date();
+  var fortes=ED.nos.filter(function(n){return n.tipo==='forte';}).map(function(n){return n.nome;}), est=ED.nos.filter(function(n){return n.tipo==='estresse';}).map(function(n){return n.nome;});
   h(c,'enf',(novo?'Ecomap built':'Ecomap updated')+(fortes.length?' · strong bonds: '+fortes.join(', '):'')+(est.length?' · stressful: '+est.join(', '):''));
   dE.close(); desenha();
 });
-function svgEco(c){
-  var lig=c.eco.lig, K=Object.keys(lig), W=520, H=360, cx=W/2, cy=H/2, R=135;
-  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Ecomap of '+esc(c.nome)+'">';
-  K.forEach(function(k,i){ var a=-Math.PI/2+i*2*Math.PI/Math.max(K.length,1), x=cx+R*Math.cos(a)*1.3, y=cy+R*Math.sin(a), t=lig[k];
-    var x1=cx+48*Math.cos(a), y1=cy+30*Math.sin(a), x2=x-58*Math.cos(a), y2=y-24*Math.sin(a);
-    if(t==='estresse'){ var n=8, pts=[]; for(var j=0;j<=n;j++){ var px=x1+(x2-x1)*j/n, py=y1+(y2-y1)*j/n, off=(j%2?6:-6); pts.push((px-off*Math.sin(a)).toFixed(1)+','+(py+off*Math.cos(a)).toFixed(1)); }
-      s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#b5462f" stroke-width="2.5"/>'; }
-    else s+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#2f7a5c" stroke-width="'+(t==='forte'?4:2)+'"'+(t==='fraco'?' stroke-dasharray="6 5"':'')+'/>';
-    s+='<ellipse cx="'+x+'" cy="'+y+'" rx="60" ry="24" fill="#fff" stroke="#c9c3b5"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="10" fill="#1f2a26">'+esc(k.length>26?k.slice(0,25)+'…':k)+'</text>';
-  });
-  s+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="50" ry="32" fill="#e8f4ef" stroke="#2f7a5c" stroke-width="2"/><text x="'+cx+'" y="'+(cy+5)+'" text-anchor="middle" font-size="13" font-weight="600" fill="#22604a">'+esc(c.nome)+'</text>';
-  if(!K.length) s+='<text x="'+cx+'" y="'+(cy+60)+'" text-anchor="middle" font-size="12" fill="#5f6b66">No bonds marked yet</text>';
-  return s+'</svg>';
-}
 
 /* ---------- estatistica ---------- */
 function barras(titulo,sub,linhas,clique){
