@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<link rel="alternate" hreflang="en" href="https://deolhonapele.com.br/plataforma/?lang=en">
+<link rel="alternate" hreflang="fr" href="https://deolhonapele.com.br/plataforma/?lang=fr">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>A plataforma SoLiz em três telas · De Olho na Pele</title>
@@ -180,10 +182,29 @@ figcaption{color:var(--muted);font-size:15px;margin-top:8px;max-width:70ch}
 
 footer{margin-top:64px;border-top:1px solid var(--line);padding:22px 0 44px;color:var(--muted);font-size:15px}
 footer p{margin:0 0 6px}
+/* 21/11/2026: bloco Paideia logo abaixo do titulo */
+.paideia{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:16px 18px;max-width:70ch;margin:18px 0}
+.paideia h2{font-family:var(--display);font-size:22px;line-height:1.25;margin:0 0 8px;color:var(--ink)}
+.paideia p{font-size:16px;line-height:1.55;margin:0 0 10px}
+.paideia .paideia-ref{font-size:13.5px;line-height:1.5;color:var(--muted);margin:10px 0 0;border-top:1px solid var(--line);padding-top:10px}
+.paideia a{color:var(--accent)}
+/* 21/11/2026: logo SoLiz ao lado do bloco Paideia (se o editor pedir, remover a figura .marca) */
+.paideia-linha{display:flex;gap:32px;align-items:center;margin:18px 0}
+.paideia-linha .paideia{margin:0;flex:1 1 auto}
+.marca{flex:0 0 280px;margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 18px 18px;text-align:center}
+.marca img{display:block;width:150px;height:auto;margin:0 auto}
+.marca .marca-tag{display:block;margin-top:12px;font-family:var(--body);font-size:15px;letter-spacing:.32em;text-transform:uppercase;color:#7d838a}
+.marca figcaption{margin-top:10px;font-size:14px;line-height:1.4;color:#4a5550}
+@media (max-width:900px){.paideia-linha{flex-direction:column;align-items:stretch;gap:14px}.marca{flex:none;align-self:center;width:250px}}
+[data-lang="en"] .diario .l::before,[data-lang="fr"] .diario .l::before{content:"seal "}
+.barra-lingua{font-size:13px;text-align:right;max-width:860px;margin:6px auto 0;padding:0 16px}
+.barra-lingua button{font:inherit;background:none;border:0;padding:2px 4px;color:var(--accent);text-decoration:underline;cursor:pointer}
+.barra-lingua button[aria-pressed="true"]{font-weight:700;color:inherit;text-decoration:none;cursor:default}
 </style>
 <script>document.documentElement.className='js';</script>
 </head>
-<body><div style="font-size:13px;text-align:right;max-width:860px;margin:6px auto 0;padding:0 16px"><a href="en/">EN</a> · <b>PT</b> · <a href="fr/">FR</a></div>
+<body><div class="barra-lingua" role="group" aria-label="Língua / Language / Langue"><button type="button" data-lingua="en" lang="en">EN</button> · <button type="button" data-lingua="pt" lang="pt-BR">PT</button> · <button type="button" data-lingua="fr" lang="fr">FR</button></div>
+<div class="lingua" data-lang="pt" lang="pt-BR">
 <div class="w">
 <header class="topo">
   <a href="../">De Olho na Pele</a>
@@ -232,7 +253,7 @@ footer p{margin:0 0 6px}
 <li class="passo"><div class="txt"><p class="num"><span>14</span> de 15</p><h4 tabindex="-1">Pronto</h4><p>O envio recebe um código. Com ele o posto confirma que o envio chegou inteiro, e a pessoa acompanha três passos: enviado, conferido pelo posto, avaliado pelo médico. O aplicativo não dá diagnóstico.</p></div><figure><button type="button" class="amplia" aria-label="Ampliar a imagem"><img src="img/paciente-14.webp" width="390" height="844" style="--w:390px" alt="Tela “Pronto!”, com o código do envio C978-E279 e o passo “Enviado” marcado." loading="lazy" decoding="async"></button></figure></li>
 <li class="passo"><div class="txt"><p class="num"><span>15</span> de 15</p><h4 tabindex="-1">O aviso chega</h4><p>Depois que a enfermagem e o médico fazem a sua parte, o aviso do posto aparece no aplicativo. Se a lesão mudar, a pessoa toca em “Mudou, quero avisar” e o caso reabre na enfermagem.</p></div><figure><button type="button" class="amplia" aria-label="Ampliar a imagem"><img src="img/paciente-15.webp" width="390" height="844" style="--w:390px" alt="Tela com os três passos marcados, o aviso do posto de saúde e o botão “Mudou, quero avisar”." loading="lazy" decoding="async"></button></figure></li>
 </ol></section>
-<article class="papel" data-quem="enfermagem"><h3>Enfermagem</h3><p class="onde">no posto de saúde</p><p class="resumo">Tudo passa pela enfermagem antes de chegar ao médico.</p><ul><li>Confere a pessoa uma vez só: se o cadastro é verdadeiro e se ela quer seguir.</li><li>Dá um destino a cada lesão e libera o envio para a fila.</li><li>Recebe o laudo de volta e avisa o paciente. Comunica o encaminhamento, nunca o diagnóstico.</li><li>Executa o que o médico pediu: nova foto, exame, biópsia.</li></ul><p class="acao"><a class="abrir" href="#enfermagem" aria-controls="enfermagem">Ver a tela da enfermagem</a></p></article>
+<article class="papel" data-quem="enfermagem"><h3>Enfermagem</h3><p class="onde">no posto de saúde</p><p class="resumo">Tudo passa pela enfermagem antes de chegar ao médico.</p><ul><li>Confere a pessoa uma vez só: se o cadastro é verdadeiro e se ela quer seguir.</li><li>Dá um destino a cada lesão e libera o envio para a fila.</li><li>Recebe o laudo de volta e avisa o paciente. Comunica o encaminhamento, nunca o diagnóstico.</li><li>Executa o que o médico pediu: nova foto, exame, biópsia.</li></ul><p class="acao navega"><a class="navegar" href="../paineis/" target="_blank" rel="noopener">Navegar no painel da enfermagem</a><span class="nota-navega">Abre numa aba nova. O painel navegável está em inglês e roda com imagens públicas, não com o caso inventado desta página.</span></p><p class="acao"><a class="abrir" href="#enfermagem" aria-controls="enfermagem">Ver a tela da enfermagem</a></p></article>
 <section class="passeio" id="enfermagem" data-quem="enfermagem" data-depois="medico" data-depois-rotulo="Agora o médico" aria-labelledby="t-enfermagem">
 <div class="cab"><h3 id="t-enfermagem">A tela da enfermagem</h3><p class="quantos">9 passos.<span class="so-js"> Toque numa imagem para ampliar.</span></p></div>
 <ol class="passos">
@@ -320,76 +341,384 @@ footer p{margin:0 0 6px}
   <div class="palco"><img alt=""></div>
 </dialog>
 
+</div>
+<div class="lingua" data-lang="en" lang="en" hidden>
+<div class="w">
+<header class="topo">
+  <a href="../">De Olho na Pele</a>
+  <span class="selo">demonstration</span>
+</header>
+
+<main>
+<section class="abre">
+  <h1>The SoLiz platform in three screens</h1>
+  <p class="lede">The patient shows the skin lesion with a mobile phone. The nursing team at the health post checks it and decides where it goes. The doctor assesses it remotely and decides. Here you follow an invented case through the three screens, step by step.</p>
+  <div class="paideia-linha">
+  <aside class="paideia" aria-labelledby="t-paideia-en">
+  <h2 id="t-paideia-en">Built on the Paideia method</h2>
+  <p>SoLiz is organised around the <b>Paideia method</b>, also called the <b>Wheel method</b> (<i lang="pt-BR">Método da Roda</i>), created within Brazil’s public health system (SUS) by the Brazilian public-health scholar <b>Gastão Wagner de Sousa Campos</b>. The name comes from <i>paideia</i>, the ancient Greek ideal of education: forming the whole person, not only training a skill. In the Wheel, care and decisions are shared. The people involved sit in a circle, decide together and learn from each other, instead of orders flowing only from the top.</p>
+  <p>In SoLiz the wheel has three people holding hands: the <b>patient</b>, who learns to look at their own skin and shows it in plain words; the <b>nursing team</b>, who checks the case and decides where it goes; and the <b>doctor</b>, who assesses it remotely and decides. Every decision goes back around the wheel to the patient.</p>
+  <p>The <b>patient app</b> works the same way. Health managers, health workers and society are all protagonists in this process. The preventive information inside the app has to be decided together, as the SUS already does through social participation in the health-disease process, in the health councils and conferences that already meet. For the app to improve and to fit the reality of each community, these choices have to be made jointly. That is why the app does not yet show preventive information: it is not for the author of this platform to make those decisions alone. Once in real use, the data the app collects could support that work, both for prevention and for epidemiology.</p>
+  <p class="paideia-ref"><b>References.</b> Campos GWS. <i lang="pt-BR">Um método para análise e co-gestão de coletivos</i> [A method for the analysis and co-management of collectives: the Wheel method]. São Paulo: Hucitec; 2000. · Campos GWS. <span lang="pt-BR">O anti-Taylor: sobre a invenção de um método para co-governar instituições de saúde produzindo liberdade e compromisso</span>. <i>Cad Saúde Pública</i>. 1998;14(4):863–870. <a href="https://doi.org/10.1590/S0102-311X1998000400029">doi:10.1590/S0102-311X1998000400029</a> · Campos GWS, Figueiredo MD, Pereira Júnior N, Castro CP. <span lang="pt-BR">A aplicação da metodologia Paideia no apoio institucional, no apoio matricial e na clínica ampliada</span>. <i>Interface (Botucatu)</i>. 2014;18(Supl 1):983–995. <a href="https://doi.org/10.1590/1807-57622013.0324">doi:10.1590/1807-57622013.0324</a> · Brasil. <span lang="pt-BR">Lei nº 8.142, de 28 de dezembro de 1990</span> [participation of the community in the management of the SUS: health councils and conferences]. · Jaeger W. <i>Paideia: the ideals of Greek culture</i>. Translated by G. Highet. Oxford: Blackwell; 1939.</p>
+</aside>
+  <figure class="marca">
+    <img data-src="en/img/soliz-logo.webp" width="235" height="383" alt="SoLiz logo: three people holding hands, in the shape of the suit of clubs">
+    <span class="marca-tag">Skin health</span>
+    <figcaption>Patient, doctor and health team, holding hands. The shape is also the suit of clubs, for the rural worker, among the most exposed to the sun and to skin cancer.</figcaption>
+  </figure>
+  </div>
+  <p class="norte">This platform is only a guide for building your own. It can and should be adapted to your reality. Whether for a scientific study or just to use the panel, it can be taken apart for each situation. It is written in a language that is easy to rearrange. Make the most of it, and make your service a reference in skin cancer triage.</p>
+  <p class="norte">The rule engine and the platform are offered in the same spirit: as a reference model, not a finished product. Each region has its own laws, culture and particular needs, so each service should build its own version, adopt ours in whole or in part, or not at all, and validate it locally, with its own patients. That is why the platform is not presented as ready or validated: the reality of each place is not the one its author imagined. Even within Brazil, culture varies a great deal from one region to another, and that has to be respected.</p>
+  <p class="aviso"><b>This is a research demonstration.</b> The patient, the doctors and the municipality shown on the screens are invented. The screens on this page are images: nothing you do here is sent or stored. The program does not give a diagnosis and has not yet been used with patients.</p>
+  <nav class="trilho" aria-labelledby="t-trilho-en">
+    <h2 id="t-trilho-en">The path of a case</h2>
+    <ol>
+<li data-quem="paciente"><a href="#paciente-en"><span class="n">1</span><b>Patient</b><span class="f">shows the lesion and sends it</span></a></li>
+<li data-quem="enfermagem"><a href="#enfermagem-en"><span class="n">2</span><b>Nursing</b><span class="f">checks the person and gives the destination</span></a></li>
+<li data-quem="medico"><a href="#medico-en"><span class="n">3</span><b>Doctor</b><span class="f">takes it from the queue and decides</span></a></li>
+<li data-quem="enfermagem"><a href="#enfermagem-en"><span class="n">4</span><b>Nursing</b><span class="f">receives the report and notifies</span></a></li>
+<li data-quem="paciente"><a href="#paciente-en"><span class="n">5</span><b>Patient</b><span class="f">receives the notice</span></a></li>
+    </ol>
+  </nav>
+</section>
+
+<section class="telas" id="telas-en" aria-labelledby="t-telas-en">
+  <h2 id="t-telas-en">See each screen</h2>
+  <p class="sub">Choose one of the three to see it step by step.</p>
+  <div class="papeis">
+<article class="papel" data-quem="paciente"><h3>Patient</h3><p class="onde">app on the phone</p><p class="resumo">The person shows the lesion from home, in plain words. There is no need to know the name of anything.</p><ul><li>Points to the picture that looks most like the lesion, or says that none looks like it.</li><li>Tells the story of the lesion: whether it grew, changed, bleeds, itches.</li><li>Takes the photo with a dot sticker beside it, which serves as a measure, and points in the photo to which one is the lesion.</li><li>Receives a submission code and follows each step.</li></ul><p class="acao navega"><a class="navegar" href="paciente/en/" target="_blank" rel="noopener">Open and try the app</a><span class="nota-navega">Opens in a new tab. It is a demonstration: invented case, nothing is sent or stored. English translation of the Portuguese app by Claude (Anthropic, Opus model), November 2026, not reviewed by a native speaker. Choosing a lip on the face map still opens Portuguese screens.</span></p><p class="acao"><a class="abrir" href="#paciente-en" aria-controls="paciente-en">See the app, step by step</a></p></article>
+<section class="passeio" id="paciente-en" data-quem="paciente" data-depois="enfermagem-en" data-depois-rotulo="Now the nursing screen" aria-labelledby="t-paciente-en">
+<div class="cab"><h3 id="t-paciente-en">The patient app</h3><p class="quantos">15 steps.<span class="so-js"> Tap an image to enlarge it.</span></p></div>
+<ol class="passos">
+<li class="passo"><div class="txt"><p class="num"><span>1</span> of 15</p><h4 tabindex="-1">Registration and acceptance</h4><p>The person gives name, SUS card (the Brazilian public health card), CPF (the Brazilian tax number) and date of birth. Before going on, they read who will see their data and what for, and give their acceptance.</p></div><figure><button type="button" class="amplia" aria-label="Enlarge the image"><img data-src="en/img/paciente-01.webp" width="390" height="844" style="--w:390px" alt="Welcome screen of the app, with the registration fields and the beginning of the text about the use of the data." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>2</span> of 15</p><h4 tabindex="-1">What they want to show</h4><p>The person chooses what to show. In this demonstration only the spot or mole path is open. Someone with more than one lesion shows one at a time.</p></div><figure><button type="button" class="amplia" aria-label="Enlarge the image"><img data-src="en/img/paciente-02.webp" width="390" height="844" style="--w:390px" alt="Screen with the question “What do you want to show?” and the option “A spot or a mole” chosen." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>3</span> of 15</p><h4 tabindex="-1">The picture that looks like it</h4><p>The person looks at eight photos and taps the one that looks most like their lesion. They can also say that none looks like it. Two of the eight appear here.</p></div><figure><button type="button" class="amplia" aria-label="Enlarge the image"><img data-src="en/img/paciente-03.webp" width="346" height="243" style="--w:346px" alt="Two of the eight pictures: a dark, round mole, chosen, and a brown mole with a jagged edge." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>4</span> of 15</p><h4 tabindex="-1">Questions for that picture</h4><p>Each picture brings its own questions. For a dark, round mole, the questions about shape and edge help little. The app asks others: whether it is the darkest of all, whether it appeared out of nowhere, whether it is the only one like that.</p></div><figure><button type="button" class="amplia" aria-label="Enlarge the image"><img data-src="en/img/paciente-04.webp" width="390" height="844" style="--w:390px" alt="Screen with questions about the mole pointed to, each with the answers Yes, No and I don’t know." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>5</span> of 15</p><h4 tabindex="-1">The place on the body</h4><p>The person taps the drawing, at the place closest to where the lesion is. In this case, the upper back.</p></div><figure><button type="button" class="amplia" aria-label="Enlarge the image"><img data-src="en/img/paciente-05.webp" width="390" height="844" style="--w:390px" alt="Drawing of a body seen from behind, with the upper back marked." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>6</span> of 15</p><h4 tabindex="-1">The appearance, with examples</h4><p>Three questions about appearance: the halves, the edge and the colours. Each one comes with two example photos and accepts an answer in doubt, such as “I think they are the same”.</p></div><figure><button type="button" class="amplia" aria-label="Enlarge the image"><img data-src="en/img/paciente-06.webp" width="390" height="844" style="--w:390px" alt="Screen asking whether the two halves of the spot are the same, with two example photos and four answers." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>7</span> of 15</p><h4 tabindex="-1">The story of the lesion</h4><p>Only the person knows the story of the lesion: whether it grew, changed colour or shape, how long it has been there, whether it bleeds, itches or hurts. When they do not know, they answer “I don’t know”.</p></div><figure><button type="button" class="amplia" aria-label="Enlarge the image"><img data-src="en/img/paciente-07.webp" width="390" height="844" style="--w:390px" alt="Screen with questions about what changed in the lesion and how long it has been there." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>8</span> of 15</p><h4 tabindex="-1">The measure</h4><p>So that the size can be measured in the photo, the person sticks a yellow 12 mm dot sticker beside the lesion, the kind sold in stationery shops. They can also use an ordinary ruler or go on without a measure.</p></div><figure><button type="button" class="amplia" aria-label="Enlarge the image"><img data-src="en/img/paciente-08.webp" width="390" height="844" style="--w:390px" alt="Screen with three options for measuring: yellow dot sticker, ordinary ruler or none." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>9</span> of 15</p><h4 tabindex="-1">The photo</h4><p>The app shows how the photo should look: the dot sticker beside the lesion, not touching it, close up, without zoom and in good light. In this demonstration the photo is simulated: an example photo appears in place of the person’s photo.</p></div><figure><button type="button" class="amplia" aria-label="Enlarge the image"><img data-src="en/img/paciente-09.webp" width="390" height="844" style="--w:390px" alt="Screen with a drawing showing the lesion and the yellow dot sticker beside it, and the guidance for the photo." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>10</span> of 15</p><h4 tabindex="-1">Pointing in the photo</h4><p>There may be more than one similar thing in the photo. The person marks which one is their lesion with an arrow or a circle, and the marking goes along to the doctor.</p></div><figure><button type="button" class="amplia" aria-label="Enlarge the image"><img data-src="en/img/paciente-10.webp" width="390" height="844" style="--w:390px" alt="Example photo of a dark mole, with the yellow dot sticker beside it and a blue arrow pointing to the mole." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>11</span> of 15</p><h4 tabindex="-1">In their own words</h4><p>An optional space for the person to tell whatever they find important. If there is strong pain, bleeding or pus, the app tells them to go to the health post the same day, without waiting.</p></div><figure><button type="button" class="amplia" aria-label="Enlarge the image"><img data-src="en/img/paciente-11.webp" width="390" height="844" style="--w:390px" alt="Screen with a free-text field, where “My daughter asked me to show this mole.” is written, and a warning for strong pain, bleeding or pus." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>12</span> of 15</p><h4 tabindex="-1">Questions about the person</h4><p>They are asked only once and apply to everything the person shows: sun, sunburns, skin cancer in the family, moles on the body, smoking, drinking.</p></div><figure><button type="button" class="amplia" aria-label="Enlarge the image"><img data-src="en/img/paciente-12.webp" width="390" height="844" style="--w:390px" alt="Screen with questions about the person, such as “Does your skin burn easily in the sun?”." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>13</span> of 15</p><h4 tabindex="-1">The skin tone</h4><p>The person compares their skin with ten tones, looking at a part of the body that does not get sun. It is the Monk scale, which is open source.</p></div><figure><button type="button" class="amplia" aria-label="Enlarge the image"><img data-src="en/img/paciente-13.webp" width="390" height="844" style="--w:390px" alt="Screen with ten squares of skin tones, from the lightest to the darkest, with the third one chosen." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>14</span> of 15</p><h4 tabindex="-1">Done</h4><p>The submission receives a code. With it the health post confirms that the submission arrived intact, and the person follows three steps: sent, checked by the health post, assessed by the doctor. The app does not give a diagnosis.</p></div><figure><button type="button" class="amplia" aria-label="Enlarge the image"><img data-src="en/img/paciente-14.webp" width="390" height="844" style="--w:390px" alt="The “Done!” screen, with the submission code 3EF3-7D05 and the step “Sent” marked." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>15</span> of 15</p><h4 tabindex="-1">The notice arrives</h4><p>After the nursing team and the doctor have done their part, the notice from the health post appears in the app. If the lesion changes, the person taps “It changed, I want to tell you” and the case reopens with the nursing team.</p></div><figure><button type="button" class="amplia" aria-label="Enlarge the image"><img data-src="en/img/paciente-15.webp" width="390" height="844" style="--w:390px" alt="Screen with the three steps marked, the notice from the health post and the button “It changed, I want to tell you”." loading="lazy" decoding="async"></button></figure></li>
+</ol></section>
+<article class="papel" data-quem="enfermagem"><h3>Nursing</h3><p class="onde">at the health post</p><p class="resumo">Everything goes through the nursing team before it reaches the doctor.</p><ul><li>Checks the person only once: whether the registration is genuine and whether they want to go ahead.</li><li>Gives each lesion a destination and releases the submission to the queue.</li><li>Receives the report back and notifies the patient. Communicates the referral, never the diagnosis.</li><li>Carries out what the doctor asked for: a new photo, a test, a biopsy.</li></ul><p class="acao navega"><a class="navegar" href="../paineis/" target="_blank" rel="noopener">Explore the nursing panel</a><span class="nota-navega">Opens in a new tab. There the panel runs on public images, not on the invented case shown on this page.</span></p><p class="acao"><a class="abrir" href="#enfermagem-en" aria-controls="enfermagem-en">See the nursing screen</a></p></article>
+<section class="passeio" id="enfermagem-en" data-quem="enfermagem" data-depois="medico-en" data-depois-rotulo="Now the doctor" aria-labelledby="t-enfermagem-en">
+<div class="cab"><h3 id="t-enfermagem-en">The nursing screen</h3><p class="quantos">9 steps.<span class="so-js"> Tap an image to enlarge it.</span></p></div>
+<ol class="passos">
+<li class="passo"><div class="txt"><p class="num"><span>1</span> of 9</p><h4 tabindex="-1">What needs action</h4><p>The panel gathers what is waiting for the nursing team: people with a new case, reports that came back, biopsies to schedule, requests for a dermatoscope photo, referrals and claims. The numbers are invented.</p></div><figure><button type="button" class="amplia" aria-label="Enlarge the image"><img data-src="en/img/enfermagem-01.webp" width="540" height="588" style="--w:540px" alt="Panel with six boxes: pre-triage, reports that came back, biopsies to schedule, level 2 capture, referrals and open claims." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>2</span> of 9</p><h4 tabindex="-1">The submission arrives from the app</h4><p>The submission arrives with the same code the patient received, and the screen checks the log. The nursing team sees the person once, with the risk factors they reported. One person is one registration, and each lesion is a case.</p></div><figure><button type="button" class="amplia" aria-label="Enlarge the image"><img data-src="en/img/enfermagem-02.webp" width="623" height="318" style="--w:623px" alt="Strip “Came from the app”, with the submission code 3EF3-7D05, and the box of the person with the risk factors." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>3</span> of 9</p><h4 tabindex="-1">The two filters</h4><p>Before anything else, two checks per person. Is the registration genuine and from the municipality? Does the person want the assessment, knowing that it may lead to tests and a biopsy? The decision is the person’s.</p></div><figure><button type="button" class="amplia" aria-label="Enlarge the image"><img data-src="en/img/enfermagem-03.webp" width="623" height="448" style="--w:623px" alt="Pre-triage box with two questions: whether the person is real and from the municipality, and whether they want the assessment." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>4</span> of 9</p><h4 tabindex="-1">What the patient sent</h4><p>Each lesion comes with the note about the place on the body, the sentence the person wrote, the photo and the answers. The nursing team receives the same photo as the doctor. What it does not have are the doctor’s tools. In the demonstration it is the example photo the app showed, with the dot sticker beside the lesion.</p></div><figure><button type="button" class="amplia" aria-label="Enlarge the image"><img data-src="en/img/enfermagem-04.webp" width="583" height="749" style="--w:583px" alt="Case box with the location note, the patient’s sentence, the example photo with the yellow dot sticker beside the mole, and the answers." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>5</span> of 9</p><h4 tabindex="-1">The destination of each lesion</h4><p>The nursing team chooses where each lesion goes. Here, the dermatologist queue. Keeping it with the nursing team is allowed only when the lesion has no sign and the photo has been checked. In this case the option appears blocked, because the spot has a sign.</p></div><figure><button type="button" class="amplia" aria-label="Enlarge the image"><img data-src="en/img/enfermagem-05.webp" width="593" height="349" style="--w:593px" alt="Four possible destinations, with “Dermatologist queue” chosen, and the button “Release batch”." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>6</span> of 9</p><h4 tabindex="-1">The submission goes to the queue</h4><p>Once the submission is released, the doctor takes the person and reports case by case. If a new lesion from the same person arrives, the nursing team decides whether to attach it to the submission or release a new one. A case already with the doctor is not touched.</p></div><figure><button type="button" class="amplia" aria-label="Enlarge the image"><img data-src="en/img/enfermagem-06.webp" width="480" height="336" style="--w:480px" alt="Window “Submission released”, explaining what happens in the queue." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>7</span> of 9</p><h4 tabindex="-1">The report comes back</h4><p>The report comes back to the nursing team. What the doctor asked for becomes a task, with who asked, when and for which case. Here: a new photo of the same lesion in three months.</p></div><figure><button type="button" class="amplia" aria-label="Enlarge the image"><img data-src="en/img/enfermagem-07.webp" width="540" height="528" style="--w:540px" alt="Task box with the doctor’s request for a new photo in three months, and the nursing actions, with “Notify the patient” highlighted." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>8</span> of 9</p><h4 tabindex="-1">Notifying the patient</h4><p>The nursing team notifies the patient through the app, in plain language. It communicates the referral. The diagnosis is communicated by the doctor.</p></div><figure><button type="button" class="amplia" aria-label="Enlarge the image"><img data-src="en/img/enfermagem-08.webp" width="480" height="387" style="--w:480px" alt="Window “Notify the patient”, with the message ready and the reminder that the one who communicates a diagnosis is the doctor." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>9</span> of 9</p><h4 tabindex="-1">The timeline</h4><p>Everything that happened with the person stays in order, with the time. In the demonstration the steps fall within the same minute. In a real case they take days.</p></div><figure><button type="button" class="amplia" aria-label="Enlarge the image"><img data-src="en/img/enfermagem-09.webp" width="540" height="580" style="--w:540px" alt="The person’s timeline, with ten steps, from the case that came in through the app to the patient notified." loading="lazy" decoding="async"></button></figure></li>
+</ol></section>
+<article class="papel" data-quem="medico"><h3>Doctor</h3><p class="onde">assesses remotely</p><p class="resumo">The doctor sees the whole case on one screen and decides.</p><ul><li>Takes the next case in the queue. There is no choosing: the doctor receives the one with the highest priority.</li><li>Sees in separate blocks what the patient described, what the lesion went through and the person’s risk factors.</li><li>Decides the management or asks for what is missing: another photo, a test, a question to the patient.</li><li>The decision goes back to the nursing team, which carries it out.</li></ul><p class="acao navega"><a class="navegar" href="https://fabiohumaniza-cyber.github.io/soliz-panel/" target="_blank" rel="noopener">Explore the doctor’s panel</a><span class="nota-navega">Opens in a new tab. There the panel runs on public images from the ISIC Archive, not on the invented case shown on this page.</span></p><p class="acao"><a class="abrir" href="#medico-en" aria-controls="medico-en">See the doctor’s screen</a></p></article>
+<section class="passeio" id="medico-en" data-quem="medico" data-depois="ligadas-en" data-depois-rotulo="The three screens linked" aria-labelledby="t-medico-en">
+<div class="cab"><h3 id="t-medico-en">The doctor’s screen</h3><p class="quantos">8 steps.<span class="so-js"> Tap an image to enlarge it.</span></p></div>
+<ol class="passos">
+<li class="passo"><div class="txt"><p class="num"><span>1</span> of 8</p><h4 tabindex="-1">The blind queue</h4><p>The doctor does not choose the case. The system hands over the highest-priority one that is waiting, so that nobody jumps the queue and no easy case goes ahead of a serious one.</p></div><figure><button type="button" class="amplia" aria-label="Enlarge the image"><img data-src="en/img/medico-01.webp" width="410" height="364" style="--w:410px" alt="Box “Blind distribution”, with the button “Take next”." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>2</span> of 8</p><h4 tabindex="-1">The case</h4><p>At the top, the note about the place on the body and where the case came from. In this demonstration the colour arrives green because the rule that proposes the colour is not yet written in the program. The screen tells the doctor: it is a proposal, the decision is theirs.</p></div><figure><button type="button" class="amplia" aria-label="Enlarge the image"><img data-src="en/img/medico-02.webp" width="410" height="571" style="--w:410px" alt="Top of the case screen: the location note, the name of the invented patient, the label “Proposal green” and the text explaining where the case came from." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>3</span> of 8</p><h4 tabindex="-1">The photo and the patient’s marking</h4><p>The photo arrives with the marking the patient made, showing which one is the lesion. The marking is a layer on top: it does not change the photo, and the doctor hides it at will, to look at and report on the clean image. If needed, the doctor asks for a dermatoscope photo. In the demonstration it is the example photo from the app.</p></div><figure><button type="button" class="amplia" aria-label="Enlarge the image"><img data-src="en/img/medico-03.webp" width="398" height="478" style="--w:398px" alt="Box “Photos of this case”, with the example photo, the yellow dot sticker, the patient’s blue arrow on top and the button “Hide the patient’s marking”." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>4</span> of 8</p><h4 tabindex="-1">What the patient described</h4><p>In separate blocks: the appearance the patient pointed to and what the lesion went through. Each answer appears as it was given. The name of the picture pointed to is that of the reference photo the patient chose. It is not a diagnosis of the case.</p></div><figure><button type="button" class="amplia" aria-label="Enlarge the image"><img data-src="en/img/medico-04.webp" width="396" height="1155" style="--w:396px" alt="Box with the picture pointed to, the place, the answers about appearance and the list of what the lesion went through." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>5</span> of 8</p><h4 tabindex="-1">The person’s risk factors</h4><p>Collected once, they apply to all of the person’s cases. They stay in a separate block, without mixing with the answers about the lesion. The screen also warns that the check between the description and the photo is not yet done.</p></div><figure><button type="button" class="amplia" aria-label="Enlarge the image"><img data-src="en/img/medico-05.webp" width="396" height="755" style="--w:396px" alt="List of the person’s risk factors and the warning that the check between the description and the photo is not yet done." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>6</span> of 8</p><h4 tabindex="-1">The decision</h4><p>The doctor decides the management: reassure and advise, watch over time, recommend a biopsy or refer to another specialty. If something is missing, the doctor asks for it: a dermatoscope photo, a test, a task for the health post or a message to the patient.</p></div><figure><button type="button" class="amplia" aria-label="Enlarge the image"><img data-src="en/img/medico-06.webp" width="410" height="745" style="--w:410px" alt="Box “Your decision”, with four kinds of management and four possible requests." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>7</span> of 8</p><h4 tabindex="-1">Watching over time</h4><p>In the demonstration, the management chosen was to watch over time. The health post calls the patient for a new photo of the same lesion in three months, and whoever takes the case later sees today’s photo and report side by side.</p></div><figure><button type="button" class="amplia" aria-label="Enlarge the image"><img data-src="en/img/medico-07.webp" width="390" height="350" style="--w:390px" alt="Window “Watch over time — this case”, with the period of three months." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>8</span> of 8</p><h4 tabindex="-1">The timeline of the case</h4><p>The case carries the submission code and the checked log. The doctor sees who did what before them.</p></div><figure><button type="button" class="amplia" aria-label="Enlarge the image"><img data-src="en/img/medico-08.webp" width="410" height="422" style="--w:410px" alt="Timeline of the case, with the submission code 3EF3-7D05 and three steps by the nursing team." loading="lazy" decoding="async"></button></figure></li>
+</ol></section>
+  </div>
+</section>
+
+<section class="bloco" id="ligadas-en" aria-labelledby="t-ligadas-en">
+  <h2 id="t-ligadas-en">The three screens linked</h2>
+  <p>The three screens exchange a record of the case. Each step is written in a log of the submission, with a seal calculated from the previous line. The patient receives the submission code, and with it the health post confirms that the submission arrived intact.</p>
+  <p>The seal shows whether someone changed a line afterwards. It does not prevent anyone from changing it.</p>
+  <figure class="larga">
+    <button type="button" class="amplia" data-grande="en/img/tres-telas.webp" aria-label="Enlarge the image of the three screens"><img data-src="en/img/tres-telas-1440.webp" data-srcset="en/img/tres-telas-1440.webp 1440w, en/img/tres-telas.webp 2880w" sizes="(min-width:1112px) 1080px, calc(100vw - 32px)" width="1440" height="810" loading="lazy" decoding="async" alt="The three screens side by side: the patient app with the notice from the health post, the nursing screen with the person open, and the doctor’s screen back at the queue. Below, the log of the submission."></button>
+    <figcaption>The three screens after the notice reached the patient. Below, the log of submission 3EF3-7D05, with 12 lines checked.<span class="so-js"> Tap the image to enlarge it.</span></figcaption>
+  </figure>
+  <ol class="diario" aria-label="Log of submission 3EF3-7D05">
+<li data-quem="paciente"><span class="q">patient</span><span class="o">submission created<small>: 1 lesion</small></span><span class="h">21:30:00</span><span class="l">3ef37d05</span></li>
+<li data-quem="paciente"><span class="q">patient</span><span class="o">acceptance of data use<small>, with the optional acceptance for the study</small></span><span class="h">21:30:00</span><span class="l">d0eb67e3</span></li>
+<li data-quem="enfermagem"><span class="q">nursing</span><span class="o">record opened</span><span class="h">21:30:04</span><span class="l">a73ad0b4</span></li>
+<li data-quem="enfermagem"><span class="q">nursing</span><span class="o">person checked<small>: the two filters</small></span><span class="h">21:30:05</span><span class="l">2b30ac65</span></li>
+<li data-quem="enfermagem"><span class="q">nursing</span><span class="o">destination given<small>: dermatologist queue</small></span><span class="h">21:30:05</span><span class="l">ae1c564b</span></li>
+<li data-quem="enfermagem"><span class="q">nursing</span><span class="o">batch released<small> to the dermatologist queue</small></span><span class="h">21:30:05</span><span class="l">f4ce6ef4</span></li>
+<li data-quem="medico"><span class="q">doctor</span><span class="o">record opened</span><span class="h">21:30:07</span><span class="l">5b0d38ce</span></li>
+<li data-quem="medico"><span class="q">doctor</span><span class="o">case taken</span><span class="h">21:30:07</span><span class="l">7b21e0b7</span></li>
+<li data-quem="medico"><span class="q">doctor</span><span class="o">report<small>: watch over time, 3 months</small></span><span class="h">21:30:09</span><span class="l">a1b9d955</span></li>
+<li data-quem="medico"><span class="q">doctor</span><span class="o">request<small>: new photo of this lesion in 3 months</small></span><span class="h">21:30:09</span><span class="l">7b1a5491</span></li>
+<li data-quem="enfermagem"><span class="q">nursing</span><span class="o">record opened</span><span class="h">21:30:11</span><span class="l">54c251d4</span></li>
+<li data-quem="enfermagem"><span class="q">nursing</span><span class="o">notice to the patient<small>, through the app</small></span><span class="h">21:30:12</span><span class="l">9de914e4</span></li>
+  </ol>
+  <p class="nota">The whole run took 12 seconds because it was done by a demonstration script. In a real case, each step takes hours or days.</p>
+</section>
+
+<section class="bloco limites" id="limites-en" aria-labelledby="t-limites-en">
+  <h2 id="t-limites-en">What this demonstration is not</h2>
+  <ul>
+    <li>It is not a health service, it is not a medical device and it does not give a diagnosis.</li>
+    <li>It has not been used with patients and is not meant for real data.</li>
+    <li>The photo is simulated. The app shows an example photo in place of the person’s photo, and that example photo is what reaches the nursing team and the doctor.</li>
+    <li>The program that measures the lesion in the photo is not connected to these screens.</li>
+    <li>The priority colour is not yet calculated. The rule is not written in the program, and the case that comes from the app is released as green.</li>
+    <li>The three screens talk to each other inside the same device. To work between devices, the health service’s server is still missing.</li>
+    <li>Only the spot or mole path is open.</li>
+    <li>The platform was built in Portuguese, for Brazil. The English on the screens and on this page was written by Claude (Anthropic, Fable model) from the author’s Portuguese, in November 2026. No clinician and no native speaker has reviewed it.</li>
+  </ul>
+</section>
+
+<section class="bloco creditos" id="creditos-en" aria-labelledby="t-creditos-en">
+  <h2 id="t-creditos-en">Photos and credits</h2>
+  <p>The SoLiz platform was developed by Fabio da Camara Oliveira Ferreira, a nurse, with the help of artificial intelligence tools (Claude, Anthropic; Opus and Fable models, September to November 2026). They decide nothing: the decisions and the responsibility are Fabio’s. De Olho na Pele (“an eye on the skin”) is the name the patient sees in the app.</p>
+  <p>The lesion photos that appear on the screens come from the <a href="https://www.isic-archive.com/">ISIC Archive</a> (International Skin Imaging Collaboration). They were cropped, and one of them appears with the yellow dot sticker and the app’s arrow on top. Pictures: <code>ISIC_3971184</code> (Hospital Italiano de Buenos Aires, <a href="https://creativecommons.org/licenses/by/4.0/deed.en">CC BY</a>) and <code>ISIC_2222766</code> (Memorial Sloan Kettering Cancer Center, CC BY). Examples of halves: <code>ISIC_0788010</code> (Memorial Sloan Kettering Cancer Center, CC BY) and <code>ISIC_0024292</code> (<a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a>). The licences are the ones recorded in the app.</p>
+  <p>The ten skin tones are from the Monk Skin Tone scale. The typefaces of the page are Fraunces, Source Sans 3 and IBM Plex Mono, under an open licence (SIL Open Font License).</p>
+</section>
+</main>
+
+<footer>
+  <p><a href="../">De Olho na Pele</a>, by Fabio da Camara Oliveira Ferreira.</p>
+  <p>Page published on 16 November 2026. <a href="?lang=pt" data-lingua="pt" lang="pt-BR" hreflang="pt-BR">Versão em português</a>.</p>
+  <p>This page counts visits anonymously (GoatCounter, no cookies). What you do on the screens is not sent.</p>
+</footer>
+</div>
+
+
+
+</div>
+<div class="lingua" data-lang="fr" lang="fr" hidden>
+<div class="w">
+<header class="topo">
+  <a href="../">De Olho na Pele</a>
+  <span class="selo">démonstration</span>
+</header>
+
+<main>
+<section class="abre">
+  <h1>La plateforme SoLiz en trois écrans</h1>
+  <p class="lede">Le patient montre la lésion de peau avec un téléphone portable. L’équipe infirmière du centre de santé la vérifie et décide où elle va. Le médecin l’évalue à distance et décide. Ici, vous suivez un cas inventé à travers les trois écrans, pas à pas.</p>
+  <div class="paideia-linha">
+  <aside class="paideia" aria-labelledby="t-paideia-fr">
+  <h2 id="t-paideia-fr">Fondée sur la méthode Paideia</h2>
+  <p>SoLiz est organisée autour de la <b>méthode Paideia</b>, appelée aussi <b>méthode de la Roue</b> (<i lang="pt-BR">Método da Roda</i>), créée au sein du système de santé publique brésilien (SUS) par le chercheur brésilien en santé publique <b>Gastão Wagner de Sousa Campos</b>. Le nom vient de <i>paideia</i>, l’idéal grec ancien d’éducation : former la personne entière, et non seulement entraîner une compétence. Dans la Roue, le soin et les décisions sont partagés. Les personnes concernées s’assoient en cercle, décident ensemble et apprennent les unes des autres, au lieu que les ordres viennent seulement d’en haut.</p>
+  <p>Dans SoLiz, la roue a trois personnes qui se tiennent la main : le <b>patient</b>, qui apprend à regarder sa propre peau et la montre avec des mots simples ; l’<b>équipe infirmière</b>, qui vérifie le cas et décide où il va ; et le <b>médecin</b>, qui l’évalue à distance et décide. Chaque décision fait le tour de la roue et revient au patient.</p>
+  <p>L’<b>application du patient</b> fonctionne de la même façon. Les gestionnaires de santé, les professionnels de santé et la société sont tous protagonistes de ce processus. Les informations de prévention dans l’application doivent être décidées ensemble, comme le SUS le fait déjà par la participation sociale au processus santé-maladie, dans les conseils et conférences de santé qui se réunissent déjà. Pour que l’application s’améliore et s’adapte à la réalité de chaque communauté, ces choix doivent être faits en commun. C’est pourquoi l’application ne montre pas encore d’informations de prévention : il n’appartient pas à l’auteur de cette plateforme de prendre ces décisions seul. Une fois en usage réel, les données recueillies par l’application pourraient soutenir ce travail, pour la prévention comme pour l’épidémiologie.</p>
+  <p class="paideia-ref"><b>Références.</b> Campos GWS. <i lang="pt-BR">Um método para análise e co-gestão de coletivos</i> [Une méthode pour l’analyse et la cogestion des collectifs : la méthode de la Roue]. São Paulo : Hucitec ; 2000. · Campos GWS. <span lang="pt-BR">O anti-Taylor: sobre a invenção de um método para co-governar instituições de saúde produzindo liberdade e compromisso</span>. <i>Cad Saúde Pública</i>. 1998;14(4):863–870. <a href="https://doi.org/10.1590/S0102-311X1998000400029">doi:10.1590/S0102-311X1998000400029</a> · Campos GWS, Figueiredo MD, Pereira Júnior N, Castro CP. <span lang="pt-BR">A aplicação da metodologia Paideia no apoio institucional, no apoio matricial e na clínica ampliada</span>. <i>Interface (Botucatu)</i>. 2014;18(Supl 1):983–995. <a href="https://doi.org/10.1590/1807-57622013.0324">doi:10.1590/1807-57622013.0324</a> · Brasil. <span lang="pt-BR">Lei nº 8.142, de 28 de dezembro de 1990</span> [participation de la communauté à la gestion du SUS : conseils et conférences de santé]. · Jaeger W. <i>Paideia: the ideals of Greek culture</i>. Trad. G. Highet. Oxford : Blackwell ; 1939.</p>
+</aside>
+  <figure class="marca">
+    <img data-src="en/img/soliz-logo.webp" width="235" height="383" alt="Logo SoLiz : trois personnes main dans la main, en forme de trèfle des cartes">
+    <span class="marca-tag">Santé de la peau</span>
+    <figcaption>Patient, médecin et équipe de santé, main dans la main. La forme est aussi celle du trèfle des cartes, pour le travailleur rural, parmi les plus exposés au soleil et au cancer de la peau.</figcaption>
+  </figure>
+  </div>
+  <p class="norte">Cette plateforme n’est qu’un guide pour construire la vôtre. Elle peut et doit être adaptée à votre réalité. Que ce soit pour une étude scientifique ou simplement pour utiliser le panneau, elle peut être démontée selon chaque situation. Elle est écrite dans un langage facile à réorganiser. Profitez-en, et faites de votre service une référence dans le tri du cancer de la peau.</p>
+  <p class="norte">Le moteur de règles et la plateforme sont proposés dans le même esprit : comme un modèle de référence, et non comme un produit fini. Chaque région a ses lois, sa culture et ses besoins particuliers ; chaque service doit donc construire sa propre version, adopter la nôtre en tout ou en partie, ou pas du tout, et la valider localement, avec ses propres patients. C’est pourquoi la plateforme n’est pas présentée comme prête ou validée : la réalité de chaque lieu n’est pas celle que son auteur a imaginée. Même au Brésil, la culture varie beaucoup d’une région à l’autre, et cela doit être respecté.</p>
+  <p class="aviso"><b>Ceci est une démonstration de recherche.</b> Le patient, les médecins et la commune montrés sur les écrans sont inventés. Les écrans de cette page sont des images : rien de ce que vous faites ici n’est envoyé ni enregistré. Le programme ne donne pas de diagnostic et n’a pas encore été utilisé avec des patients.</p>
+  <nav class="trilho" aria-labelledby="t-trilho-fr">
+    <h2 id="t-trilho-fr">Le parcours d’un cas</h2>
+    <ol>
+<li data-quem="paciente"><a href="#paciente-fr"><span class="n">1</span><b>Patient</b><span class="f">montre la lésion et l’envoie</span></a></li>
+<li data-quem="enfermagem"><a href="#enfermagem-fr"><span class="n">2</span><b>Infirmerie</b><span class="f">vérifie la personne et donne la destination</span></a></li>
+<li data-quem="medico"><a href="#medico-fr"><span class="n">3</span><b>Médecin</b><span class="f">le prend dans la file et décide</span></a></li>
+<li data-quem="enfermagem"><a href="#enfermagem-fr"><span class="n">4</span><b>Infirmerie</b><span class="f">reçoit le compte rendu et prévient</span></a></li>
+<li data-quem="paciente"><a href="#paciente-fr"><span class="n">5</span><b>Patient</b><span class="f">reçoit l’avis</span></a></li>
+    </ol>
+  </nav>
+</section>
+
+<section class="telas" id="telas-fr" aria-labelledby="t-telas-fr">
+  <h2 id="t-telas-fr">Voir chaque écran</h2>
+  <p class="sub">Choisissez l’un des trois pour le voir pas à pas.</p>
+  <div class="papeis">
+<article class="papel" data-quem="paciente"><h3>Patient</h3><p class="onde">application sur le téléphone</p><p class="resumo">La personne montre la lésion depuis chez elle, avec des mots simples. Pas besoin de connaître le nom de quoi que ce soit.</p><ul><li>Indique l’image qui ressemble le plus à la lésion, ou dit qu’aucune ne lui ressemble.</li><li>Raconte l’histoire de la lésion : si elle a grandi, changé, si elle saigne, si elle gratte.</li><li>Prend la photo avec une pastille autocollante à côté, qui sert de mesure, et indique sur la photo laquelle est la lésion.</li><li>Reçoit un code d’envoi et suit chaque étape.</li></ul><p class="acao navega"><a class="navegar" href="paciente/en/" target="_blank" rel="noopener">Ouvrir et essayer l’application</a><span class="nota-navega">S’ouvre dans un nouvel onglet. C’est une démonstration : cas inventé, rien n’est envoyé ni enregistré. L’application s’ouvre en anglais (traduction de l’application portugaise par Claude, Anthropic, modèle Opus, novembre 2026, non relue par un locuteur natif). Choisir une lèvre sur la carte du visage ouvre encore des écrans en portugais.</span></p><p class="acao"><a class="abrir" href="#paciente-fr" aria-controls="paciente-fr">Voir l’application, pas à pas</a></p></article>
+<section class="passeio" id="paciente-fr" data-quem="paciente" data-depois="enfermagem-fr" data-depois-rotulo="Now the nursing screen" aria-labelledby="t-paciente-fr">
+<div class="cab"><h3 id="t-paciente-fr">L’application du patient</h3><p class="quantos">15 étapes.<span class="so-js"> Touchez une image pour l’agrandir.</span></p></div>
+<ol class="passos">
+<li class="passo"><div class="txt"><p class="num"><span>1</span> sur 15</p><h4 tabindex="-1">Inscription et accord</h4><p>La personne donne son nom, sa carte SUS (la carte de santé publique brésilienne), son CPF (le numéro fiscal brésilien) et sa date de naissance. Avant de continuer, elle lit qui verra ses données et pourquoi, et donne son accord.</p></div><figure><button type="button" class="amplia" aria-label="Agrandir l’image"><img data-src="en/img/paciente-01.webp" width="390" height="844" style="--w:390px" alt="Écran d’accueil de l’application, avec les champs d’inscription et le début du texte sur l’usage des données." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>2</span> sur 15</p><h4 tabindex="-1">Ce qu’elle veut montrer</h4><p>La personne choisit ce qu’elle veut montrer. Dans cette démonstration, seul le parcours tache ou grain de beauté est ouvert. Qui a plus d’une lésion les montre une par une.</p></div><figure><button type="button" class="amplia" aria-label="Agrandir l’image"><img data-src="en/img/paciente-02.webp" width="390" height="844" style="--w:390px" alt="Écran avec la question « Que voulez-vous montrer ? » et l’option « Une tache ou un grain de beauté » choisie." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>3</span> sur 15</p><h4 tabindex="-1">L’image qui y ressemble</h4><p>La personne regarde huit photos et touche celle qui ressemble le plus à sa lésion. Elle peut aussi dire qu’aucune ne lui ressemble. Deux des huit apparaissent ici.</p></div><figure><button type="button" class="amplia" aria-label="Agrandir l’image"><img data-src="en/img/paciente-03.webp" width="346" height="243" style="--w:346px" alt="Deux des huit images : un grain de beauté foncé et rond, choisi, et un grain de beauté brun au bord dentelé." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>4</span> sur 15</p><h4 tabindex="-1">Questions pour cette image</h4><p>Chaque image apporte ses propres questions. Pour un grain de beauté foncé et rond, les questions sur la forme et le bord aident peu. L’application en pose d’autres : s’il est le plus foncé de tous, s’il est apparu de nulle part, s’il est le seul comme ça.</p></div><figure><button type="button" class="amplia" aria-label="Agrandir l’image"><img data-src="en/img/paciente-04.webp" width="390" height="844" style="--w:390px" alt="Écran avec des questions sur le grain de beauté indiqué, chacune avec les réponses Oui, Non et Je ne sais pas." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>5</span> sur 15</p><h4 tabindex="-1">L’endroit du corps</h4><p>La personne touche le dessin, à l’endroit le plus proche de celui où se trouve la lésion. Ici, le haut du dos.</p></div><figure><button type="button" class="amplia" aria-label="Agrandir l’image"><img data-src="en/img/paciente-05.webp" width="390" height="844" style="--w:390px" alt="Dessin d’un corps vu de dos, avec le haut du dos marqué." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>6</span> sur 15</p><h4 tabindex="-1">L’aspect, avec des exemples</h4><p>Trois questions sur l’aspect : les moitiés, le bord et les couleurs. Chacune vient avec deux photos d’exemple et accepte une réponse dans le doute, comme « Je crois qu’elles sont pareilles ».</p></div><figure><button type="button" class="amplia" aria-label="Agrandir l’image"><img data-src="en/img/paciente-06.webp" width="390" height="844" style="--w:390px" alt="Écran qui demande si les deux moitiés de la tache sont pareilles, avec deux photos d’exemple et quatre réponses." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>7</span> sur 15</p><h4 tabindex="-1">L’histoire de la lésion</h4><p>Seule la personne connaît l’histoire de la lésion : si elle a grandi, changé de couleur ou de forme, depuis combien de temps elle est là, si elle saigne, gratte ou fait mal. Quand elle ne sait pas, elle répond « Je ne sais pas ».</p></div><figure><button type="button" class="amplia" aria-label="Agrandir l’image"><img data-src="en/img/paciente-07.webp" width="390" height="844" style="--w:390px" alt="Écran avec des questions sur ce qui a changé dans la lésion et depuis combien de temps elle est là." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>8</span> sur 15</p><h4 tabindex="-1">La mesure</h4><p>Pour que la taille puisse être mesurée sur la photo, la personne colle une pastille jaune de 12 mm à côté de la lésion, du type vendu en papeterie. Elle peut aussi utiliser une règle ordinaire ou continuer sans mesure.</p></div><figure><button type="button" class="amplia" aria-label="Agrandir l’image"><img data-src="en/img/paciente-08.webp" width="390" height="844" style="--w:390px" alt="Écran avec trois options pour mesurer : pastille jaune, règle ordinaire ou rien." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>9</span> sur 15</p><h4 tabindex="-1">La photo</h4><p>L’application montre comment doit être la photo : la pastille à côté de la lésion, sans la toucher, de près, sans zoom et avec une bonne lumière. Dans cette démonstration, la photo est simulée : une photo d’exemple apparaît à la place de celle de la personne.</p></div><figure><button type="button" class="amplia" aria-label="Agrandir l’image"><img data-src="en/img/paciente-09.webp" width="390" height="844" style="--w:390px" alt="Écran avec un dessin montrant la lésion et la pastille jaune à côté, et les consignes pour la photo." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>10</span> sur 15</p><h4 tabindex="-1">Indiquer sur la photo</h4><p>Il peut y avoir plus d’une chose semblable sur la photo. La personne marque laquelle est sa lésion avec une flèche ou un cercle, et la marque est transmise au médecin.</p></div><figure><button type="button" class="amplia" aria-label="Agrandir l’image"><img data-src="en/img/paciente-10.webp" width="390" height="844" style="--w:390px" alt="Photo d’exemple d’un grain de beauté foncé, avec la pastille jaune à côté et une flèche bleue qui l’indique." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>11</span> sur 15</p><h4 tabindex="-1">Avec ses propres mots</h4><p>Un espace facultatif où la personne raconte ce qu’elle juge important. En cas de forte douleur, de saignement ou de pus, l’application lui dit d’aller au centre de santé le jour même, sans attendre.</p></div><figure><button type="button" class="amplia" aria-label="Agrandir l’image"><img data-src="en/img/paciente-11.webp" width="390" height="844" style="--w:390px" alt="Écran avec un champ libre où est écrit « Ma fille m’a demandé de montrer ce grain de beauté. », et un avertissement en cas de forte douleur, de saignement ou de pus." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>12</span> sur 15</p><h4 tabindex="-1">Questions sur la personne</h4><p>Elles ne sont posées qu’une fois et valent pour tout ce que la personne montre : soleil, coups de soleil, cancer de la peau dans la famille, grains de beauté sur le corps, tabac, alcool.</p></div><figure><button type="button" class="amplia" aria-label="Agrandir l’image"><img data-src="en/img/paciente-12.webp" width="390" height="844" style="--w:390px" alt="Écran avec des questions sur la personne, comme « Votre peau brûle-t-elle facilement au soleil ? »." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>13</span> sur 15</p><h4 tabindex="-1">La couleur de peau</h4><p>La personne compare sa peau à dix teintes, en regardant une partie du corps qui ne prend pas le soleil. C’est l’échelle de Monk, en accès libre.</p></div><figure><button type="button" class="amplia" aria-label="Agrandir l’image"><img data-src="en/img/paciente-13.webp" width="390" height="844" style="--w:390px" alt="Écran avec dix carrés de teintes de peau, de la plus claire à la plus foncée, la troisième choisie." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>14</span> sur 15</p><h4 tabindex="-1">Terminé</h4><p>L’envoi reçoit un code. Avec lui, le centre de santé confirme que l’envoi est arrivé intact, et la personne suit trois étapes : envoyé, vérifié par le centre de santé, évalué par le médecin. L’application ne donne pas de diagnostic.</p></div><figure><button type="button" class="amplia" aria-label="Agrandir l’image"><img data-src="en/img/paciente-14.webp" width="390" height="844" style="--w:390px" alt="L’écran « Terminé ! », avec le code d’envoi 3EF3-7D05 et l’étape « Envoyé » cochée." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>15</span> sur 15</p><h4 tabindex="-1">L’avis arrive</h4><p>Après que l’équipe infirmière et le médecin ont fait leur part, l’avis du centre de santé apparaît dans l’application. Si la lésion change, la personne touche « Elle a changé, je veux le dire » et le cas est rouvert auprès de l’équipe infirmière.</p></div><figure><button type="button" class="amplia" aria-label="Agrandir l’image"><img data-src="en/img/paciente-15.webp" width="390" height="844" style="--w:390px" alt="Écran avec les trois étapes cochées, l’avis du centre de santé et le bouton « Elle a changé, je veux le dire »." loading="lazy" decoding="async"></button></figure></li>
+</ol></section>
+<article class="papel" data-quem="enfermagem"><h3>Infirmerie</h3><p class="onde">au centre de santé</p><p class="resumo">Tout passe par l’équipe infirmière avant d’arriver au médecin.</p><ul><li>Vérifie la personne une seule fois : si l’inscription est authentique et si elle veut continuer.</li><li>Donne une destination à chaque lésion et libère l’envoi vers la file.</li><li>Reçoit le compte rendu et prévient le patient. Communique l’orientation, jamais le diagnostic.</li><li>Réalise ce que le médecin a demandé : une nouvelle photo, un examen, une biopsie.</li></ul><p class="acao navega"><a class="navegar" href="../paineis/" target="_blank" rel="noopener">Explorer le panneau de l’infirmerie</a><span class="nota-navega">S’ouvre dans un nouvel onglet. Le panneau est en anglais et fonctionne sur des images publiques, et non sur le cas inventé présenté sur cette page.</span></p><p class="acao"><a class="abrir" href="#enfermagem-fr" aria-controls="enfermagem-fr">Voir l’écran de l’infirmerie</a></p></article>
+<section class="passeio" id="enfermagem-fr" data-quem="enfermagem" data-depois="medico-fr" data-depois-rotulo="Now the doctor" aria-labelledby="t-enfermagem-fr">
+<div class="cab"><h3 id="t-enfermagem-fr">L’écran de l’infirmerie</h3><p class="quantos">9 étapes.<span class="so-js"> Touchez une image pour l’agrandir.</span></p></div>
+<ol class="passos">
+<li class="passo"><div class="txt"><p class="num"><span>1</span> sur 9</p><h4 tabindex="-1">Ce qui demande une action</h4><p>Le panneau réunit ce qui attend l’équipe infirmière : personnes avec un nouveau cas, comptes rendus revenus, biopsies à programmer, demandes de photo au dermatoscope, orientations et réclamations. Les nombres sont inventés.</p></div><figure><button type="button" class="amplia" aria-label="Agrandir l’image"><img data-src="en/img/enfermagem-01.webp" width="540" height="588" style="--w:540px" alt="Panneau à six encadrés : pré-tri, comptes rendus revenus, biopsies à programmer, capture de niveau 2, orientations et réclamations ouvertes." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>2</span> sur 9</p><h4 tabindex="-1">L’envoi arrive de l’application</h4><p>L’envoi arrive avec le même code que celui reçu par le patient, et l’écran vérifie le registre. L’équipe infirmière voit la personne une fois, avec les facteurs de risque déclarés. Une personne est une inscription, et chaque lésion est un cas.</p></div><figure><button type="button" class="amplia" aria-label="Agrandir l’image"><img data-src="en/img/enfermagem-02.webp" width="623" height="318" style="--w:623px" alt="Bandeau « Venu de l’application », avec le code d’envoi 3EF3-7D05, et l’encadré de la personne avec les facteurs de risque." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>3</span> sur 9</p><h4 tabindex="-1">Les deux filtres</h4><p>Avant tout, deux vérifications par personne. L’inscription est-elle authentique et de la commune ? La personne veut-elle l’évaluation, en sachant qu’elle peut mener à des examens et à une biopsie ? La décision appartient à la personne.</p></div><figure><button type="button" class="amplia" aria-label="Agrandir l’image"><img data-src="en/img/enfermagem-03.webp" width="623" height="448" style="--w:623px" alt="Encadré de pré-tri avec deux questions : si la personne est réelle et de la commune, et si elle veut l’évaluation." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>4</span> sur 9</p><h4 tabindex="-1">Ce que le patient a envoyé</h4><p>Chaque lésion arrive avec la note sur l’endroit du corps, la phrase écrite par la personne, la photo et les réponses. L’équipe infirmière reçoit la même photo que le médecin. Ce qu’elle n’a pas, ce sont les outils du médecin. Dans la démonstration, c’est la photo d’exemple montrée par l’application, avec la pastille à côté de la lésion.</p></div><figure><button type="button" class="amplia" aria-label="Agrandir l’image"><img data-src="en/img/enfermagem-04.webp" width="583" height="749" style="--w:583px" alt="Encadré du cas avec la note de localisation, la phrase du patient, la photo d’exemple avec la pastille jaune à côté du grain de beauté, et les réponses." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>5</span> sur 9</p><h4 tabindex="-1">La destination de chaque lésion</h4><p>L’équipe infirmière choisit où va chaque lésion. Ici, la file du dermatologue. La garder auprès de l’infirmerie n’est permis que si la lésion n’a aucun signe et que la photo a été vérifiée. Dans ce cas, l’option apparaît bloquée, parce que la tache présente un signe.</p></div><figure><button type="button" class="amplia" aria-label="Agrandir l’image"><img data-src="en/img/enfermagem-05.webp" width="593" height="349" style="--w:593px" alt="Quatre destinations possibles, avec « File du dermatologue » choisie, et le bouton « Libérer le lot »." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>6</span> sur 9</p><h4 tabindex="-1">L’envoi part dans la file</h4><p>Une fois l’envoi libéré, le médecin prend la personne et rend son compte rendu cas par cas. Si une nouvelle lésion de la même personne arrive, l’équipe infirmière décide de la joindre à l’envoi ou d’en libérer un nouveau. Un cas déjà chez le médecin n’est pas modifié.</p></div><figure><button type="button" class="amplia" aria-label="Agrandir l’image"><img data-src="en/img/enfermagem-06.webp" width="480" height="336" style="--w:480px" alt="Fenêtre « Envoi libéré », qui explique ce qui se passe dans la file." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>7</span> sur 9</p><h4 tabindex="-1">Le compte rendu revient</h4><p>Le compte rendu revient à l’équipe infirmière. Ce que le médecin a demandé devient une tâche, avec qui l’a demandé, quand et pour quel cas. Ici : une nouvelle photo de la même lésion dans trois mois.</p></div><figure><button type="button" class="amplia" aria-label="Agrandir l’image"><img data-src="en/img/enfermagem-07.webp" width="540" height="528" style="--w:540px" alt="Encadré de tâche avec la demande du médecin d’une nouvelle photo dans trois mois, et les actions de l’infirmerie, avec « Prévenir le patient » en évidence." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>8</span> sur 9</p><h4 tabindex="-1">Prévenir le patient</h4><p>L’équipe infirmière prévient le patient par l’application, en langage simple. Elle communique l’orientation. Le diagnostic est communiqué par le médecin.</p></div><figure><button type="button" class="amplia" aria-label="Agrandir l’image"><img data-src="en/img/enfermagem-08.webp" width="480" height="387" style="--w:480px" alt="Fenêtre « Prévenir le patient », avec le message prêt et le rappel que c’est le médecin qui communique un diagnostic." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>9</span> sur 9</p><h4 tabindex="-1">La chronologie</h4><p>Tout ce qui est arrivé à la personne reste en ordre, avec l’heure. Dans la démonstration, les étapes tombent dans la même minute. Dans un cas réel, elles prennent des jours.</p></div><figure><button type="button" class="amplia" aria-label="Agrandir l’image"><img data-src="en/img/enfermagem-09.webp" width="540" height="580" style="--w:540px" alt="La chronologie de la personne, en dix étapes, du cas arrivé par l’application au patient prévenu." loading="lazy" decoding="async"></button></figure></li>
+</ol></section>
+<article class="papel" data-quem="medico"><h3>Médecin</h3><p class="onde">évalue à distance</p><p class="resumo">Le médecin voit tout le cas sur un seul écran et décide.</p><ul><li>Prend le cas suivant dans la file. Pas de choix : le médecin reçoit celui qui a la plus haute priorité.</li><li>Voit, en blocs séparés, ce que le patient a décrit, ce que la lésion a traversé et les facteurs de risque de la personne.</li><li>Décide de la conduite ou demande ce qui manque : une autre photo, un examen, une question au patient.</li><li>La décision revient à l’équipe infirmière, qui l’exécute.</li></ul><p class="acao navega"><a class="navegar" href="https://fabiohumaniza-cyber.github.io/soliz-panel/" target="_blank" rel="noopener">Explorer le panneau du médecin</a><span class="nota-navega">S’ouvre dans un nouvel onglet. Là, le panneau fonctionne sur des images publiques de l’ISIC Archive, et non sur le cas inventé montré sur cette page.</span></p><p class="acao"><a class="abrir" href="#medico-fr" aria-controls="medico-fr">Voir l’écran du médecin</a></p></article>
+<section class="passeio" id="medico-fr" data-quem="medico" data-depois="ligadas-fr" data-depois-rotulo="The three screens linked" aria-labelledby="t-medico-fr">
+<div class="cab"><h3 id="t-medico-fr">L’écran du médecin</h3><p class="quantos">8 étapes.<span class="so-js"> Touchez une image pour l’agrandir.</span></p></div>
+<ol class="passos">
+<li class="passo"><div class="txt"><p class="num"><span>1</span> sur 8</p><h4 tabindex="-1">La file à l’aveugle</h4><p>Le médecin ne choisit pas le cas. Le système remet celui qui a la plus haute priorité parmi ceux en attente, pour que personne ne passe devant et qu’aucun cas facile ne passe avant un cas grave.</p></div><figure><button type="button" class="amplia" aria-label="Agrandir l’image"><img data-src="en/img/medico-01.webp" width="410" height="364" style="--w:410px" alt="Encadré « Distribution à l’aveugle », avec le bouton « Prendre le suivant »." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>2</span> sur 8</p><h4 tabindex="-1">Le cas</h4><p>En haut, la note sur l’endroit du corps et l’origine du cas. Dans cette démonstration, la couleur arrive verte parce que la règle qui propose la couleur n’est pas encore écrite dans le programme. L’écran le dit au médecin : c’est une proposition, la décision lui appartient.</p></div><figure><button type="button" class="amplia" aria-label="Agrandir l’image"><img data-src="en/img/medico-02.webp" width="410" height="571" style="--w:410px" alt="Haut de l’écran du cas : la note de localisation, le nom du patient inventé, l’étiquette « Proposition verte » et le texte qui explique l’origine du cas." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>3</span> sur 8</p><h4 tabindex="-1">La photo et la marque du patient</h4><p>La photo arrive avec la marque faite par le patient, qui montre laquelle est la lésion. La marque est une couche par-dessus : elle ne modifie pas la photo, et le médecin la cache à volonté, pour regarder et rendre son avis sur l’image propre. Si besoin, le médecin demande une photo au dermatoscope. Dans la démonstration, c’est la photo d’exemple de l’application.</p></div><figure><button type="button" class="amplia" aria-label="Agrandir l’image"><img data-src="en/img/medico-03.webp" width="398" height="478" style="--w:398px" alt="Encadré « Photos de ce cas », avec la photo d’exemple, la pastille jaune, la flèche bleue du patient par-dessus et le bouton « Masquer la marque du patient »." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>4</span> sur 8</p><h4 tabindex="-1">Ce que le patient a décrit</h4><p>En blocs séparés : l’aspect indiqué par le patient et ce que la lésion a traversé. Chaque réponse apparaît telle qu’elle a été donnée. Le nom de l’image indiquée est celui de la photo de référence choisie par le patient. Ce n’est pas un diagnostic du cas.</p></div><figure><button type="button" class="amplia" aria-label="Agrandir l’image"><img data-src="en/img/medico-04.webp" width="396" height="1155" style="--w:396px" alt="Encadré avec l’image indiquée, l’endroit, les réponses sur l’aspect et la liste de ce que la lésion a traversé." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>5</span> sur 8</p><h4 tabindex="-1">Les facteurs de risque de la personne</h4><p>Recueillis une seule fois, ils valent pour tous les cas de la personne. Ils restent dans un bloc séparé, sans se mélanger aux réponses sur la lésion. L’écran avertit aussi que la vérification entre la description et la photo n’est pas encore faite.</p></div><figure><button type="button" class="amplia" aria-label="Agrandir l’image"><img data-src="en/img/medico-05.webp" width="396" height="755" style="--w:396px" alt="Liste des facteurs de risque de la personne et l’avertissement que la vérification entre la description et la photo n’est pas encore faite." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>6</span> sur 8</p><h4 tabindex="-1">La décision</h4><p>Le médecin décide de la conduite : rassurer et conseiller, surveiller dans le temps, recommander une biopsie ou orienter vers une autre spécialité. S’il manque quelque chose, il le demande : une photo au dermatoscope, un examen, une tâche pour le centre de santé ou un message au patient.</p></div><figure><button type="button" class="amplia" aria-label="Agrandir l’image"><img data-src="en/img/medico-06.webp" width="410" height="745" style="--w:410px" alt="Encadré « Votre décision », avec quatre types de conduite et quatre demandes possibles." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>7</span> sur 8</p><h4 tabindex="-1">Surveiller dans le temps</h4><p>Dans la démonstration, la conduite choisie a été de surveiller dans le temps. Le centre de santé rappelle le patient pour une nouvelle photo de la même lésion dans trois mois, et celui qui reprend le cas plus tard voit côte à côte la photo et le compte rendu d’aujourd’hui.</p></div><figure><button type="button" class="amplia" aria-label="Agrandir l’image"><img data-src="en/img/medico-07.webp" width="390" height="350" style="--w:390px" alt="Fenêtre « Surveiller dans le temps — ce cas », avec la période de trois mois." loading="lazy" decoding="async"></button></figure></li>
+<li class="passo"><div class="txt"><p class="num"><span>8</span> sur 8</p><h4 tabindex="-1">La chronologie du cas</h4><p>Le cas porte le code d’envoi et le registre vérifié. Le médecin voit qui a fait quoi avant lui.</p></div><figure><button type="button" class="amplia" aria-label="Agrandir l’image"><img data-src="en/img/medico-08.webp" width="410" height="422" style="--w:410px" alt="Chronologie du cas, avec le code d’envoi 3EF3-7D05 et trois étapes de l’équipe infirmière." loading="lazy" decoding="async"></button></figure></li>
+</ol></section>
+  </div>
+</section>
+
+<section class="bloco" id="ligadas-fr" aria-labelledby="t-ligadas-fr">
+  <h2 id="t-ligadas-fr">Les trois écrans reliés</h2>
+  <p>Les trois écrans échangent un registre du cas. Chaque étape est écrite dans un registre de l’envoi, avec un sceau calculé à partir de la ligne précédente. Le patient reçoit le code d’envoi, et avec lui le centre de santé confirme que l’envoi est arrivé intact.</p>
+  <p>Le sceau montre si quelqu’un a modifié une ligne après coup. Il n’empêche personne de la modifier.</p>
+  <figure class="larga">
+    <button type="button" class="amplia" data-grande="en/img/tres-telas.webp" aria-label="Agrandir l’image des trois écrans"><img data-src="en/img/tres-telas-1440.webp" data-srcset="en/img/tres-telas-1440.webp 1440w, en/img/tres-telas.webp 2880w" sizes="(min-width:1112px) 1080px, calc(100vw - 32px)" width="1440" height="810" loading="lazy" decoding="async" alt="The three screens side by side: the patient app with the notice from the health post, the nursing screen with the person open, and the doctor’s screen back at the queue. Below, the log of the submission."></button>
+    <figcaption>Les trois écrans après que l’avis est arrivé au patient. Ci-dessous, le registre de l’envoi 3EF3-7D05, avec 12 lignes vérifiées.<span class="so-js"> Touchez l’image pour l’agrandir.</span></figcaption>
+  </figure>
+  <ol class="diario" aria-label="Registre de l’envoi 3EF3-7D05">
+<li data-quem="paciente"><span class="q">patient</span><span class="o">envoi créé<small> : 1 lésion</small></span><span class="h">21:30:00</span><span class="l">3ef37d05</span></li>
+<li data-quem="paciente"><span class="q">patient</span><span class="o">accord pour l’usage des données<small>, avec l’accord facultatif pour l’étude</small></span><span class="h">21:30:00</span><span class="l">d0eb67e3</span></li>
+<li data-quem="enfermagem"><span class="q">infirmerie</span><span class="o">dossier ouvert</span><span class="h">21:30:04</span><span class="l">a73ad0b4</span></li>
+<li data-quem="enfermagem"><span class="q">infirmerie</span><span class="o">personne vérifiée<small> : les deux filtres</small></span><span class="h">21:30:05</span><span class="l">2b30ac65</span></li>
+<li data-quem="enfermagem"><span class="q">infirmerie</span><span class="o">destination donnée<small> : file du dermatologue</small></span><span class="h">21:30:05</span><span class="l">ae1c564b</span></li>
+<li data-quem="enfermagem"><span class="q">infirmerie</span><span class="o">lot libéré<small> vers la file du dermatologue</small></span><span class="h">21:30:05</span><span class="l">f4ce6ef4</span></li>
+<li data-quem="medico"><span class="q">médecin</span><span class="o">dossier ouvert</span><span class="h">21:30:07</span><span class="l">5b0d38ce</span></li>
+<li data-quem="medico"><span class="q">médecin</span><span class="o">cas pris</span><span class="h">21:30:07</span><span class="l">7b21e0b7</span></li>
+<li data-quem="medico"><span class="q">médecin</span><span class="o">compte rendu<small> : surveiller dans le temps, 3 mois</small></span><span class="h">21:30:09</span><span class="l">a1b9d955</span></li>
+<li data-quem="medico"><span class="q">médecin</span><span class="o">demande<small> : nouvelle photo de cette lésion dans 3 mois</small></span><span class="h">21:30:09</span><span class="l">7b1a5491</span></li>
+<li data-quem="enfermagem"><span class="q">infirmerie</span><span class="o">dossier ouvert</span><span class="h">21:30:11</span><span class="l">54c251d4</span></li>
+<li data-quem="enfermagem"><span class="q">infirmerie</span><span class="o">avis au patient<small>, par l’application</small></span><span class="h">21:30:12</span><span class="l">9de914e4</span></li>
+  </ol>
+  <p class="nota">Tout le parcours a pris 12 secondes parce qu’il a été fait par un script de démonstration. Dans un cas réel, chaque étape prend des heures ou des jours.</p>
+</section>
+
+<section class="bloco limites" id="limites-fr" aria-labelledby="t-limites-fr">
+  <h2 id="t-limites-fr">Ce que cette démonstration n’est pas</h2>
+  <ul>
+    <li>Ce n’est pas un service de santé, ce n’est pas un dispositif médical et elle ne donne pas de diagnostic.</li>
+    <li>Elle n’a pas été utilisée avec des patients et n’est pas faite pour des données réelles.</li>
+    <li>La photo est simulée. L’application montre une photo d’exemple à la place de celle de la personne, et c’est cette photo d’exemple qui arrive à l’équipe infirmière et au médecin.</li>
+    <li>Le programme qui mesure la lésion sur la photo n’est pas relié à ces écrans.</li>
+    <li>La couleur de priorité n’est pas encore calculée. La règle n’est pas écrite dans le programme, et le cas qui vient de l’application est libéré en vert.</li>
+    <li>Les trois écrans dialoguent à l’intérieur du même appareil. Pour fonctionner entre appareils, il manque encore le serveur du service de santé.</li>
+    <li>Seul le parcours tache ou grain de beauté est ouvert.</li>
+    <li>La plateforme a été construite en portugais, pour le Brésil. Le français de cette page a été écrit par Claude (Anthropic, modèle Opus) à partir de la version anglaise, en novembre 2026 ; les écrans restent en portugais ou en anglais. Aucun clinicien ni locuteur natif ne l’a relu.</li>
+  </ul>
+</section>
+
+<section class="bloco creditos" id="creditos-fr" aria-labelledby="t-creditos-fr">
+  <h2 id="t-creditos-fr">Photos et crédits</h2>
+  <p>La plateforme SoLiz a été développée par Fabio da Camara Oliveira Ferreira, infirmier, avec l’aide d’outils d’intelligence artificielle (Claude, Anthropic ; modèles Opus et Fable, de septembre à novembre 2026). Ils ne décident de rien : les décisions et la responsabilité sont celles de Fabio. De Olho na Pele (« un œil sur la peau ») est le nom que le patient voit dans l’application.</p>
+  <p>Les photos de lésions qui apparaissent sur les écrans viennent de l’<a href="https://www.isic-archive.com/">ISIC Archive</a> (International Skin Imaging Collaboration). Elles ont été recadrées, et l’une d’elles apparaît avec la pastille jaune et la flèche de l’application par-dessus. Images : <code>ISIC_3971184</code> (Hospital Italiano de Buenos Aires, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY</a>) et <code>ISIC_2222766</code> (Memorial Sloan Kettering Cancer Center, CC BY). Exemples de moitiés : <code>ISIC_0788010</code> (Memorial Sloan Kettering Cancer Center, CC BY) et <code>ISIC_0024292</code> (<a href="https://creativecommons.org/publicdomain/zero/1.0/deed.fr">CC0</a>). Les licences sont celles enregistrées dans l’application.</p>
+  <p>Les dix teintes de peau viennent de l’échelle Monk Skin Tone. Les polices de la page sont Fraunces, Source Sans 3 et IBM Plex Mono, sous licence libre (SIL Open Font License).</p>
+</section>
+</main>
+
+<footer>
+  <p><a href="../">De Olho na Pele</a>, par Fabio da Camara Oliveira Ferreira.</p>
+  <p>Page publiée le 16 novembre 2026. <a href="?lang=pt" data-lingua="pt" lang="pt-BR" hreflang="pt-BR">Versão em português</a>.</p>
+  <p>Cette page compte les visites de façon anonyme (GoatCounter, sans cookies). Ce que vous faites sur les écrans n’est pas envoyé.</p>
+</footer>
+</div>
+
+
+
+</div>
 <script>
 (function () {
-  var passeios = [].slice.call(document.querySelectorAll('.passeio'));
-  var botoes = [].slice.call(document.querySelectorAll('.abrir'));
-  var ids = passeios.map(function (p) { return p.id; });
+  var T = {"pt": {"fechar": "Fechar o passo a passo", "ant": "Anterior", "prox": "Próximo", "ir": "Ir para um passo", "passo": "Passo", "de": "de", "titulo": "A plataforma SoLiz em três telas · De Olho na Pele", "lang": "pt-BR", "zoom": "Imagem ampliada", "fecha": "Fechar"}, "en": {"fechar": "Close the step by step", "ant": "Back", "prox": "Next", "ir": "Go to a step", "passo": "Step", "de": "of", "titulo": "The SoLiz platform in three screens · De Olho na Pele", "lang": "en", "zoom": "Enlarged image", "fecha": "Close"}, "fr": {"fechar": "Fermer le pas à pas", "ant": "Back", "prox": "Next", "ir": "Aller à une étape", "passo": "Step", "de": "of", "titulo": "La plateforme SoLiz en trois écrans · De Olho na Pele", "lang": "fr", "zoom": "Image agrandie", "fecha": "Fermer"}};
   var semMov = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function estreito() { return window.matchMedia && matchMedia('(max-width: 899px)').matches; }
   function rola(el) { el.scrollIntoView({ behavior: semMov ? 'auto' : 'smooth', block: 'start' }); }
+  var raizes = {};
+  [].forEach.call(document.querySelectorAll('.lingua'), function (r) { raizes[r.dataset.lang] = r; });
+  var inst = {};
 
-  botoes.forEach(function (b) { b.dataset.abrir = b.textContent; b.setAttribute('role', 'button'); b.setAttribute('aria-expanded', 'false'); });
-
-  function abre(id, rolar) {
-    var alvo = null;
-    passeios.forEach(function (p) { var on = p.id === id; p.classList.toggle('aberto', on); if (on) alvo = p; });
-    botoes.forEach(function (b) { var on = b.getAttribute('aria-controls') === id; b.setAttribute('aria-expanded', on ? 'true' : 'false'); b.textContent = on ? 'Fechar o passo a passo' : b.dataset.abrir; });
-    if (alvo) { alvo._vai(0, false); if (rolar !== false) rola(alvo); }
-    try { history.replaceState(null, '', alvo ? '#' + id : location.pathname + location.search); } catch (e) {}
+  function inicia(lg) {
+    var root = raizes[lg], t = T[lg];
+    var passeios = [].slice.call(root.querySelectorAll('.passeio'));
+    var botoes = [].slice.call(root.querySelectorAll('.abrir'));
+    var ids = passeios.map(function (p) { return p.id; });
+    botoes.forEach(function (b) { b.dataset.abrir = b.textContent; b.setAttribute('role', 'button'); b.setAttribute('aria-expanded', 'false'); });
+    function abre(id, rolar) {
+      var alvo = null;
+      passeios.forEach(function (p) { var on = p.id === id; p.classList.toggle('aberto', on); if (on) alvo = p; });
+      botoes.forEach(function (b) { var on = b.getAttribute('aria-controls') === id; b.setAttribute('aria-expanded', on ? 'true' : 'false'); b.textContent = on ? t.fechar : b.dataset.abrir; });
+      if (alvo) { alvo._vai(0, false); if (rolar !== false) rola(alvo); }
+      try { history.replaceState(null, '', location.pathname + location.search + (alvo ? '#' + id : '')); } catch (e) {}
+    }
+    passeios.forEach(function (p) {
+      var passos = [].slice.call(p.querySelectorAll('.passo')), n = passos.length, atual = 0;
+      var nav = document.createElement('div'); nav.className = 'nav';
+      var ant = document.createElement('button'); ant.type = 'button'; ant.className = 'ant'; ant.textContent = t.ant;
+      var prox = document.createElement('button'); prox.type = 'button'; prox.className = 'prox';
+      var pontos = document.createElement('div'); pontos.className = 'pontos'; pontos.setAttribute('role', 'group'); pontos.setAttribute('aria-label', t.ir);
+      var onde = document.createElement('p'); onde.className = 'onde-estou'; onde.setAttribute('aria-live', 'polite');
+      passos.forEach(function (li, i) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1;
+        b.setAttribute('aria-label', t.passo + ' ' + (i + 1) + ': ' + li.querySelector('h4').textContent);
+        b.addEventListener('click', function () { vai(i, true); });
+        pontos.appendChild(b);
+      });
+      nav.appendChild(ant); nav.appendChild(pontos); nav.appendChild(onde); nav.appendChild(prox);
+      p.insertBefore(nav, p.querySelector('.passos'));
+      function vai(i, foco) {
+        atual = Math.max(0, Math.min(n - 1, i));
+        passos.forEach(function (li, k) { li.classList.toggle('on', k === atual); });
+        [].forEach.call(pontos.children, function (b, k) { if (k === atual) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+        ant.disabled = atual === 0;
+        prox.textContent = atual === n - 1 ? p.dataset.depoisRotulo : t.prox;
+        onde.textContent = (atual + 1) + ' ' + t.de + ' ' + n;
+        var seguinte = passos[atual + 1];
+        if (seguinte) { var im = seguinte.querySelector('img'); if (im && !im.dataset.pre && im.getAttribute('src')) { im.dataset.pre = '1'; var pre = new Image(); pre.src = im.getAttribute('src'); } }
+        if (foco) {
+          try { passos[atual].querySelector('h4').focus({ preventScroll: true }); } catch (e) {}
+          if (estreito() || p.getBoundingClientRect().top < 0) rola(p);
+        }
+      }
+      p._vai = vai;
+      ant.addEventListener('click', function () { vai(atual - 1, true); });
+      prox.addEventListener('click', function () {
+        if (atual < n - 1) { vai(atual + 1, true); return; }
+        var d = p.dataset.depois;
+        if (ids.indexOf(d) >= 0) abre(d); else { var el = document.getElementById(d); if (el) rola(el); }
+      });
+      p.addEventListener('keydown', function (ev) {
+        if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+        if (ev.key === 'ArrowRight') { ev.preventDefault(); prox.click(); }
+        if (ev.key === 'ArrowLeft' && !ant.disabled) { ev.preventDefault(); ant.click(); }
+      });
+      vai(0, false);
+    });
+    root.addEventListener('click', function (ev) {
+      var a = ev.target.closest ? ev.target.closest('a[href^="#"]') : null; if (!a) return;
+      var id = a.getAttribute('href').slice(1); if (ids.indexOf(id) < 0) return;
+      ev.preventDefault();
+      if (a.classList.contains('abrir') && a.getAttribute('aria-expanded') === 'true') abre('', false); else abre(id);
+    });
+    inst[lg] = { ids: ids, abre: abre };
   }
 
-  passeios.forEach(function (p) {
-    var passos = [].slice.call(p.querySelectorAll('.passo')), n = passos.length, atual = 0;
-    var nav = document.createElement('div'); nav.className = 'nav';
-    var ant = document.createElement('button'); ant.type = 'button'; ant.className = 'ant'; ant.textContent = 'Anterior';
-    var prox = document.createElement('button'); prox.type = 'button'; prox.className = 'prox';
-    var pontos = document.createElement('div'); pontos.className = 'pontos'; pontos.setAttribute('role', 'group'); pontos.setAttribute('aria-label', 'Ir para um passo');
-    var onde = document.createElement('p'); onde.className = 'onde-estou'; onde.setAttribute('aria-live', 'polite');
-    passos.forEach(function (li, i) {
-      var b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1;
-      b.setAttribute('aria-label', 'Passo ' + (i + 1) + ': ' + li.querySelector('h4').textContent);
-      b.addEventListener('click', function () { vai(i, true); });
-      pontos.appendChild(b);
-    });
-    nav.appendChild(ant); nav.appendChild(pontos); nav.appendChild(onde); nav.appendChild(prox);
-    p.insertBefore(nav, p.querySelector('.passos'));
-
-    function vai(i, foco) {
-      atual = Math.max(0, Math.min(n - 1, i));
-      passos.forEach(function (li, k) { li.classList.toggle('on', k === atual); });
-      [].forEach.call(pontos.children, function (b, k) { if (k === atual) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
-      ant.disabled = atual === 0;
-      prox.textContent = atual === n - 1 ? p.dataset.depoisRotulo : 'Próximo';
-      onde.textContent = (atual + 1) + ' de ' + n;
-      var seguinte = passos[atual + 1];
-      if (seguinte) { var im = seguinte.querySelector('img'); if (im && !im.dataset.pre) { im.dataset.pre = '1'; var pre = new Image(); pre.src = im.getAttribute('src'); } }
-      if (foco) {
-        try { passos[atual].querySelector('h4').focus({ preventScroll: true }); } catch (e) {}
-        if (estreito() || p.getBoundingClientRect().top < 0) rola(p);
-      }
-    }
-    p._vai = vai;
-    ant.addEventListener('click', function () { vai(atual - 1, true); });
-    prox.addEventListener('click', function () {
-      if (atual < n - 1) { vai(atual + 1, true); return; }
-      var d = p.dataset.depois;
-      if (ids.indexOf(d) >= 0) abre(d); else { var el = document.getElementById(d); if (el) rola(el); }
-    });
-    p.addEventListener('keydown', function (ev) {
-      if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
-      if (ev.key === 'ArrowRight') { ev.preventDefault(); prox.click(); }
-      if (ev.key === 'ArrowLeft' && !ant.disabled) { ev.preventDefault(); ant.click(); }
-    });
-    vai(0, false);
-  });
-
-  document.addEventListener('click', function (ev) {
-    var a = ev.target.closest ? ev.target.closest('a[href^="#"]') : null; if (!a) return;
-    var id = a.getAttribute('href').slice(1); if (ids.indexOf(id) < 0) return;
-    ev.preventDefault();
-    if (a.classList.contains('abrir') && a.getAttribute('aria-expanded') === 'true') abre('', false); else abre(id);
-  });
   document.addEventListener('keydown', function (ev) {
     if (ev.key !== ' ' && ev.key !== 'Spacebar') return;
     var a = ev.target.closest ? ev.target.closest('a.abrir') : null; if (a) { ev.preventDefault(); a.click(); }
@@ -420,9 +749,42 @@ footer p{margin:0 0 6px}
     zoom.addEventListener('close', function () { zimg.removeAttribute('src'); });
   }
 
-  var h = location.hash.slice(1);
-  if (ids.indexOf(h) >= 0) abre(h);
+  // troca de língua na mesma página
+  var botoesLingua = [].slice.call(document.querySelectorAll('.barra-lingua button'));
+  function carregaImagens(root) {
+    [].forEach.call(root.querySelectorAll('img[data-src]'), function (im) { im.setAttribute('src', im.getAttribute('data-src')); im.removeAttribute('data-src'); });
+    [].forEach.call(root.querySelectorAll('[data-srcset]'), function (im) { im.setAttribute('srcset', im.getAttribute('data-srcset')); im.removeAttribute('data-srcset'); });
+  }
+  var atualLg = null;
+  function mostra(lg, hash) {
+    if (!raizes[lg]) lg = 'pt';
+    Object.keys(raizes).forEach(function (k) { raizes[k].hidden = k !== lg; });
+    carregaImagens(raizes[lg]);
+    if (!inst[lg]) inicia(lg);
+    if (atualLg && atualLg !== lg && inst[atualLg]) inst[atualLg].abre('', false);
+    atualLg = lg;
+    document.documentElement.lang = T[lg].lang;
+    document.title = T[lg].titulo;
+    if (zoom) { zoom.setAttribute('aria-label', T[lg].zoom); zoom.querySelector('.fecha').textContent = T[lg].fecha; }
+    botoesLingua.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lingua === lg ? 'true' : 'false'); });
+    try { history.replaceState(null, '', location.pathname + (lg === 'pt' ? '' : '?lang=' + lg) + (hash ? '#' + hash : '')); } catch (e) {}
+    try { localStorage.setItem('plataforma-lingua', lg); } catch (e) {}
+    if (hash && inst[lg].ids.indexOf(hash) >= 0) inst[lg].abre(hash);
+  }
+  botoesLingua.forEach(function (b) { b.addEventListener('click', function () { if (b.getAttribute('aria-pressed') !== 'true') mostra(b.dataset.lingua); }); });
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('a[data-lingua]') : null; if (!a) return;
+    ev.preventDefault(); mostra(a.dataset.lingua); window.scrollTo(0, 0);
+  });
+
+  var h = location.hash.slice(1), lg = null;
+  var m = /[?&]lang=(pt|en|fr)\b/.exec(location.search); if (m) lg = m[1];
+  if (!lg) { var s = /-(en|fr)$/.exec(h); if (s) lg = s[1]; }
+  if (!lg) { try { lg = localStorage.getItem('plataforma-lingua'); } catch (e) {} }
+  if (lg && lg !== 'pt' && h && !/-(en|fr)$/.test(h)) h = h + '-' + lg;
+  mostra(lg || 'pt', h);
 })();
+
 </script>
 <script data-goatcounter="https://deolhonapele.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
