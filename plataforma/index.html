@@ -199,6 +199,8 @@ footer p{margin:0 0 6px}
 .porque details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;max-width:80ch}
 .porque summary{font-weight:600;cursor:pointer}
 .porque details p{margin:8px 0 0;line-height:1.55}
+.capa{margin:18px 0 22px}
+.lede.narrativa{font-family:var(--display);font-size:clamp(20px,2.4vw,25px);line-height:1.4;margin:0 0 14px;max-width:60ch}
 .paideia-linha{align-items:flex-start}
 .lado{flex:0 0 458px;display:flex;flex-direction:column;gap:12px}
 .lado .marca{flex:none;width:100%;align-self:stretch}
@@ -225,7 +227,12 @@ footer p{margin:0 0 6px}
 <main>
 <section class="abre">
   <h1>The SoLiz platform in three screens</h1>
-  <p class="lede">The patient shows the skin lesion with a mobile phone. The nursing team at the health post checks it and decides where it goes. The doctor assesses it remotely and decides. Here you follow an invented case through the three screens, step by step.</p>
+  <figure class="larga capa">
+    <button type="button" class="amplia" data-grande="en/img/tres-telas.webp" aria-label="Enlarge the image of the three screens"><img src="en/img/tres-telas-1440.webp" srcset="en/img/tres-telas-1440.webp 1440w, en/img/tres-telas.webp 2880w" sizes="(min-width:1112px) 1080px, calc(100vw - 32px)" width="1440" height="810" decoding="async" alt="The three screens side by side: the patient app with the notice from the health post, the nursing screen with the person open, and the doctor’s screen back at the queue. Below, the log of the submission."></button>
+    <figcaption>The three screens after the notice reached the patient. Below, the log of submission 3EF3-7D05, with 12 lines checked.<span class="so-js"> Tap the image to enlarge it.</span></figcaption>
+  </figure>
+<p class="lede narrativa">The patient records the lesion, the nursing team organises the care and the doctor assesses it remotely. Instead of an isolated decision, the case goes around everyone and the decision comes back to the patient.</p>
+<p class="lede">The patient shows the skin lesion with a mobile phone. The nursing team at the health post checks it and decides where it goes. The doctor assesses it remotely and decides. Here you follow an invented case through the three screens, step by step.</p>
   <nav class="trilho" aria-labelledby="t-trilho-en">
     <h2 id="t-trilho-en">The path of a case</h2>
     <ol>
@@ -319,10 +326,7 @@ footer p{margin:0 0 6px}
   <h2 id="t-ligadas-en">The three screens linked</h2>
   <p>The three screens exchange a record of the case. Each step is written in a log of the submission, with a seal calculated from the previous line. The patient receives the submission code, and with it the health post confirms that the submission arrived intact.</p>
   <p>The seal shows whether someone changed a line afterwards. It does not prevent anyone from changing it.</p>
-  <figure class="larga">
-    <button type="button" class="amplia" data-grande="en/img/tres-telas.webp" aria-label="Enlarge the image of the three screens"><img src="en/img/tres-telas-1440.webp" srcset="en/img/tres-telas-1440.webp 1440w, en/img/tres-telas.webp 2880w" sizes="(min-width:1112px) 1080px, calc(100vw - 32px)" width="1440" height="810" loading="lazy" decoding="async" alt="The three screens side by side: the patient app with the notice from the health post, the nursing screen with the person open, and the doctor’s screen back at the queue. Below, the log of the submission."></button>
-    <figcaption>The three screens after the notice reached the patient. Below, the log of submission 3EF3-7D05, with 12 lines checked.<span class="so-js"> Tap the image to enlarge it.</span></figcaption>
-  </figure>
+  
   <ol class="diario" aria-label="Log of submission 3EF3-7D05">
 <li data-quem="paciente"><span class="q">patient</span><span class="o">submission created<small>: 1 lesion</small></span><span class="h">21:30:00</span><span class="l">3ef37d05</span></li>
 <li data-quem="paciente"><span class="q">patient</span><span class="o">acceptance of data use<small>, with the optional acceptance for the study</small></span><span class="h">21:30:00</span><span class="l">d0eb67e3</span></li>
@@ -382,7 +386,12 @@ footer p{margin:0 0 6px}
 <main>
 <section class="abre">
   <h1>A plataforma SoLiz em três telas</h1>
-  <p class="lede">O paciente mostra a lesão de pele pelo celular. A enfermagem do posto confere e dá o destino. O médico avalia à distância e decide. Aqui você acompanha um caso inventado passando pelas três, passo a passo.</p>
+  <figure class="larga capa">
+    <button type="button" class="amplia" data-grande="img/tres-telas.webp" aria-label="Ampliar a imagem das três telas"><img data-src="img/tres-telas-1440.webp" data-srcset="img/tres-telas-1440.webp 1440w, img/tres-telas.webp 2880w" sizes="(min-width:1112px) 1080px, calc(100vw - 32px)" width="1440" height="810" decoding="async" alt="As três telas lado a lado: o aplicativo do paciente com o aviso do posto, a tela da enfermagem com a pessoa aberta e a tela do médico de volta à fila. Embaixo, o diário do envio."></button>
+    <figcaption>As três telas depois que o aviso chegou ao paciente. Embaixo, o diário do envio C978-E279, com 12 linhas conferidas.<span class="so-js"> Toque na imagem para ampliar.</span></figcaption>
+  </figure>
+<p class="lede narrativa">O paciente registra a lesão, a enfermagem organiza o atendimento e o médico avalia à distância. Em vez de uma decisão isolada, o caso circula entre todos e a decisão volta ao paciente.</p>
+<p class="lede">O paciente mostra a lesão de pele pelo celular. A enfermagem do posto confere e dá o destino. O médico avalia à distância e decide. Aqui você acompanha um caso inventado passando pelas três, passo a passo.</p>
 <nav class="trilho" aria-labelledby="t-trilho">
     <h2 id="t-trilho">O caminho de um caso</h2>
     <ol>
@@ -476,10 +485,7 @@ footer p{margin:0 0 6px}
   <h2 id="t-ligadas">As três telas ligadas</h2>
   <p>As três telas trocam uma ficha do caso. Cada passo é escrito num diário do envio, com um lacre calculado a partir da linha anterior. O paciente recebe o código do envio, e com ele o posto confirma que o envio chegou inteiro.</p>
   <p>O lacre mostra se alguém mexeu numa linha depois. Ele não impede ninguém de mexer.</p>
-  <figure class="larga">
-    <button type="button" class="amplia" data-grande="img/tres-telas.webp" aria-label="Ampliar a imagem das três telas"><img data-src="img/tres-telas-1440.webp" data-srcset="img/tres-telas-1440.webp 1440w, img/tres-telas.webp 2880w" sizes="(min-width:1112px) 1080px, calc(100vw - 32px)" width="1440" height="810" loading="lazy" decoding="async" alt="As três telas lado a lado: o aplicativo do paciente com o aviso do posto, a tela da enfermagem com a pessoa aberta e a tela do médico de volta à fila. Embaixo, o diário do envio."></button>
-    <figcaption>As três telas depois que o aviso chegou ao paciente. Embaixo, o diário do envio C978-E279, com 12 linhas conferidas.<span class="so-js"> Toque na imagem para ampliar.</span></figcaption>
-  </figure>
+  
   <ol class="diario" aria-label="Diário do envio C978-E279">
 <li data-quem="paciente"><span class="q">paciente</span><span class="o">envio criado<small>: 1 lesão</small></span><span class="h">17:20:00</span><span class="l">c978e279</span></li>
 <li data-quem="paciente"><span class="q">paciente</span><span class="o">aceite do uso dos dados<small>, com o aceite opcional do estudo</small></span><span class="h">17:20:00</span><span class="l">48155a4d</span></li>
@@ -541,7 +547,12 @@ footer p{margin:0 0 6px}
 <main>
 <section class="abre">
   <h1>La plateforme SoLiz en trois écrans</h1>
-  <p class="lede">Le patient montre la lésion de peau avec un téléphone portable. L’équipe infirmière du centre de santé la vérifie et décide où elle va. Le médecin l’évalue à distance et décide. Ici, vous suivez un cas inventé à travers les trois écrans, pas à pas.</p>
+  <figure class="larga capa">
+    <button type="button" class="amplia" data-grande="en/img/tres-telas.webp" aria-label="Agrandir l’image des trois écrans"><img data-src="en/img/tres-telas-1440.webp" data-srcset="en/img/tres-telas-1440.webp 1440w, en/img/tres-telas.webp 2880w" sizes="(min-width:1112px) 1080px, calc(100vw - 32px)" width="1440" height="810" decoding="async" alt="The three screens side by side: the patient app with the notice from the health post, the nursing screen with the person open, and the doctor’s screen back at the queue. Below, the log of the submission."></button>
+    <figcaption>Les trois écrans après que l’avis est arrivé au patient. Ci-dessous, le registre de l’envoi 3EF3-7D05, avec 12 lignes vérifiées.<span class="so-js"> Touchez l’image pour l’agrandir.</span></figcaption>
+  </figure>
+<p class="lede narrativa">Le patient enregistre la lésion, l’équipe infirmière organise la prise en charge et le médecin l’évalue à distance. Au lieu d’une décision isolée, le cas passe par tous et la décision revient au patient.</p>
+<p class="lede">Le patient montre la lésion de peau avec un téléphone portable. L’équipe infirmière du centre de santé la vérifie et décide où elle va. Le médecin l’évalue à distance et décide. Ici, vous suivez un cas inventé à travers les trois écrans, pas à pas.</p>
   <nav class="trilho" aria-labelledby="t-trilho-fr">
     <h2 id="t-trilho-fr">Le parcours d’un cas</h2>
     <ol>
@@ -635,10 +646,7 @@ footer p{margin:0 0 6px}
   <h2 id="t-ligadas-fr">Les trois écrans reliés</h2>
   <p>Les trois écrans échangent un registre du cas. Chaque étape est écrite dans un registre de l’envoi, avec un sceau calculé à partir de la ligne précédente. Le patient reçoit le code d’envoi, et avec lui le centre de santé confirme que l’envoi est arrivé intact.</p>
   <p>Le sceau montre si quelqu’un a modifié une ligne après coup. Il n’empêche personne de la modifier.</p>
-  <figure class="larga">
-    <button type="button" class="amplia" data-grande="en/img/tres-telas.webp" aria-label="Agrandir l’image des trois écrans"><img data-src="en/img/tres-telas-1440.webp" data-srcset="en/img/tres-telas-1440.webp 1440w, en/img/tres-telas.webp 2880w" sizes="(min-width:1112px) 1080px, calc(100vw - 32px)" width="1440" height="810" loading="lazy" decoding="async" alt="The three screens side by side: the patient app with the notice from the health post, the nursing screen with the person open, and the doctor’s screen back at the queue. Below, the log of the submission."></button>
-    <figcaption>Les trois écrans après que l’avis est arrivé au patient. Ci-dessous, le registre de l’envoi 3EF3-7D05, avec 12 lignes vérifiées.<span class="so-js"> Touchez l’image pour l’agrandir.</span></figcaption>
-  </figure>
+  
   <ol class="diario" aria-label="Registre de l’envoi 3EF3-7D05">
 <li data-quem="paciente"><span class="q">patient</span><span class="o">envoi créé<small> : 1 lésion</small></span><span class="h">21:30:00</span><span class="l">3ef37d05</span></li>
 <li data-quem="paciente"><span class="q">patient</span><span class="o">accord pour l’usage des données<small>, avec l’accord facultatif pour l’étude</small></span><span class="h">21:30:00</span><span class="l">d0eb67e3</span></li>
