@@ -248,6 +248,28 @@ details.antigas summary{cursor:pointer;font-size:13px;color:var(--verde);font-we
 .ecobox svg{width:100%;height:auto;display:block}
 .eco-dlg{width:min(1040px,96vw)}
 .cx h3{font-size:16px}
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}
+.gfoto{border:1px solid var(--linha);border-radius:12px;overflow:hidden;background:#fff;cursor:pointer;padding:0;text-align:left}
+.gfoto .im{position:relative;aspect-ratio:4/3;background:#222}
+.gfoto img{width:100%;height:100%;object-fit:cover;display:block}
+.gfoto span{display:block;font-size:12px;padding:6px 8px;color:var(--tinta2)}
+.gfoto b{display:block;font-size:12.5px;color:var(--tinta)}
+.mk-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.visor{position:relative;background:#111;border-radius:12px;overflow:hidden;cursor:crosshair;user-select:none}
+.visor img{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain}
+.ferr{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.ferr button{border:1.5px solid var(--linha);background:#fff;border-radius:10px;padding:7px 12px;font-weight:700;cursor:pointer}
+.ferr button.on{border-color:var(--verde-esc);background:var(--verde-esc);color:#fff}
+.passos3{display:flex;gap:8px;margin-bottom:12px}
+.passos3 span{flex:1;font-size:12.5px;font-weight:700;padding:7px 10px;border-radius:9px;background:#F1EEE6;color:var(--tinta2)}
+.passos3 span.on{background:var(--verde-esc);color:#fff}.passos3 span.ok{background:#DDF1E8;color:#1F5A42}
+.qr{display:grid;grid-template-columns:repeat(21,1fr);width:168px;height:168px;border:8px solid #fff;outline:1px solid var(--linha)}
+.qr i{background:#fff}.qr i.p{background:#111}
+.cel{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.espera{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--azul)}
+.espera:before{content:'';width:14px;height:14px;border-radius:50%;border:3px solid var(--azul);border-top-color:transparent;animation:gira 1s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.credito{font-size:11.5px;color:var(--tinta3);margin-top:6px}
 </style>
 </head>
 <body>
@@ -320,6 +342,10 @@ details.antigas summary{cursor:pointer;font-size:13px;color:var(--verde);font-we
   <p class="nota">Solid line: strong bond · dashed: weak · red zigzag: stressful · arrows: which way the support or energy flows.</p>
   <div class="resp"><button type="button" class="bt claro" id="ePng">Download as image</button><button type="button" class="bt claro" id="eFecha">Cancel</button><button type="button" class="bt" id="eSalva">Save the ecomap</button></div>
 </div></dialog>
+<dialog class="fic" id="cap" aria-labelledby="capT" style="width:min(820px,96vw)">
+  <div class="cabf"><div><h2 id="capT">Dermoscopy</h2><p id="capS"></p></div><button class="x" onclick="fechaCap()">Close</button></div>
+  <div class="cf" id="capC"></div>
+</dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="../rede-demo.js"></script>
@@ -582,7 +608,7 @@ function corpoAba(p){
   if(ABA==='acoes') return acoes(p);
   if(ABA==='info') return '<div class="form"><div class="linha"><div style="flex:2"><span class="rot">Name</span><input type="text" value="'+esc(p.n)+'"></div><div style="flex:1"><span class="rot">Age</span><input type="text" value="'+p.i+'"></div></div><div class="linha"><div style="flex:1"><span class="rot">Phone</span><input type="text" value="'+esc(p.tel)+'"></div><div style="flex:1"><span class="rot">SUS card</span><input type="text" placeholder="000 0000 0000 0000"></div></div><span class="rot">Address</span><input type="text" value="'+esc(p.end)+'"><div class="linha"><div style="flex:1"><span class="rot">Municipality</span><input type="text" value="'+esc(p.mun)+'"></div><div style="flex:1"><span class="rot">Health post</span><input type="text" value="'+esc(p.posto)+'"></div></div><span class="rot">Notes</span><textarea placeholder="Notes about the patient"></textarea><p class="nota">Invented data. The address is what active search and the community health agent use.</p></div>';
   if(ABA==='hist') return '<div class="cx"><h3>From the app</h3><p><b>Lesion:</b> '+esc(p.l)+'</p><table class="tab"><tr><th>Score</th><th>Value</th></tr><tr><td>Lesion history (ABCDE told by the patient)</td><td>example</td></tr><tr><td>Person (risk factors, family, sun, Monk skin tone)</td><td>example</td></tr><tr><td>Background (context; does not score)</td><td>example</td></tr></table><p class="nota">The three scores are never added together.</p></div>';
-  if(ABA==='fotos') return '<div class="cx"><h3>Photos and exams</h3><p class="nota">Photo with the 12 mm ball and the arrow; dermoscopy at the post when the doctor asks; attached exams.</p><div class="resp"><button class="bt claro" onclick="toast(\'Demonstration: camera not active here.\')">📷 Phone photo</button><button class="bt claro" onclick="toast(\'Demonstration: dermatoscope not active here.\')">🔬 Dermatoscope photo</button><button class="bt claro" onclick="toast(\'Demonstration: attachment not active here.\')">📎 Attach exam</button></div></div>';
+  if(ABA==='fotos') return abaFotos(p);
   if(ABA==='ciclo') return '<ul class="ck">'+p.ck.map(function(x){ return '<li class="'+(x.e==='pend'?'':x.e)+'"><span class="mk">'+(x.e==='ok'?'✓':(x.e==='pend'?'':'!'))+'</span>'+esc(x.t)+'<small>'+esc(x.q)+'</small></li>'; }).join('')+'</ul><p class="nota">Example steps. Each service writes its own cycle.</p>';
   if(ABA==='cons') return '<div class="cx"><h3>Consent</h3><label class="lin2"><input type="checkbox" '+(p.consent?'checked':'')+' onchange="ATUAL.consent=this.checked;ATUAL.h.push(hoje()+\' · Consent \'+(this.checked?\'signed\':\'removed\'));salva()"> Consent for photos and teleconsultation signed</label><label class="lin2"><input type="checkbox" '+(p.consentBio?'checked':'')+' onchange="ATUAL.consentBio=this.checked;ATUAL.h.push(hoje()+\' · Biopsy consent \'+(this.checked?\'signed\':\'removed\'));salva()"> Biopsy consent signed (when indicated)</label><p class="nota">In a real service: digital signature or paper scanned into the record.</p></div>';
   if(ABA==='rede'){ var e=p.eco&&p.eco.nos&&p.eco.nos.length; return '<div class="cx"><h3>Support network</h3><p>Referral to a support professional:</p><div class="resp">'+['Social worker','Psychologist','Psychiatrist','Nutritionist'].map(function(x){return '<button class="bt claro" onclick="apoio(\''+x+'\')">'+x+'</button>';}).join('')+'</div><h3 style="margin-top:16px">Ecomap</h3>'+(e?'<div class="ecobox">'+svgEco(p)+'</div>':'<p class="nota">No ecomap yet.</p>')+'<div class="resp"><button class="bt" onclick="abreEco()">'+(e?'Edit the ecomap':'Build the ecomap')+'</button></div></div>'; }
@@ -602,7 +628,7 @@ function acoes(p){
   var c=p.cat;
   if(c==='enf_conferir') h+='<div class="form"><label class="lin2"><input type="checkbox" id="a1" '+(p.consent?'checked':'')+'> Registration confirmed and consent signed</label><span class="rot">Responsible doctor</span><select id="a2">'+docs+'</select><div class="resp"><button class="bt" onclick="paraFila()">Send to the doctors’ queue</button><button class="bt claro" onclick="faixaBranca()">Close at the post (white tier, by protocol)</button></div><p class="nota">Only the nursing team closes the white tier, when it is clear there is no skin problem, by the protocol written with the responsible dermatologist.</p></div>';
   else if(c==='enf_parou') h+='<div class="resp"><button class="bt" onclick="whats('+p.id+',\'foto\')">WhatsApp: finish the photos</button><button class="bt claro" onclick="liga('+p.id+')">Call</button><button class="bt claro" onclick="chegouFoto()">Photos arrived</button></div>';
-  else if(c==='mp_enviados') h+='<div class="form"><b>The doctor asked: '+esc(p.it)+'</b><span class="rot">What the nursing team did</span><textarea id="a1" placeholder="e.g. Dermoscopy done with the ball, two images"></textarea><div class="resp"><button class="bt" onclick="devolve()">Done · return to '+esc(p.med)+'</button><button class="bt claro" onclick="semResp()">Patient not answering</button></div></div>';
+  else if(c==='mp_enviados') h+=(/dermo/i.test(p.it)?'<div class="resp" style="margin-bottom:10px"><button class="bt" onclick="captura(\'dermo\')">🔬 Take the dermoscopy</button></div>':(/photo/i.test(p.it)?'<div class="resp" style="margin-bottom:10px"><button class="bt" onclick="captura(\'cel\')">📷 Take the photo at the post</button></div>':''))+'<div class="form"><b>The doctor asked: '+esc(p.it)+'</b><span class="rot">What the nursing team did</span><textarea id="a1" placeholder="e.g. Dermoscopy done with the ball, two images"></textarea><div class="resp"><button class="bt" onclick="devolve()">Done · return to '+esc(p.med)+'</button><button class="bt claro" onclick="semResp()">Patient not answering</button></div></div>';
   else if(c==='bi_aguarda') h+='<div class="form"><b>Biopsy: '+esc(p.it)+'</b><span class="rot">Session day (by the places left)</span>'+R.SES.map(function(s,i){ var n=P.filter(function(x){return x.sessao===s.dia&&x.cat!=='fechados';}).length, cheio=n>=s.vagas; return '<label class="lin2"><input type="radio" name="ses" value="'+i+'" '+(cheio?'disabled':'')+(i===0?' checked':'')+'> '+s.dia+' · '+n+' of '+s.vagas+' places · '+esc(s.med)+'</label>'; }).join('')+'<label class="lin2"><input type="checkbox" id="a3"> Biopsy consent signed</label><label class="lin2"><input type="checkbox" id="a4"> Anticoagulants and allergies checked</label><div class="resp"><button class="bt" onclick="agenda()">Schedule and confirm to the doctor</button></div></div>';
   else if(c==='bi_agendada') h+='<div class="resp"><button class="bt" onclick="whats('+p.id+',\'bio\')">WhatsApp reminder</button><button class="bt claro" onclick="biopFeita('+p.id+');ficha()">Came · biopsy done</button><button class="bt claro" onclick="faltou('+p.id+');ficha()">Missed</button></div>';
   else if(c==='bi_espera') h+='<div class="resp"><button class="bt" onclick="laudo()">Report arrived · send to '+esc(p.med)+'</button></div><p class="nota">The report always goes to the responsible doctor, even when another doctor did the biopsy.</p>';
@@ -628,6 +654,52 @@ function confirmaProc(){ var p=ATUAL; ok(p); p.s='verd'; p.it='Confirmed for the
 function procFeito(){ var p=ATUAL; p.cat='mp_devolvidos'; p.d=0; p.s='verd'; p.it='Procedure done'; ok(p); p.m.unshift(M('enf',EU,'Procedure done in the session.',hoje(),'aguarda','med')); p.h.push(hoje()+' · Procedure done'); salva(); ficha(); tudo(); }
 function confirmaEnc(){ var p=ATUAL; p.conf=true; p.s='verd'; p.it='The other service confirmed'; p.ck.forEach(function(x){ if(x.t==='Other service confirmed'){ x.e='ok'; x.q=hoje(); } }); p.h.push(hoje()+' · The other service confirmed it received the patient'); salva(); ficha(); tudo(); }
 function trocaMed(){ var p=ATUAL, n=v('aMed'); if(!n||n===p.med) return; p.h.push(hoje()+' · Responsible doctor changed: '+(p.med||'—')+' → '+n); p.med=n; salva(); ficha(); tudo(); toast('Every stage now linked to '+n+'.'); }
+
+/* ---------- photos: see the lesion; dermoscopy taken with the post's phone ---------- */
+var IMG={cel:'img/phone_example.jpg',d1:'img/dermoscopy_1.jpg',d2:'img/dermoscopy_2.jpg'};
+var CRED='Example images: PAD-UFES-20 (PAT_680_1289_182, CC BY 4.0) and ISIC Archive (ISIC_0009441, ISIC_0010258).';
+function fotosDe(p){ if(!p.fotos){ p.fotos=[{src:IMG.cel,tipo:'Photo from the app',quando:(p.h[0]||'').split(' · ')[0]||'',marcas:[{f:'seta',x:38,y:30},{f:'circulo',x:52,y:47}]}]; } return p.fotos; }
+function svgMarcas(M,sel){ var s=''; (M||[]).forEach(function(m){ var w=sel?3:2.2;
+  if(m.f==='circulo') s+='<circle cx="'+m.x+'" cy="'+m.y+'" r="9" fill="none" stroke="#FFD24A" stroke-width="'+w*0.35+'" vector-effect="non-scaling-stroke" style="stroke-width:'+w+'px"/>';
+  else s+='<g style="stroke:#4AD7FF;stroke-width:'+w+'px" fill="none"><line x1="'+(m.x-11)+'" y1="'+(m.y-11)+'" x2="'+(m.x-1.5)+'" y2="'+(m.y-1.5)+'" vector-effect="non-scaling-stroke"/><polyline points="'+(m.x-6)+','+(m.y-1.5)+' '+(m.x-1.5)+','+(m.y-1.5)+' '+(m.x-1.5)+','+(m.y-6)+'" vector-effect="non-scaling-stroke"/></g>'; });
+  return '<svg class="mk-svg" viewBox="0 0 100 100" preserveAspectRatio="none">'+s+'</svg>'; }
+function abaFotos(p){ var F=fotosDe(p);
+  return '<div class="cx"><h3>Photos and exams</h3><div class="resp"><button class="bt" onclick="captura(\'dermo\')">🔬 Dermoscopy with the post phone</button><button class="bt claro" onclick="captura(\'cel\')">📷 Photo with the post phone</button><button class="bt claro" onclick="anexa()">📎 Attach exam</button></div>'+
+   '<div class="galeria">'+F.map(function(f,i){ return '<button class="gfoto" onclick="verFoto('+i+')"><div class="im" style="display:grid;place-items:center;'+(f.src?'':'background:#E9E4D8')+'">'+(f.src?'<img src="'+f.src+'" alt="'+esc(f.tipo)+'">':'<span style="font-size:28px">'+(/ball/i.test(f.tipo)?'⚪':'📄')+'</span>')+(f.exame?'':svgMarcas(f.marcas))+'</div><span><b>'+esc(f.tipo)+'</b>'+esc(f.quando)+'</span></button>'; }).join('')+'</div><p class="credito">'+CRED+'</p></div>'; }
+var MODO='circulo', TMP=null;
+function visorHtml(src,M){ return '<div class="visor" id="visor" onclick="marca(event)"><img src="'+src+'" alt="Lesion photo">'+svgMarcas(M,true)+'</div>'; }
+function ferramentas(){ return '<div class="ferr"><button class="'+(MODO==='circulo'?'on':'')+'" onclick="MODO=\'circulo\';redesenhaFerr()">◯ Circle</button><button class="'+(MODO==='seta'?'on':'')+'" onclick="MODO=\'seta\';redesenhaFerr()">↘ Arrow</button><button onclick="TMP.marcas.pop();redesenhaVisor()">↶ Undo</button><button onclick="TMP.marcas=[];redesenhaVisor()">Clear</button></div><p class="nota">Click on the lesion. Use the circle, the arrow, or both: the arrow points to the lesion when there are others nearby; the circle surrounds it.</p>'; }
+function marca(ev){ if(!TMP) return; var r=document.getElementById('visor').getBoundingClientRect(); TMP.marcas.push({f:MODO,x:+((ev.clientX-r.left)/r.width*100).toFixed(1),y:+((ev.clientY-r.top)/r.height*100).toFixed(1)}); redesenhaVisor(); }
+function redesenhaVisor(){ var v=document.getElementById('visor'); if(v) v.outerHTML=visorHtml(TMP.src,TMP.marcas); }
+function redesenhaFerr(){ var f=document.getElementById('ferrBox'); if(f) f.innerHTML=ferramentas(); }
+function verFoto(i){ var p=ATUAL, f=fotosDe(p)[i]; TMP={src:f.src,marcas:JSON.parse(JSON.stringify(f.marcas||[])),i:i};
+  document.getElementById('capT').textContent=f.tipo+' · '+p.n; document.getElementById('capS').textContent=f.quando+(f.exame?'':' · mark or adjust the lesion');
+  document.getElementById('capC').innerHTML=f.exame?'<p>'+esc(f.exame)+'</p>':visorHtml(f.src,TMP.marcas)+'<div id="ferrBox">'+ferramentas()+'</div><div class="resp"><button class="bt" onclick="salvaMarcas()">Save the marks</button></div><p class="credito">'+CRED+'</p>';
+  document.getElementById('cap').showModal(); }
+function salvaMarcas(){ var p=ATUAL; p.fotos[TMP.i].marcas=TMP.marcas; p.h.push(hoje()+' · Nursing marked the lesion on the photo'); salva(); fechaCap(); ficha(); toast('Marks saved.'); }
+var CAPT=null;
+function qr(){ var s='', seed=7; for(var i=0;i<441;i++){ seed=(seed*9301+49297)%233280; var r=Math.floor(i/21), c=i%21, f=(r<7&&c<7)||(r<7&&c>13)||(r>13&&c<7); var on=f?((r%6===0||c%6===0||(r>13?((r-14)%6===0):false))||((r%7>=2&&r%7<=4)&&(c%7>=2&&c%7<=4))):seed/233280>0.55; s+='<i class="'+(on?'p':'')+'"></i>'; } return '<div class="qr" aria-label="QR code (example)">'+s+'</div>'; }
+function captura(tipo){ var p=ATUAL; CAPT={tipo:tipo,passo:1,fotos:[]}; MODO='circulo';
+  document.getElementById('capT').textContent=(tipo==='dermo'?'Dermoscopy':'Photo')+' with the post phone · '+p.n; document.getElementById('capS').textContent='The phone belongs to the Health Department; the photos go straight into this record';
+  passoCap(); document.getElementById('cap').showModal(); }
+function passoCap(){ var c=document.getElementById('capC'), t=CAPT.tipo, n=t==='dermo'?['1 · Connect the post phone','2 · Photos arrive','3 · Mark the lesion']:['1 · Connect the post phone','2 · Photo arrives','3 · Mark the lesion'];
+  var bar='<div class="passos3">'+n.map(function(x,i){return '<span class="'+(CAPT.passo===i+1?'on':(CAPT.passo>i+1?'ok':''))+'">'+x+'</span>';}).join('')+'</div>';
+  if(CAPT.passo===1){ c.innerHTML=bar+'<div class="cel">'+qr()+'<div><p><b>Post phone · Example health post</b><br>Health Department device'+(t==='dermo'?', attached to the dermatoscope':'')+'.</p><p>Open the De Olho na Pele camera on the phone and read this code. '+(t==='dermo'?'First the photo of the ball alone (for the measure), then the lesion through the dermatoscope.':'Take the photo with the ball beside the lesion.')+'</p><p class="nota">Nothing stays in the phone’s gallery.</p><div class="espera" id="esp">Waiting for the post phone…</div></div></div><p class="nota">Demonstration: the phone is simulated; the photos arrive in a few seconds as example images.</p>';
+    clearTimeout(CAPT.t); CAPT.t=setTimeout(function(){ if(!CAPT) return; CAPT.passo=2; CAPT.fotos=t==='dermo'?[{src:'',tipo:'Ball alone (12 mm)',bola:true},{src:IMG.d1,tipo:'Dermoscopy'}]:[{src:IMG.cel,tipo:'Photo at the post'}]; passoCap(); },2600); }
+  else if(CAPT.passo===2){ c.innerHTML=bar+'<p><b>'+(t==='dermo'?'Two photos arrived from the post phone:':'The photo arrived from the post phone:')+'</b></p><div class="galeria">'+CAPT.fotos.map(function(f){ return '<div class="gfoto" style="cursor:default"><div class="im" style="display:grid;place-items:center;background:'+(f.bola?'#E9E4D8':'#222')+'">'+(f.bola?'<svg viewBox="0 0 100 75" width="100%" height="100%"><circle cx="50" cy="37" r="14" fill="#fff" stroke="#999"/><text x="50" y="66" font-size="7" text-anchor="middle" fill="#555">ball alone · 12 mm</text></svg>':'<img src="'+f.src+'" alt="">')+'</div><span><b>'+f.tipo+'</b>'+hoje()+'</span></div>'; }).join('')+'</div><div class="resp"><button class="bt" onclick="CAPT.passo=3;passoCap()">Check and mark the lesion</button><button class="bt claro" onclick="CAPT.passo=1;passoCap()">Take again</button></div>'; }
+  else { var f=CAPT.fotos[CAPT.fotos.length-1]; TMP={src:f.src,marcas:[]};
+    c.innerHTML=bar+visorHtml(f.src,[])+'<div id="ferrBox">'+ferramentas()+'</div><div class="resp"><button class="bt" onclick="salvaCap()">Save in the record'+(ATUAL.cat==='mp_enviados'?' and return to '+esc(ATUAL.med):'')+'</button></div><p class="credito">'+CRED+'</p>'; }
+}
+function fechaCap(){ if(CAPT) clearTimeout(CAPT.t); CAPT=null; TMP=null; document.getElementById('cap').close(); }
+function salvaCap(){ var p=ATUAL, t=CAPT.tipo; fotosDe(p);
+  if(t==='dermo') p.fotos.push({src:'',tipo:'Ball alone (12 mm)',quando:hoje(),exame:'Photo of the ball alone, used for the measure.'});
+  p.fotos.push({src:TMP.src,tipo:t==='dermo'?'Dermoscopy at the post':'Photo at the post',quando:hoje(),marcas:TMP.marcas});
+  var nome=t==='dermo'?'Dermoscopy taken':'Photo taken at the post', achou=false;
+  p.ck.forEach(function(x){ if(x.t===nome||(t==='cel'&&/photo/i.test(x.t)&&x.e!=='ok')){ x.e='ok'; x.q=hoje(); achou=true; } }); if(!achou) p.ck.push({t:nome,e:'ok',q:hoje()});
+  p.h.push(hoje()+' · '+nome+' with the post phone'+(TMP.marcas.length?' · lesion marked ('+TMP.marcas.map(function(m){return m.f==='seta'?'arrow':'circle';}).join(' + ')+')':''));
+  if(p.cat==='mp_enviados'){ p.cat=t==='dermo'?'ex_dermo':'ex_fotos'; p.d=0; p.s='verd'; p.it=nome+' at the post'; p.m.unshift(M('enf',EU,nome+' with the post phone; the lesion is marked.',hoje(),'aguarda','med')); }
+  salva(); fechaCap(); ABA='fotos'; ficha(); tudo(); toast(nome+'. '+(p.cat==='ex_dermo'||p.cat==='ex_fotos'?'Back with '+p.med+'.':'Saved in the record.')); }
+function anexa(){ var p=ATUAL; fotosDe(p); p.fotos.push({src:'',tipo:'Exam attached',quando:hoje(),exame:'Exam attached (demonstration: no file).'}); p.h.push(hoje()+' · Exam attached'); salva(); ficha(); toast('Exam attached (demonstration).'); }
 /* ecomap glue */
 function h(c,q,t){ c.h.push(hoje()+' · '+t); }
 function desenha(){ salva(); ficha(); tudo(); }
