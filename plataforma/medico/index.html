@@ -218,12 +218,13 @@ details.antigas summary{cursor:pointer;font-size:13px;color:var(--verde);font-we
 </dialog>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="../rede-demo.js"></script>
 <script>
 /* ---------- invented data: categories are the sub-items of the menu ---------- */
 var CAT={
  mp_enviados:'Sent to the nursing team', mp_devolvidos:'Returned by the nursing team', mp_orient:'Received my guidance', mp_semresp:'No answer from the patient',
  ex_exames:'Exams to check', ex_dermo:'Dermoscopy photos to see', ex_fotos:'New photos to see',
- bi_aguarda:'Biopsy waiting for nursing confirmation', bi_agendada:'Biopsy scheduled', bi_laudos:'Biopsy reports to verify',
+ bi_aguarda:'Biopsy waiting for nursing confirmation', bi_agendada:'Biopsy scheduled', bi_espera:'Waiting for the pathology report', bi_laudos:'Biopsy reports to verify',
  fu_tempo:'Watch over time', fu_presencial:'In-person / minor procedure',
  en_onco:'Referred to oncology', en_cir:'Referred to surgery', fechados:'Closed'
 };
@@ -232,7 +233,7 @@ var MENU=[
  ['pesca','🎣','Fishing'],
  ['grp','👥','My patients',['mp_all','mp_enviados','mp_devolvidos','mp_orient','mp_semresp']],
  ['grp','🧪','Exams and photos',['ex_exames','ex_dermo','ex_fotos']],
- ['grp','🔬','Biopsy',['bi_aguarda','bi_agendada','bi_laudos','bi_prazo']],
+ ['grp','🔬','Biopsy',['bi_aguarda','bi_agendada','bi_espera','bi_laudos','bi_prazo']],
  ['grp','⏱','Follow-up',['fu_tempo','fu_presencial']],
  ['grp','↗','Referrals',['en_onco','en_cir','en_aguarda']],
  ['grp','✓','Closed',['fechados']],
@@ -241,38 +242,14 @@ var MENU=[
 ];
 var NOMEX={mp_all:'All my patients',bi_prazo:'Legal deadline (60 days)',en_aguarda:'Waiting for the other service',cfg_tags:'Tags',cfg_prazos:'Deadlines and colours',cfg_passos:'Cycle steps'};
 function nomeCat(k){ return CAT[k]||NOMEX[k]||k; }
-function st(t,e,q){ return {t:t,e:e||'pend',q:q||''}; }
-function M(de,quem,t,dt,est){ return {de:de,quem:quem,t:t,dt:dt,est:est||'resp'}; }
-var BASE=[
- {id:1,n:'José F.',i:64,l:'Spot · left forearm',mun:'Example municipality',cat:'ex_exames',it:'Blood count and coagulation arrived',d:9,s:'ver',ck:[st('Photo taken','ok','25 Nov'),st('Complementary exams in','ver','arrived, unchecked 9 days'),st('Treatment plan defined')],h:['25 Nov · You asked for a blood count and coagulation','22 Nov · Nursing sent the exams'],m:[M('enf','Nursing · Example health post','I asked for the exams as you requested.','24 Nov'),M('enf','Nursing · Example health post','Blood count and coagulation are attached; platelets normal.','22 Nov','aguarda')]},
- {id:2,n:'Antônio R.',i:61,l:'Pearly bump · chest',mun:'Second municipality',cat:'ex_exames',it:'Coagulation tests arrived',d:3,s:'ama',ck:[st('Photo taken','ok','20 Nov'),st('Complementary exams in','ama','arrived 3 days ago'),st('Treatment plan defined')],h:['24 Nov · You asked for exams','28 Nov · Exams arrived'],m:[M('lab','Laboratory','Coagulation tests: normal.','28 Nov','aguarda')]},
- {id:3,n:'Pedro L.',i:70,l:'Scaly lesion · ear',mun:'Example municipality',cat:'ex_exames',it:'Glucose arrived',d:1,s:'verd',ck:[st('Photo taken','ok','24 Nov'),st('Complementary exams in','ama','arrived yesterday'),st('Treatment plan defined')],h:['26 Nov · You asked for glucose before the biopsy'],m:[]},
- {id:4,n:'Helena F.',i:38,l:'Spot that grew · leg',mun:'Example municipality',cat:'ex_dermo',it:'Dermoscopy taken at the post',d:4,s:'ama',ck:[st('Photo taken','ok','20 Nov'),st('Dermoscopy taken','ok','27 Nov'),st('Treatment plan defined','ama','waiting for you 4 days')],h:['26 Nov · You asked for a dermoscopy','27 Nov · Nursing took the dermoscopy'],m:[M('enf','Nursing · Example health post','Dermoscopy done with the ball, two images.','27 Nov','aguarda')]},
- {id:5,n:'Clara V.',i:35,l:'Small regular mole · arm',mun:'Third municipality',cat:'ex_dermo',it:'Dermoscopy taken at the post',d:1,s:'verd',ck:[st('Photo taken','ok','10 Nov'),st('Dermoscopy taken','ok','30 Nov'),st('Treatment plan defined','pend','waiting for you')],h:['30 Nov · Nursing took the dermoscopy'],m:[]},
- {id:6,n:'Maria S.',i:49,l:'Lower lip',mun:'Example municipality',cat:'ex_fotos',it:'New photo: “it bled when I shaved”',d:4,s:'ama',ck:[st('Photo taken','ok','2 Sep'),st('New photo of the same lesion','ok','27 Nov'),st('Treatment plan defined','ama','waiting for you 4 days')],h:['2 Sep · You asked for a new photo in 3 months','27 Nov · The new photo arrived'],m:[M('pac','Patient','The spot bled when I shaved. I sent a new photo.','27 Nov','aguarda')]},
- {id:7,n:'Rita S.',i:41,l:'Dark mole, jagged edge · arm',mun:'Second municipality',cat:'mp_enviados',it:'Second photo with the ball',d:2,s:'verd',ck:[st('Photo taken','ok','27 Nov'),st('Second photo with the ball','pend','asked 2 days ago'),st('Treatment plan defined')],h:['29 Nov · You asked for a second photo with the ball'],m:[]},
- {id:8,n:'Carlos M.',i:72,l:'Raised lesion · scalp',mun:'Example municipality',cat:'mp_enviados',it:'Review the history with the patient',d:6,s:'ama',ck:[st('Photo taken','ok','24 Nov'),st('History reviewed with the patient','ama','asked 6 days ago'),st('Treatment plan defined')],h:['25 Nov · You asked nursing to review the lesion history'],m:[M('med','Dr. Paulo Matos','I hold another lesion of Carlos on the back; the scalp one is yours. Shall we look together?','29 Nov','aguarda')]},
- {id:9,n:'Lúcia B.',i:59,l:'Black mole, irregular · back',mun:'Example municipality',cat:'mp_devolvidos',it:'Consent signed; aspirin stopped',d:1,s:'verd',ck:[st('Photo taken','ok','18 Nov'),st('Biopsy indicated','ok','27 Nov'),st('Biopsy scheduled by the nursing team for Thu 10 Dec','ok','28 Nov'),st('Biopsy reported'),st('Treatment plan defined')],h:['27 Nov · You indicated biopsy','28 Nov · The nursing team scheduled the biopsy for Thu 10 Dec'],m:[M('enf','Nursing · Example health post','Consent signed. She stopped aspirin, with her doctor’s agreement.','30 Nov','aguarda'),M('med','Dr. Marina Alves','Please ask her to stop aspirin 7 days before, if her doctor agrees.','27 Nov')]},
- {id:10,n:'Teresa G.',i:52,l:'Regular mole · hand',mun:'Third municipality',cat:'mp_orient',it:'Advised sunscreen and self-exam',d:2,s:'verd',ck:[st('Photo taken','ok','15 Nov'),st('Guidance given','ok','29 Nov'),st('Patient confirmed','pend','2 days')],h:['29 Nov · You advised and waited for confirmation'],m:[]},
- {id:11,n:'Jorge N.',i:58,l:'Mole that grew · shoulder',mun:'Second municipality',cat:'mp_semresp',it:'Missed the biopsy session',d:10,s:'ver',ck:[st('Photo taken','ok','1 Nov'),st('Biopsy scheduled by the nursing team for 19 Nov','ok','8 Nov'),st('Came to the session','ver','missed · 10 days')],h:['19 Nov · Missed the biopsy session','24 Nov · Nursing called twice'],m:[M('enf','Nursing · Second post','We called twice. A community health agent will visit tomorrow.','29 Nov')]},
- {id:12,n:'Sônia T.',i:63,l:'Lesion that bleeds · cheek',mun:'Example municipality',cat:'bi_aguarda',it:'Punch · priority',d:3,s:'ama',ck:[st('Photo taken','ok','20 Nov'),st('Biopsy indicated','ok','28 Nov'),st('Biopsy waiting for confirmation by the nursing team','ama','3 days'),st('Biopsy reported'),st('Treatment plan defined')],h:['28 Nov · You indicated a punch biopsy, priority'],m:[]},
- {id:13,n:'Raul D.',i:66,l:'Raised mole · back',mun:'Third municipality',cat:'bi_agendada',it:'Thu 10 Dec · Dr. Paulo Matos does it',d:0,s:'verd',ck:[st('Photo taken','ok','15 Nov'),st('Biopsy indicated','ok','25 Nov'),st('Biopsy scheduled by the nursing team for Thu 10 Dec','ok','26 Nov'),st('Biopsy reported'),st('Treatment plan defined')],h:['26 Nov · The nursing team scheduled the biopsy'],m:[]},
- {id:14,n:'Sebastião N.',i:71,l:'Back of the right hand',mun:'Example municipality',cat:'bi_laudos',it:'Report signed 30 Nov · 60-day clock running',d:1,s:'ver',prazo:11,ck:[st('Photo taken','ok','2 Nov'),st('Biopsy scheduled by the nursing team for 18 Nov','ok','6 Nov'),st('Biopsy reported','ok','30 Nov'),st('Treatment plan defined','ver','60-day clock: 11 days left')],h:['18 Nov · Biopsy in the session (Dr. Paulo Matos)','30 Nov · Report signed'],m:[M('lab','Pathology','Report signed on 30 Nov. (Invented text.)','30 Nov','aguarda')]},
- {id:15,n:'Ana C.',i:47,l:'Dark spot · thigh',mun:'Second municipality',cat:'bi_laudos',it:'Report arrived 29 Nov',d:2,s:'ama',prazo:33,ck:[st('Photo taken','ok','1 Nov'),st('Biopsy reported','ok','29 Nov'),st('Treatment plan defined','ama','2 days')],h:['29 Nov · Report arrived'],m:[]},
- {id:16,n:'Bruno K.',i:29,l:'Small nodule · back',mun:'Example municipality',cat:'fu_presencial',it:'Curettage · not yet confirmed',d:6,s:'ama',ck:[st('Photo taken','ok','15 Nov'),st('In-person procedure confirmed','ama','pending 6 days')],h:['25 Nov · You asked for curettage at the session'],m:[]},
- {id:17,n:'Lia P.',i:44,l:'Regular mole · shoulder',mun:'Third municipality',cat:'fu_tempo',it:'New photo due in 12 days',d:0,s:'verd',ck:[st('Photo taken','ok','13 Sep'),st('New photo of the same lesion','pend','due in 12 days')],h:['13 Sep · You asked to watch over time: 3 months'],m:[]},
- {id:18,n:'Terezinha M.',i:68,l:'Melanoma · left leg',mun:'Example municipality',cat:'en_onco',it:'Not yet confirmed by oncology',d:26,s:'ver',prazo:26,conf:false,ck:[st('Biopsy reported','ok','2 Oct'),st('Referred to oncology','ok','5 Oct'),st('Other service confirmed','ver','not yet · 34 of 60 days used')],h:['5 Oct · Referred to oncology'],m:[]},
- {id:19,n:'Hugo E.',i:74,l:'Lesion after biopsy · nose',mun:'Second municipality',cat:'en_cir',it:'Surgery confirmed the slot',d:0,s:'verd',conf:true,ck:[st('Biopsy reported','ok','10 Nov'),st('Referred to surgery','ok','12 Nov'),st('Other service confirmed','ok','20 Nov')],h:['12 Nov · Referred to surgery','20 Nov · Surgery confirmed'],m:[]},
- {id:20,n:'Aparecida R.',i:57,l:'Lump · right collarbone',mun:'Example municipality',cat:'mp_devolvidos',it:'Your last patient: record the assessment',d:0,s:'ama',ultimo:true,ck:[st('Photos taken with the ball','ok','28 Nov'),st('Nursing check','ok','29 Nov'),st('Assessment recorded and destination given','ama','your last patient')],h:['28 Nov · Patient sent 3 photos with the ball','29 Nov · Nursing checked the case'],m:[M('med','Dr. Henrique Sales','The forearm spot has a regular border; I am asking for a new photo in 3 months. Anything on your side?','08:12','aguarda')]},
- {id:21,n:'Rosa A.',i:55,l:'Mole · neck',mun:'Example municipality',cat:'fechados',it:'Closed · reassured',d:8,s:'verd',ck:[st('Photo taken','ok','15 Nov'),st('Cycle closed','ok','23 Nov')],h:['23 Nov · Reassured and closed'],m:[]}
-];
-var CHAVE='dop_estacao_medico_v1', P, F={feito:false}, VISTA='visao', SUBK=null, MUN='', ABAMSG='aguarda', ATUAL=null, PEDIDO=null;
-function carrega(){ try{ var r=JSON.parse(localStorage.getItem(CHAVE)||'null'); if(r&&r.P){ P=r.P; F=r.F||F; return; } }catch(e){} P=JSON.parse(JSON.stringify(BASE)); }
-function salva(){ try{ localStorage.setItem(CHAVE,JSON.stringify({P:P,F:F})); }catch(e){} }
+var CHAVE=CHAVE_REDE, ME='Dr. Marina Alves', R, P, F={feito:false}, VISTA='visao', SUBK=null, MUN='', ABAMSG='aguarda', ATUAL=null, PEDIDO=null;
+function carrega(){ R=redeCarrega(); P=R.P; F=R.F||F; R.F=F; }
+function salva(){ R.P=P; R.F=F; redeSalva(R); }
 function esc(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
 function hoje(){ return new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'}); }
 function toast(t){ var e=document.getElementById('toast'); e.textContent=t; e.classList.add('on'); clearTimeout(e._t); e._t=setTimeout(function(){e.classList.remove('on');},2200); }
-function vis(){ return P.filter(function(p){ return !MUN||p.mun===MUN; }); }
+function vis(){ return P.filter(function(p){ return p.med===ME&&p.cat.indexOf('enf_')!==0&&(!MUN||p.mun===MUN); }); }
+function aMim(m){ return m.est==='aguarda'&&m.para!=='enf'&&m.para!=='pac'; }
 function daCat(k){ var L=vis();
   if(k==='mp_all') return L.filter(function(p){return p.cat!=='fechados';});
   if(k==='bi_prazo') return L.filter(function(p){return p.prazo!=null&&p.cat!=='fechados';});
@@ -313,18 +290,18 @@ function desenhaCol2(){
   document.getElementById('hojeN').innerHTML='<div><b>'+A.length+'</b><span>open patients</span></div><div><b style="color:var(--vermelho)">'+at+'</b><span>past the limit</span></div><div><b>'+velho+'</b><span>days, the oldest</span></div><div><b>'+(F.feito?5:4)+'</b><span>reports today</span></div>';
   var t=document.getElementById('trava'); t.className='trava'+(F.feito?' livre':'');
   t.innerHTML=F.feito?'<b>Aparecida R. · recorded</b>Fishing is open.<br><button onclick="vista(\'pesca\')">Go fishing</button>':'<b>Aparecida R.</b>Lump · right collarbone. Record the assessment and give the destination to unlock fishing.<br><button onclick="abre(20)">Open the patient</button>';
-  var ch=document.getElementById('chegou'), M2=msgs().filter(function(x){return x.m.est==='aguarda';}).slice(0,4);
+  var ch=document.getElementById('chegou'), M2=msgs().filter(function(x){return aMim(x.m);}).slice(0,4);
   var fer=daFerramenta().slice(-2).reverse();
   ch.innerHTML=fer.map(function(f){ return '<button class="aviso-it" onclick="vista(\'msgs\')"><b>From your tool · '+esc(f.lesao)+'</b><span>'+esc(f.tipo)+'</span></button>'; }).join('')+
    (M2.length?M2.map(function(x){ return '<button class="aviso-it" onclick="abre('+x.p.id+')"><b>'+esc(x.p.n)+'</b><span>'+esc(x.m.quem)+' · '+esc(x.m.t.slice(0,60))+(x.m.t.length>60?'…':'')+'</span></button>'; }).join(''):(fer.length?'':'<p class="vazio">Nothing new.</p>'));
-  var ag=msgs().filter(function(x){return x.m.est==='aguarda';}).length, rs=msgs().filter(function(x){return x.m.est==='resp';}).length;
+  var ag=msgs().filter(function(x){return aMim(x.m);}).length, rs=msgs().filter(function(x){return !aMim(x.m);}).length;
   document.getElementById('comAg').textContent=ag; document.getElementById('comResp').textContent=rs;
   document.getElementById('comPto').style.display=ag?'':'none'; document.getElementById('nSino').textContent=ag; document.getElementById('nSino').style.display=ag?'':'none';
   document.getElementById('nomes').innerHTML=P.map(function(p){return '<option value="'+esc(p.n)+'">';}).join('');
   var tp=document.getElementById('topPesca'); tp.setAttribute('aria-disabled',F.feito?'false':'true');
 }
 /* ---------- main views ---------- */
-var JAN=[['ex_exames','Exams from nursing to check'],['bi_laudos','Biopsy reports to verify'],['ex_dermo','Dermoscopy photos to see'],['ex_fotos','New photos to see'],['mp_devolvidos','Answers from the nursing team'],['mp_semresp','No answer from the patient'],['bi_aguarda','Biopsy waiting for nursing confirmation'],['fu_presencial','In-person / minor procedure to confirm'],['en_aguarda','Referred, waiting for the other service'],['mp_enviados','Sent to the nursing team'],['bi_agendada','Biopsies scheduled'],['fu_tempo','Watch over time']];
+var JAN=[['ex_exames','Exams from nursing to check'],['bi_laudos','Biopsy reports to verify'],['bi_espera','Waiting for the pathology report'],['ex_dermo','Dermoscopy photos to see'],['ex_fotos','New photos to see'],['mp_devolvidos','Answers from the nursing team'],['mp_semresp','No answer from the patient'],['bi_aguarda','Biopsy waiting for nursing confirmation'],['fu_presencial','In-person / minor procedure to confirm'],['en_aguarda','Referred, waiting for the other service'],['mp_enviados','Sent to the nursing team'],['bi_agendada','Biopsies scheduled'],['fu_tempo','Watch over time']];
 function linhaP(p){ return '<button class="lp" onclick="abre('+p.id+')"><i class="dot '+p.s+'"></i><span><span class="nm">'+esc(p.n)+'</span><br><span class="it">'+esc(p.it)+'</span></span><span class="dd">'+(p.prazo!=null&&p.cat!=='fechados'?p.prazo+' days left':(p.d?p.d+(p.d===1?' day':' days'):'today'))+'</span></button>'; }
 function vVisao(){
   var h='<details class="ideia"><summary>An idea, not a finished product: how far this platform goes</summary><ul><li><b>Built and tested:</b> the engine that outlines the lesion on the photo (tested apart, in 1,000 images and in the PH2 dataset).</li><li><b>Built as a navigable demonstration, not validated:</b> the patient app, the nursing and doctor screens, the blind fishing and the single lock.</li><li><b>Only an idea:</b> this overview, the tags, the checklist of the cycle, the deadlines and colour signals, the biopsy-session schedule and the messages between panels. Each service has its own flow; whoever adopts the tool designs and validates its own.</li></ul></details>';
@@ -342,7 +319,7 @@ function vPacientes(k){
   return '<div class="lista"><h3>'+esc(nomeCat(k))+'</h3><p class="ds">'+L.length+' patient'+(L.length===1?'':'s')+' · the most urgent first. Click a patient to see the situation and make requests.</p>'+(L.length?L.map(linhaP).join(''):'<p class="vazio">No patients here now.</p>')+'</div>';
 }
 function vMsgs(){
-  var A=msgs(), ag=A.filter(function(x){return x.m.est==='aguarda';}), rs=A.filter(function(x){return x.m.est!=='aguarda';}), fer=daFerramenta();
+  var A=msgs(), ag=A.filter(function(x){return aMim(x.m);}), rs=A.filter(function(x){return !aMim(x.m);}), fer=daFerramenta();
   var L=ABAMSG==='aguarda'?ag:(ABAMSG==='resp'?rs:null);
   var h='<div class="abas"><button class="'+(ABAMSG==='aguarda'?'on':'')+'" onclick="ABAMSG=\'aguarda\';tudo()">Waiting for me ('+ag.length+')</button><button class="'+(ABAMSG==='resp'?'on':'')+'" onclick="ABAMSG=\'resp\';tudo()">Answered or resolved ('+rs.length+')</button><button class="'+(ABAMSG==='ferr'?'on':'')+'" onclick="ABAMSG=\'ferr\';tudo()">Sent from my tool ('+fer.length+')</button></div>';
   if(L){ h+=L.length?L.map(function(x){ var p=x.p,m=x.m; return '<button class="msg" onclick="abre('+p.id+',true)"><span class="de '+m.de+'">'+({enf:'Nursing',med:'Doctor',pac:'Patient',lab:'Exam'}[m.de])+'</span><span class="tx"><b>'+esc(m.quem)+'</b><p>'+esc(m.t)+'</p></span><span class="pac"><b>'+esc(p.n)+'</b>'+esc(p.l)+'<br><span style="color:var(--tinta3)">'+esc(m.dt)+(m.est==='resolvida'?' · resolved':'')+'</span></span></button>'; }).join(''):'<p class="vazio">Nothing here.</p>'; }
@@ -405,11 +382,11 @@ function envia(k){
   if(k==='tempo'){ txt='New photo in '+v('f1')+'. '+v('f2'); cat='fu_tempo'; passo='New photo of the same lesion'; p.it='New photo in '+v('f1'); }
   if(k==='fim'){ if(!v('f1')){ toast('Write the guidance.'); return; } txt='Guidance: '+v('f1'); cat='fechados'; passo='Cycle closed'; ok=true; p.it='Closed · advised'; }
   if(k==='enc'){ txt='Referred to '+v('f1')+' · '+v('f2')+(v('f3')?' · '+v('f3'):''); cat=v('f1')==='Oncology'?'en_onco':'en_cir'; p.conf=false; p.ck.push(st('Referred to '+v('f1').toLowerCase(),'ok',hoje())); passo='Other service confirmed'; p.it='Not yet confirmed by '+v('f1').toLowerCase(); }
-  if(k==='fala'){ if(!v('f1')){ toast('Write the message.'); return; } p.m.unshift(M('med','Dr. Marina Alves (you)',v('f1'),hoje())); p.h.push(hoje()+' · You wrote to the nursing team'); PEDIDO=null; salva(); ficha(); tudo(); toast('Sent to the nursing team.'); return; }
+  if(k==='fala'){ if(!v('f1')){ toast('Write the message.'); return; } p.m.unshift(M('med','Dr. Marina Alves (you)',v('f1'),hoje(),'aguarda','enf')); p.h.push(hoje()+' · You wrote to the nursing team'); PEDIDO=null; salva(); ficha(); tudo(); toast('Sent to the nursing team.'); return; }
   if(p.ultimo&&!F.feito){ F.feito=true; }
   p.cat=cat; p.d=0; p.s='verd'; p.ck.push(st(passo,ok?'ok':'pend',ok?hoje():'just asked'));
   if(k==='bio'){ p.ck.push(st('Biopsy reported')); p.ck.push(st('Treatment plan defined')); }
-  p.h.push(hoje()+' · '+txt); p.m.forEach(function(m){ if(m.est==='aguarda') m.est='resp'; });
+  p.h.push(hoje()+' · '+txt); p.m.forEach(function(m){ if(aMim(m)) m.est='resp'; }); p.pedido=k;
   PEDIDO=null; salva(); ficha(); tudo(); toast('Done: '+nomeCat(cat)+'.');
 }
 function abre(id,foco){ ATUAL=P.filter(function(p){return p.id===id;})[0]; PEDIDO=null; ficha(); var d=document.getElementById('fic'); if(!d.open) d.showModal(); if(foco){ var e=document.getElementById('msgsP'); if(e) e.scrollIntoView(); } }
@@ -428,15 +405,15 @@ function ficha(){
   document.getElementById('ficC').innerHTML=c;
 }
 function mHtml(m,i,nova){
-  var est=m.est==='aguarda'?'waiting for you':(m.est==='resolvida'?'resolved':'answered');
-  return '<div class="mant'+(nova&&m.est==='aguarda'?' nova':'')+'"><div class="q"><span class="de '+m.de+'" style="padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:800;text-transform:uppercase">'+({enf:'Nursing',med:'Doctor',pac:'Patient',lab:'Exam'}[m.de])+'</span>'+esc(m.quem)+' · '+esc(m.dt)+'<span class="est">'+est+'</span></div>'+esc(m.t)+
-   (m.est==='aguarda'?'<div class="resp"><input id="r'+i+'" placeholder="Reply"><button class="bt" onclick="responde('+i+')">Reply</button><button class="bt claro" onclick="resolve('+i+')">Resolved, close</button></div>':'')+'</div>';
+  var est=aMim(m)?'waiting for you':(m.est==='resolvida'?'resolved':(m.est==='aguarda'&&m.para==='enf'?'waiting for the nursing team':'answered'));
+  return '<div class="mant'+(nova&&aMim(m)?' nova':'')+'"><div class="q"><span class="de '+m.de+'" style="padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:800;text-transform:uppercase">'+({enf:'Nursing',med:'Doctor',pac:'Patient',lab:'Exam'}[m.de])+'</span>'+esc(m.quem)+' · '+esc(m.dt)+'<span class="est">'+est+'</span></div>'+esc(m.t)+
+   (aMim(m)?'<div class="resp"><input id="r'+i+'" placeholder="Reply"><button class="bt" onclick="responde('+i+')">Reply</button><button class="bt claro" onclick="resolve('+i+')">Resolved, close</button></div>':'')+'</div>';
 }
-function responde(i){ var t=v('r'+i); if(!t){ toast('Write the reply.'); return; } var p=ATUAL; p.m[i].est='resp'; p.m.unshift(M('med','Dr. Marina Alves (you)',t,hoje())); p.h.push(hoje()+' · You replied to '+p.m[i+1].quem); salva(); ficha(); tudo(); toast('Reply sent.'); }
+function responde(i){ var t=v('r'+i); if(!t){ toast('Write the reply.'); return; } var p=ATUAL; p.m[i].est='resp'; var pa=p.m[i].de==='pac'?'pac':'enf'; p.m.unshift(M('med','Dr. Marina Alves (you)',t,hoje(),pa==='enf'?'aguarda':'resp',pa)); p.h.push(hoje()+' · You replied to '+p.m[i+1].quem); salva(); ficha(); tudo(); toast('Reply sent.'); }
 function resolve(i){ var p=ATUAL; p.m[i].est='resolvida'; p.h.push(hoje()+' · Message from '+p.m[i].quem+' closed as resolved'); salva(); ficha(); tudo(); toast('Closed as resolved.'); }
 document.getElementById('busca').addEventListener('change',function(){ var q=this.value.trim().toLowerCase(), p=P.filter(function(x){return x.n.toLowerCase()===q;})[0]; if(p){ abre(p.id); this.value=''; } });
 document.getElementById('data').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-window.addEventListener('storage',function(e){ if(e.key==='dop_pedidos'||e.key===CHAVE){ carrega(); tudo(); } });
+window.addEventListener('storage',function(e){ if(e.key==='dop_pedidos'||e.key===CHAVE_REDE){ carrega(); tudo(); } });
 carrega(); tudo();
 </script>
 <script data-goatcounter="https://deolhonapele.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

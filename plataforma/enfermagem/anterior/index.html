@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Nursing panel · De Olho na Pele</title>
+<meta name="description" content="Demonstration of the nursing panel of the SoLiz platform: cases, queues, photos, the responsible doctor and statistics, with invented data.">
+<style>
+@font-face{font-family:"Fraunces";src:url(../fontes/fraunces-latin-opsz-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(../fontes/source-sans-3-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(../fontes/source-sans-3-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{
+  --bg:#f3f2ee;--surface:#fff;--ink:#1f2a26;--muted:#5f6b66;--line:#dcd8cf;
+  --enf:#2f7a5c;--enf-esc:#22604a;--enf-cl:#e8f4ef;--med:#3565aa;--med-cl:#e9f0fa;
+  --pac:#8c6414;--pac-cl:#f7efdc;--aviso:#fdf3dc;--aviso-tx:#7a5410;--alerta:#b5462f;--alerta-cl:#fbe9e4;
+  --display:"Fraunces",Georgia,serif;--body:"Source Sans 3",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body)}
+button{font:inherit;cursor:pointer}
+.faixa{background:var(--aviso);color:var(--aviso-tx);text-align:center;font-size:14px;padding:7px 16px}
+header.topo{display:flex;align-items:center;gap:16px;flex-wrap:wrap;max-width:1320px;margin:0 auto;padding:14px 16px 8px}
+header.topo h1{font:600 24px/1.2 var(--display);margin:0}
+header.topo .sub{color:var(--muted);font-size:14px}
+.abas{margin-left:auto;display:flex;gap:6px}
+.abas button{border:2px solid var(--enf);background:#fff;color:var(--enf);border-radius:999px;padding:7px 16px;font-weight:600}
+.abas button[aria-pressed="true"]{background:var(--enf);color:#fff}
+main{max-width:1320px;margin:0 auto;padding:6px 16px 40px}
+.filas{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.filas button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:7px 12px;font-size:14.5px;display:flex;gap:8px;align-items:center}
+.filas button .n{background:var(--enf-cl);color:var(--enf-esc);border-radius:999px;padding:0 8px;font-weight:600;font-size:13px}
+.filas button[aria-pressed="true"]{border-color:var(--enf);background:var(--enf);color:#fff}
+.filas button[aria-pressed="true"] .n{background:#fff;color:var(--enf-esc)}
+.grade{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:16px;align-items:start}
+@media (max-width:860px){.grade{grid-template-columns:1fr}}
+.lista{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.lista .vazio{padding:18px;color:var(--muted)}
+.caso{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:#fff;padding:11px 14px}
+.caso:last-child{border-bottom:0}
+.caso:hover{background:#f8f7f3}
+.caso[aria-current="true"]{background:var(--enf-cl);box-shadow:inset 4px 0 0 var(--enf)}
+.caso b{display:block;font-weight:600}
+.caso .l2{font-size:13.5px;color:var(--muted)}
+.etq{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:1px 8px;margin-top:4px}
+.etq.enf{background:var(--enf-cl);color:var(--enf-esc)}.etq.med{background:var(--med-cl);color:var(--med)}.etq.alerta{background:var(--alerta-cl);color:var(--alerta)}.etq.cinza{background:#eeece6;color:#555}
+.ficha{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.ficha h2{font:600 22px/1.25 var(--display);margin:0}
+.ficha .cab{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between}
+.ficha .quem{color:var(--muted);font-size:14.5px}
+.medico{background:var(--med-cl);border:1px solid #c9d8ef;border-radius:12px;padding:10px 12px;min-width:240px}
+.medico .r{font-size:12.5px;color:var(--med);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.medico b{display:block;color:var(--ink)}
+.medico select{font:inherit;font-size:14px;margin-top:6px;padding:4px 6px;border-radius:8px;border:1px solid #c9d8ef;max-width:100%}
+.medico .lig{font-size:12.5px;color:var(--muted);margin-top:4px}
+section.bloco{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+section.bloco h3{font-size:15px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.ciclo{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:0;list-style:none}
+.ciclo li{font-size:13px;border-radius:999px;padding:3px 10px;border:1px solid var(--line);background:#fff;color:var(--muted)}
+.ciclo li.feito{background:var(--enf-cl);border-color:#bfdccf;color:var(--enf-esc)}
+.ciclo li.agora{background:var(--enf);border-color:var(--enf);color:#fff;font-weight:600}
+.falta{background:#faf8f3;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.falta .estado{font-weight:600}
+.falta ul{margin:8px 0 0;padding-left:20px}
+.falta li{margin:3px 0}
+.falta li.ok{color:var(--enf-esc)}
+.falta li.ok::marker{content:"✓  "}
+.acoes{display:flex;flex-wrap:wrap;gap:8px}
+.bt{border:2px solid var(--enf);background:#fff;color:var(--enf-esc);border-radius:10px;padding:8px 14px;font-weight:600;font-size:15px}
+.bt:hover{background:var(--enf-cl)}
+.bt.pri{background:var(--enf);color:#fff}
+.bt.pri:hover{background:var(--enf-esc)}
+.bt.med{border-color:var(--med);color:var(--med)}
+.bt.med.pri{background:var(--med);color:#fff}
+.bt.pac{border-color:var(--pac);color:var(--pac)}
+.bt[disabled]{opacity:.45;cursor:not-allowed}
+.check{display:flex;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.check input{width:18px;height:18px;accent-color:var(--enf)}
+.demo{margin-top:10px;background:#f6f4ee;border:1px dashed #c9c3b5;border-radius:10px;padding:10px 12px;font-size:14px}
+.demo select{font:inherit;font-size:14px;padding:4px 6px;border-radius:8px;border:1px solid var(--line);margin:0 6px}
+.fotos{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.fotos figure{margin:0;width:150px}
+.fotos .mini{position:relative;width:150px;height:110px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#eee}
+.fotos .mini img{width:100%;height:100%;object-fit:cover;display:block}
+.fotos .mini svg{position:absolute;inset:0;width:100%;height:100%}
+.fotos figcaption{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.3}
+.hist{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.hist li{position:relative;padding:3px 0 8px 14px;font-size:14.5px}
+.hist li::before{content:"";position:absolute;left:-6px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--line)}
+.hist li.enf::before{background:var(--enf)}.hist li.med::before{background:var(--med)}.hist li.pac::before{background:var(--pac)}.hist li.sis::before{background:#999}
+.hist .h{color:var(--muted);font-size:12.5px;display:block}
+dialog{border:0;border-radius:16px;padding:0;max-width:min(720px,94vw);width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(20,28,25,.55)}
+.dlg{padding:18px 20px}
+.dlg h3{margin:0 0 6px;font:600 20px/1.2 var(--display)}
+.dlg .nota{font-size:14px;color:var(--muted);margin:0 0 10px}
+.dlg .lembrete{background:var(--aviso);color:var(--aviso-tx);border-radius:10px;padding:8px 12px;font-size:14px;margin:0 0 10px}
+.palco{position:relative;border-radius:12px;overflow:hidden;background:#111;touch-action:none;user-select:none}
+.palco img{display:block;width:100%;height:auto}
+.palco svg{position:absolute;inset:0;width:100%;height:100%}
+.ferr{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.ferr button[aria-pressed="true"]{background:var(--enf);color:#fff}
+.dlg .pe{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
+.chatlog{background:#faf8f3;border:1px solid var(--line);border-radius:10px;padding:10px;max-height:260px;overflow:auto;font-size:14.5px}
+.chatlog p{margin:0 0 8px}
+.chatlog .eu{color:var(--enf-esc)}.chatlog .ele{color:var(--med)}.chatlog .pac{color:var(--pac)}
+textarea{width:100%;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:8px;min-height:70px;margin-top:8px}
+/* estatistica */
+.cartoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.cartao{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.cartao .v{font:600 30px/1.1 var(--display)}
+.cartao .r{color:var(--muted);font-size:14px}
+.graf{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.graf h3{margin:0 0 4px;font-size:16px}
+.graf p.s{margin:0 0 10px;color:var(--muted);font-size:14px}
+.barra{display:grid;grid-template-columns:minmax(150px,240px) 1fr 52px;gap:10px;align-items:center;width:100%;border:0;background:none;padding:5px 0;text-align:left;color:var(--ink)}
+button.barra:hover .trilho span{background:var(--enf-esc)}
+.trilho{height:16px;background:#eeece6;border-radius:4px;overflow:hidden}
+.trilho span{display:block;height:100%;background:var(--enf);border-radius:0 4px 4px 0}
+.barra .val{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.apoio{margin:10px 0 0;padding-left:20px;font-size:14.5px}
+.apoio li{margin:3px 0}
+#aProf button[aria-pressed="true"]{background:var(--enf);color:#fff}
+.ecobox{margin-top:12px;background:#faf8f3;border:1px solid var(--line);border-radius:12px;padding:10px;max-width:560px}
+.ecobox svg{width:100%;height:auto;display:block}
+.ecol{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.ecol select{font:inherit;font-size:14px;padding:4px 6px;border-radius:8px;border:1px solid var(--line)}
+.eco-dlg{max-width:min(1040px,96vw)}
+.eco-barra{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.eco-barra select,.eco-barra input{font:inherit;font-size:14.5px;padding:6px 8px;border:1px solid var(--line);border-radius:8px}
+.eco-barra input{flex:1 1 200px}
+.eco-grade{display:grid;grid-template-columns:1fr 250px;gap:12px}
+@media (max-width:760px){.eco-grade{grid-template-columns:1fr}}
+.eco-tela{background:#faf8f3;border:1px solid var(--line);border-radius:12px;overflow:hidden;touch-action:none}
+.eco-tela svg{display:block;width:100%;height:auto;user-select:none}
+.eco-tela g.no{cursor:grab}
+.eco-lado{background:#faf8f3;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px}
+.eco-lado label{display:block;margin:8px 0 2px;font-weight:600;font-size:13.5px}
+.eco-lado select,.eco-lado input{font:inherit;font-size:14px;width:100%;padding:5px 6px;border:1px solid var(--line);border-radius:8px}
+.inicio h2{font:600 28px/1.2 var(--display);margin:6px 0 2px}
+.i-hero{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin:16px 0 8px}
+@media (max-width:860px){.i-hero{grid-template-columns:1fr}}
+.i-cx{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.i-cx h3{margin:0 0 8px;font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.i-nums{display:flex;gap:18px;flex-wrap:wrap;margin:4px 0 8px}
+.i-nums div b{display:block;font:600 30px/1.1 var(--display);color:var(--enf-esc)}
+.i-nums div span{font-size:13.5px;color:var(--muted)}
+.i-alerta{border-left:5px solid var(--alerta)}
+.i-alerta ul{margin:6px 0 0;padding-left:18px;font-size:14.5px}
+.i-sec{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:22px 0 10px}
+.i-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.i-tg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-align:left;display:flex;flex-direction:column;gap:4px}
+.i-tg:hover{border-color:var(--enf);box-shadow:0 6px 16px rgba(0,0,0,.06)}
+.i-tg b{font:600 28px/1 var(--display);color:var(--enf-esc)}
+.i-tg.zero{opacity:.6}
+.i-tg.atr b{color:var(--alerta)}
+.i-tg span{font-weight:600}
+.i-tg small{color:var(--muted);font-size:13px;line-height:1.35}
+.avisos{display:flex;flex-direction:column;gap:8px}
+.av{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;cursor:pointer;font:inherit;color:inherit}
+.av:hover{border-color:var(--enf);box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.av .tag{flex:0 0 auto;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+.av .tag.med{background:#EAF0FA;color:#2E4F86}.av .tag.pac{background:#FBF1E1;color:#8A5A12}.av .tag.lab{background:#F4E8EC;color:#8A2E45}
+.av .tx{flex:1}.av .tx b{font-size:15px}.av .tx p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.av .q{flex:0 0 auto;font-size:12.5px;color:var(--muted)}
+.av-vazio{font-size:14px;color:var(--muted)}
+.nav-n{display:inline-block;min-width:20px;padding:1px 7px;border-radius:999px;background:var(--alerta);color:#fff;font-size:11px;margin-left:6px;letter-spacing:0;vertical-align:1px}
+.chega{border-left:5px solid #C08A2E;background:#FFF8EC;border-radius:10px;padding:10px 14px;margin:12px 0}
+.chega small{display:block;color:var(--muted);font-size:12.5px;margin-bottom:2px}
+.creditos{font-size:12.5px;color:var(--muted);margin-top:24px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="faixa">Research demonstration · invented patients, doctors and cases · nothing is sent or stored · everything happens on this device only</div>
+<header class="topo">
+  <div><h1>Nursing panel</h1><div class="sub">De Olho na Pele · <span id="posto">Example health post</span></div></div>
+  <div class="abas" role="group" aria-label="View">
+    <button type="button" data-aba="inicio" aria-pressed="true">Start</button>
+    <button type="button" data-aba="casos" aria-pressed="false">Cases</button>
+    <button type="button" data-aba="est" aria-pressed="false">Statistics</button>
+  </div>
+</header>
+<main>
+  <section id="vInicio" class="inicio">
+    <h2 id="iSaud">Good morning, Nurse Rita</h2>
+    <p class="quem"><span id="iHoje"></span> · Example health post · Example municipality</p>
+    <div class="i-hero">
+      <div class="i-cx">
+        <h3>Today at the post</h3>
+        <div class="i-nums" id="iNums"></div>
+        <p class="quem">Everything goes through the nursing team before it reaches the doctor, and comes back here after. Each case stays linked to its responsible doctor.</p>
+        <button type="button" class="bt pri" id="iAbre">Open the work list</button>
+      </div>
+      <div class="i-cx i-alerta" id="iAtras"></div>
+    </div>
+    <h3 class="i-sec">Updates on my patients <span class="nav-n" id="nAv"></span></h3>
+    <div class="avisos" id="avisos"></div>
+    <h3 class="i-sec">My queues</h3>
+    <div class="i-grade" id="iGrade"></div>
+  </section>
+  <div id="vCasos" hidden>
+    <div class="filas" id="filas" role="group" aria-label="Work queues"></div>
+    <div class="grade">
+      <div class="lista" id="lista" aria-label="Cases in this queue"></div>
+      <div class="ficha" id="ficha"></div>
+    </div>
+  </div>
+  <div id="vEst" hidden></div>
+  <p class="creditos">Example photos: PAD-UFES-20 (PAT_680_1289_182, CC BY 4.0) and ISIC Archive (ISIC_0009441, ISIC_0010258). Patients, doctors, dates and messages are invented. The nursing team checks, organises and executes; diagnosis and conduct are the doctor’s.</p>
+</main>
+
+<dialog id="dFoto"><div class="dlg">
+  <h3 id="fTit">Photo</h3>
+  <p class="nota" id="fNota"></p>
+  <p class="lembrete" id="fLembrete" hidden>Place the 12 mm yellow dot next to the lesion, without touching it. No zoom.</p>
+  <div class="acoes" id="fOrigem">
+    <label class="bt"><input type="file" accept="image/*" capture="environment" id="fArq" hidden>Take or choose a photo</label>
+    <button type="button" class="bt" id="fEx">Use the example photo</button>
+  </div>
+  <div id="fPalcoW" hidden>
+    <div class="ferr" role="group" aria-label="Mark the lesion">
+      <button type="button" class="bt" data-f="circulo" aria-pressed="true">Circle</button>
+      <button type="button" class="bt" data-f="seta" aria-pressed="false">Arrow</button>
+      <button type="button" class="bt" id="fLimpa">Clear marks</button>
+    </div>
+    <p class="nota">Tap the photo where the lesion is.</p>
+    <div class="palco" id="fPalco"><img id="fImg" alt="Photo to be marked"><svg id="fSvg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div>
+  </div>
+  <div class="pe"><button type="button" class="bt" id="fCancela">Cancel</button><button type="button" class="bt pri" id="fSalva" disabled>Save to the case</button></div>
+</div></dialog>
+
+<dialog id="dApoio"><div class="dlg">
+  <h3>Refer to a support professional</h3>
+  <p class="nota">The referral goes into the case history. The responsible doctor sees it.</p>
+  <div class="acoes" id="aProf" role="group" aria-label="Support professional"></div>
+  <textarea id="aTxt" placeholder="Reason for the referral (optional)"></textarea>
+  <div class="pe"><button type="button" class="bt" id="aFecha">Cancel</button><button type="button" class="bt pri" id="aEnvia" disabled>Refer</button></div>
+</div></dialog>
+
+<dialog id="dEco" class="eco-dlg"><div class="dlg">
+  <h3>Patient’s ecomap</h3>
+  <p class="nota">Drag the circles. Tap a circle to choose the bond and its direction. Add people and places by name.</p>
+  <div class="eco-barra">
+    <select id="eAddSel" aria-label="Add from the list"><option value="">Add from the list…</option></select>
+    <input id="eAddTxt" placeholder="or type a name (e.g. daughter Ana)" aria-label="Name">
+    <button type="button" class="bt" id="eAdd">Add</button>
+  </div>
+  <div class="eco-grade">
+    <div class="eco-tela"><svg id="eSvg" viewBox="0 0 640 440" role="img" aria-label="Ecomap editor"></svg></div>
+    <div class="eco-lado" id="eLado"><p class="quem">Tap a circle to edit its bond.</p></div>
+  </div>
+  <p class="quem" style="font-size:13px;margin:8px 0 0">Solid line: strong bond · dashed: weak · red zigzag: stressful · arrows: which way the support or energy flows.</p>
+  <div class="pe"><button type="button" class="bt" id="ePng">Download as image</button><button type="button" class="bt" id="eFecha">Cancel</button><button type="button" class="bt pri" id="eSalva">Save the ecomap</button></div>
+</div></dialog>
+
+<dialog id="dChat"><div class="dlg">
+  <h3 id="cTit">Message</h3>
+  <p class="nota" id="cNota"></p>
+  <div class="chatlog" id="cLog"></div>
+  <textarea id="cTxt" placeholder="Write the message"></textarea>
+  <div class="pe"><button type="button" class="bt" id="cFecha">Close</button><button type="button" class="bt pri" id="cEnvia">Send</button></div>
+</div></dialog>
+
+<script>
+(function(){
+var HOJE=new Date(); HOJE.setHours(9,0,0,0);
+function dia(n){ var d=new Date(HOJE); d.setDate(d.getDate()+n); return d; }
+function fmt(d){ return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'}); }
+function dias(d){ return Math.max(0,Math.round((HOJE-d)/86400000)); }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+
+var MEDICOS={d1:'Dr. Ana Ribeiro',d2:'Dr. Paulo Matos',d3:'Dr. Lia Santos'};
+var EX={telefone:'img/phone_example.jpg',dermato:'img/dermoscopy_1.jpg',exame:'img/dermoscopy_2.jpg'};
+
+/* As etapas do caso, na ordem do ciclo. */
+var ETAPAS=[
+ {id:'conferir',nome:'New: nursing check',fila:'To check',passo:'Nursing check'},
+ {id:'medico',nome:'Waiting medical assessment',fila:'Waiting doctor',passo:'Medical assessment'},
+ {id:'dermato',nome:'Dermoscopy requested',fila:'Dermoscopy to take',passo:'Dermoscopy'},
+ {id:'exames',nome:'Waiting exams',fila:'Waiting exams',passo:'Exams'},
+ {id:'preparo',nome:'Needs biopsy preparation',fila:'Biopsy preparation',passo:'Biopsy preparation'},
+ {id:'mutirao',nome:'Scheduled for the biopsy session',fila:'In biopsy session',passo:'Biopsy session'},
+ {id:'laudo_esp',nome:'Waiting biopsy report',fila:'Waiting biopsy report',passo:'Biopsy report'},
+ {id:'laudo_ok',nome:'Biopsy report received',fila:'Biopsy report received',passo:'Doctor’s conduct'},
+ {id:'retorno',nome:'Follow-up photo scheduled',fila:'Follow-up photo',passo:'Follow-up'},
+ {id:'fechado',nome:'Cycle closed',fila:'Closed',passo:'Cycle closed'},
+ {id:'encaminhado',nome:'Referred to another level of care',fila:'Referred',passo:'Referred'}
+];
+var ET={}; ETAPAS.forEach(function(e,i){ e.i=i; ET[e.id]=e; });
+/* Caminho padrao do ciclo mostrado na ficha (as etapas opcionais so aparecem se o caso passou por elas). */
+var CAMINHO=['conferir','medico','dermato','exames','preparo','mutirao','laudo_esp','laudo_ok','fechado'];
+var OPCIONAIS={dermato:1,exames:1,preparo:1,mutirao:1,laudo_esp:1,laudo_ok:1};
+
+function caso(cod,nome,idade,sexo,lesao,origem,medico,etapa,desde,extra){
+  var c={cod:cod,nome:nome,idade:idade,sexo:sexo,lesao:lesao,origem:origem,medico:medico,etapa:etapa,desde:dia(-desde),
+    fotos:[],hist:[],chatMed:[],chatPac:[],passou:{},preparo:{termo:false,anticoag:false,exames:false},exames:[],mutiraoData:null,laudo:null,retornoData:null,motivoFim:null,pedido:null};
+  for(var k in extra) c[k]=extra[k];
+  return c;
+}
+function h(c,quem,txt,d){ c.hist.push({d:d||new Date(),quem:quem,txt:txt}); }
+
+var CASOS=[];
+(function semear(){
+  function novo(cod,nome,idade,sexo,lesao,origem,med,etapa,desde,passos,extra){
+    var c=caso(cod,nome,idade,sexo,lesao,origem,med,etapa,desde,extra||{});
+    var t=-desde-(passos.length+1);
+    h(c,origem==='phone at the post'?'enf':'pac',origem==='phone at the post'?'Photo taken by the nursing team at the post':'Sent by the patient from the app',dia(t));
+    passos.forEach(function(p,i){ h(c,p[0],p[1],dia(t+i+1)); if(p[2]) c.passou[p[2]]=1; });
+    c.fotos.push({tipo:'telefone',src:EX.telefone,marcas:[{f:'circulo',x:50,y:47}],quando:dia(t)});
+    CASOS.push(c);
+  }
+  novo('DOP-1041','Maria A.',54,'F','Back · mole that changed colour','patient app',null,'conferir',0,[]);
+  novo('DOP-1043','João P.',67,'M','Face, nose · sore that does not heal','phone at the post',null,'conferir',1,[]);
+  novo('DOP-1038','Rita S.',41,'F','Arm · dark mole, jagged edge','patient app','d1','medico',1,[['enf','Nursing check: registration confirmed, consent recorded'],['enf','Sent to the doctor queue'],['med','Dr. Ana Ribeiro took the case']]);
+  novo('DOP-1036','Carlos M.',72,'M','Scalp · raised lesion','patient app','d2','medico',3,[['enf','Nursing check: registration confirmed'],['med','Dr. Paulo Matos took the case']]);
+  novo('DOP-1030','Helena F.',38,'F','Leg · spot that grew','patient app','d1','dermato',2,[['enf','Nursing check done'],['med','Dr. Ana Ribeiro took the case'],['med','Dermoscopy requested at the health post','dermato']],{pedido:'Dermoscopy of the leg lesion, with the 12 mm dot'});
+  novo('DOP-1027','Antônio R.',61,'M','Chest · pearly bump','phone at the post','d3','exames',6,[['enf','Nursing check done'],['med','Dr. Lia Santos took the case'],['med','Exams requested before deciding','exames']],{exames:[{nome:'Complete blood count',ok:true},{nome:'Coagulation tests',ok:false}]});
+  novo('DOP-1022','Lúcia B.',59,'F','Back · black mole, irregular','patient app','d1','preparo',4,[['enf','Nursing check done'],['med','Dr. Ana Ribeiro took the case'],['med','Biopsy indicated','preparo']],{preparo:{termo:true,anticoag:false,exames:false}});
+  novo('DOP-1019','Pedro L.',70,'M','Ear · scaly lesion','patient app','d2','preparo',2,[['enf','Nursing check done'],['med','Dr. Paulo Matos took the case'],['med','Biopsy indicated','preparo']]);
+  novo('DOP-1015','Sônia T.',63,'F','Cheek · lesion that bleeds','phone at the post','d3','mutirao',3,[['enf','Nursing check done'],['med','Biopsy indicated','preparo'],['enf','Biopsy preparation complete'],['enf','Scheduled for the biopsy session','mutirao']],{mutiraoData:dia(4),preparo:{termo:true,anticoag:true,exames:true}});
+  novo('DOP-1011','Jorge N.',58,'M','Shoulder · mole that grew','patient app','d1','laudo_esp',9,[['enf','Nursing check done'],['med','Biopsy indicated','preparo'],['enf','Scheduled for the biopsy session','mutirao'],['enf','Biopsy done in the session','laudo_esp']],{preparo:{termo:true,anticoag:true,exames:true}});
+  novo('DOP-1008','Ana C.',47,'F','Thigh · dark spot','patient app','d2','laudo_esp',15,[['enf','Nursing check done'],['med','Biopsy indicated','preparo'],['enf','Biopsy done in the session','laudo_esp']],{preparo:{termo:true,anticoag:true,exames:true}});
+  novo('DOP-1004','Raul D.',66,'M','Back · raised mole','patient app','d3','laudo_ok',1,[['enf','Nursing check done'],['med','Biopsy indicated','preparo'],['enf','Biopsy done in the session','laudo_esp'],['enf','Biopsy report received','laudo_ok']],{laudo:'Report received from the pathology laboratory (invented)',preparo:{termo:true,anticoag:true,exames:true}});
+  novo('DOP-0998','Clara V.',35,'F','Arm · small regular mole','patient app','d1','retorno',20,[['enf','Nursing check done'],['med','Follow-up: new photo of the same lesion in 3 months','retorno']],{retornoData:dia(70)});
+  novo('DOP-0990','Bruno K.',29,'M','Back · pimple','patient app',null,'fechado',12,[['enf','Nursing check: closed at the post (white tier), by the service protocol']],{motivoFim:'Closed at the post (white tier), by the protocol'});
+  novo('DOP-0987','Teresa G.',52,'F','Hand · regular mole','patient app','d2','fechado',8,[['enf','Nursing check done'],['med','Doctor reassured and gave advice'],['enf','Patient notified']],{motivoFim:'Doctor reassured the patient'});
+  novo('DOP-0981','Hugo E.',74,'M','Nose · lesion after biopsy','phone at the post','d3','encaminhado',5,[['enf','Nursing check done'],['med','Biopsy indicated','preparo'],['enf','Biopsy done','laudo_esp'],['enf','Report received','laudo_ok'],['med','Referred to surgery (another level of care)']],{motivoFim:'Referred to surgery'});
+})();
+
+var FILA='conferir', ATUAL=null, ABA='inicio';
+
+/* O que falta para fechar o ciclo, em linguagem da enfermagem. */
+function falta(c){
+  var m=c.medico?MEDICOS[c.medico]:'the doctor who takes the case', L=[], d=dias(c.desde);
+  switch(c.etapa){
+    case 'conferir': L=[{t:'Confirm the registration (real person, from this municipality) and the consent'},{t:'Close at the post (white tier) if the protocol allows, or send to the doctor queue'}]; break;
+    case 'medico': L=[{t:'Waiting for '+m+' to assess the case'+(d?' · '+d+' day'+(d>1?'s':'')+' in the queue':'')},{t:'Nothing for the nursing team to do now: the doctor’s decision comes back here'}]; break;
+    case 'dermato': L=[{t:'Call the patient to the post'},{t:'Take the dermoscopy with the 12 mm yellow dot and mark the lesion',ok:c.fotos.some(function(f){return f.tipo==='dermato';})},{t:'Send the dermoscopy to '+m}]; break;
+    case 'exames': L=c.exames.map(function(e){ return {t:e.nome+(e.ok?' · result in':' · waiting'),ok:e.ok}; }).concat([{t:'When all results are in, send them to '+m}]); break;
+    case 'preparo': L=[{t:'Consent for the biopsy signed',ok:c.preparo.termo},{t:'Anticoagulants and allergies checked',ok:c.preparo.anticoag},{t:'Pre-biopsy exams in, if the doctor asked',ok:c.preparo.exames},{t:'Schedule in the biopsy session'}]; break;
+    case 'mutirao': L=[{t:'Biopsy session on '+(c.mutiraoData?fmt(c.mutiraoData):'(date to set)')},{t:'Remind the patient two days before'},{t:'After the biopsy, mark it as done'}]; break;
+    case 'laudo_esp': L=[{t:'Waiting for the pathology report'+(d?' · '+d+' days since the biopsy':'')+(d>14?' · ask the laboratory':'')},{t:'When it arrives, attach it and send it to '+m}]; break;
+    case 'laudo_ok': L=[{t:'Send the report to '+m,ok:!!c.reportEnviado},{t:'Waiting for the doctor’s conduct'},{t:'Notify the patient of the referral (the diagnosis is told by the doctor)'}]; break;
+    case 'retorno': L=[{t:'New photo of the same lesion due on '+(c.retornoData?fmt(c.retornoData):'(date)')},{t:'Remind the patient one week before'}]; break;
+    case 'fechado': L=[{t:'Cycle closed: '+(c.motivoFim||'done'),ok:true}]; break;
+    case 'encaminhado': L=[{t:(c.motivoFim||'Referred')+'. The app stops here; the nursing team and management follow the referral',ok:true}]; break;
+  }
+  return L;
+}
+function urgente(c){ return (c.etapa==='laudo_esp'&&dias(c.desde)>14)||(c.etapa==='medico'&&dias(c.desde)>2)||(c.etapa==='exames'&&dias(c.desde)>5); }
+
+/* ---------- filas ---------- */
+var ORDEM_FILAS=['conferir','medico','dermato','exames','preparo','mutirao','laudo_esp','laudo_ok','retorno','fechado','encaminhado','todos'];
+function desenhaFilas(){
+  var el=document.getElementById('filas'); el.innerHTML='';
+  ORDEM_FILAS.forEach(function(id){
+    var n=id==='todos'?CASOS.length:CASOS.filter(function(c){return c.etapa===id;}).length;
+    var b=document.createElement('button'); b.type='button';
+    b.innerHTML=esc(id==='todos'?'All cases':ET[id].fila)+' <span class="n">'+n+'</span>';
+    b.setAttribute('aria-pressed',FILA===id?'true':'false');
+    b.addEventListener('click',function(){ FILA=id; ATUAL=null; desenha(); });
+    el.appendChild(b);
+  });
+}
+function desenhaLista(){
+  var el=document.getElementById('lista'), L=CASOS.filter(function(c){return FILA==='todos'||c.etapa===FILA;});
+  L.sort(function(a,b){ return a.desde-b.desde; });
+  if(!L.length){ el.innerHTML='<div class="vazio">No cases in this queue.</div>'; return; }
+  if(!ATUAL||L.indexOf(ATUAL)<0) ATUAL=L[0];
+  el.innerHTML='';
+  L.forEach(function(c){
+    var b=document.createElement('button'); b.type='button'; b.className='caso';
+    b.setAttribute('aria-current',c===ATUAL?'true':'false');
+    var d=dias(c.desde);
+    b.innerHTML='<b>'+esc(c.nome)+' · '+esc(c.cod)+'</b><span class="l2">'+esc(c.lesao)+'</span><br><span class="etq '+(urgente(c)?'alerta':(c.etapa==='medico'?'med':(c.etapa==='fechado'||c.etapa==='encaminhado'?'cinza':'enf')))+'">'+esc(ET[c.etapa].nome)+(d?' · '+d+'d':'')+'</span>';
+    b.addEventListener('click',function(){ ATUAL=c; desenha(); if(window.innerWidth<860) document.getElementById('ficha').scrollIntoView({behavior:'smooth'}); });
+    el.appendChild(b);
+  });
+}
+
+/* ---------- ficha ---------- */
+function mover(c,etapa,quem,txt){ c.etapa=etapa; c.desde=new Date(); c.passou[etapa]=1; h(c,quem,txt); }
+function desenhaFicha(){
+  var el=document.getElementById('ficha'), c=ATUAL;
+  if(!c){ el.innerHTML='<p class="quem">Choose a case in the list.</p>'; return; }
+  var html='<div class="cab"><div><h2>'+esc(c.nome)+'</h2><div class="quem">'+esc(c.cod)+' · '+c.idade+' years · '+(c.sexo==='F'?'female':'male')+' · '+esc(c.lesao)+'<br>Arrived by: '+esc(c.origem)+'</div></div>';
+  html+='<div class="medico"><span class="r">Responsible doctor</span><b>'+(c.medico?esc(MEDICOS[c.medico]):'Not yet assigned')+'</b>';
+  html+='<label class="quem" style="display:block;margin-top:4px">Change<br><select id="selMed"><option value="">—</option>';
+  for(var k in MEDICOS) html+='<option value="'+k+'"'+(c.medico===k?' selected':'')+'>'+esc(MEDICOS[k])+'</option>';
+  html+='</select></label><div class="lig">Every stage of this case is linked to this doctor: exams, biopsy, report and messages.</div></div></div>';
+  if(c._chega) html+='<div class="chega"><small>Just arrived · '+esc(c._chega.quem)+'</small>'+esc(c._chega.o)+'</div>';
+
+  /* onde o caso esta */
+  html+='<section class="bloco"><h3>Where the case stands</h3><ul class="ciclo">';
+  var caminho=CAMINHO.filter(function(id){ return !OPCIONAIS[id]||c.passou[id]||c.etapa===id; });
+  if(c.etapa==='retorno'){ caminho=['conferir','medico','retorno']; }
+  if(c.etapa==='encaminhado'){ caminho=caminho.filter(function(x){return x!=='fechado';}).concat(['encaminhado']); }
+  var idxAtual=caminho.indexOf(c.etapa);
+  caminho.forEach(function(id,i){ html+='<li class="'+(i<idxAtual?'feito':(i===idxAtual?'agora':''))+'">'+esc(ET[id].passo)+'</li>'; });
+  html+='</ul><div class="falta"><div class="estado">'+esc(ET[c.etapa].nome)+(urgente(c)?' · <span style="color:var(--alerta)">overdue</span>':'')+'</div><div class="quem">What is still needed to close the cycle:</div><ul>';
+  falta(c).forEach(function(x){ html+='<li'+(x.ok?' class="ok"':'')+'>'+esc(x.t)+'</li>'; });
+  html+='</ul></div></section>';
+
+  /* acoes da etapa */
+  html+='<section class="bloco"><h3>Next step</h3><div class="acoes" id="acoesEtapa"></div><div id="demoMed"></div></section>';
+
+  /* fotos */
+  html+='<section class="bloco"><h3>Photos</h3><div class="acoes">'+
+    '<button type="button" class="bt" data-foto="telefone">Phone photo (taken for the patient at the post)</button>'+
+    '<button type="button" class="bt" data-foto="dermato">Dermatoscope photo</button>'+
+    '<button type="button" class="bt" data-foto="exame">Attach a dermoscopy exam</button></div><div class="fotos">';
+  c.fotos.forEach(function(f){ html+='<figure><div class="mini"><img src="'+esc(f.src)+'" alt="'+esc(nomeFoto(f.tipo))+'">'+svgMarcas(f.marcas)+'</div><figcaption>'+esc(nomeFoto(f.tipo))+' · '+fmt(f.quando)+'</figcaption></figure>'; });
+  html+='</div></section>';
+
+  /* conversas */
+  html+='<section class="bloco"><h3>Talk</h3><div class="acoes"><button type="button" class="bt med" data-chat="med">Talk to the doctor'+(c.chatMed.length?' ('+c.chatMed.length+')':'')+'</button><button type="button" class="bt pac" data-chat="pac">Talk to the patient'+(c.chatPac.length?' ('+c.chatPac.length+')':'')+'</button></div></section>';
+
+  /* rede de apoio */
+  html+='<section class="bloco"><h3>Support network</h3><div class="acoes"><button type="button" class="bt" id="btApoio">Refer to a support professional</button><button type="button" class="bt" id="btEco">'+(c.eco?'Update':'Build')+' the patient’s ecomap</button></div>';
+  if(c.eco){ html+='<div class="ecobox">'+svgEco(c)+'<div class="quem" style="font-size:13px">Ecomap · '+fmt(c.eco.d)+' · solid line: strong bond · dashed: weak · red zigzag: stressful</div></div>'; }
+  if(c.apoio&&c.apoio.length){ html+='<ul class="apoio">'+c.apoio.map(function(a){ return '<li><b>'+esc(a.prof)+'</b> · '+fmt(a.d)+(a.nota?' · '+esc(a.nota):'')+'</li>'; }).join('')+'</ul>'; }
+  html+='</section>';
+
+  /* historico */
+  html+='<section class="bloco"><h3>History of this patient</h3><ul class="hist">';
+  c.hist.slice().reverse().forEach(function(x){ html+='<li class="'+x.quem+'"><span class="h">'+fmt(x.d)+' · '+({enf:'nursing',med:'doctor',pac:'patient',sis:'system'}[x.quem])+'</span>'+esc(x.txt)+'</li>'; });
+  html+='</ul></section>';
+  el.innerHTML=html;
+
+  document.getElementById('selMed').addEventListener('change',function(){
+    var novo=this.value||null, ant=c.medico; if(novo===ant) return;
+    c.medico=novo;
+    h(c,'sis',(ant?'Responsible doctor changed from '+MEDICOS[ant]+' to ':'Responsible doctor set: ')+(novo?MEDICOS[novo]:'none')+'. All stages of the case now go to '+(novo?MEDICOS[novo]:'nobody')+'.');
+    desenha();
+  });
+  [].forEach.call(el.querySelectorAll('[data-foto]'),function(b){ b.addEventListener('click',function(){ abreFoto(b.dataset.foto); }); });
+  [].forEach.call(el.querySelectorAll('[data-chat]'),function(b){ b.addEventListener('click',function(){ abreChat(b.dataset.chat); }); });
+  document.getElementById('btApoio').addEventListener('click',abreApoio);
+  document.getElementById('btEco').addEventListener('click',abreEco);
+  acoesDaEtapa(c);
+}
+function nomeFoto(t){ return {telefone:'Phone photo',dermato:'Dermatoscope photo',exame:'Dermoscopy exam'}[t]; }
+function svgMarcas(M){
+  var s='<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">';
+  (M||[]).forEach(function(m){
+    if(m.f==='circulo') s+='<ellipse cx="'+m.x+'" cy="'+m.y+'" rx="11" ry="11" fill="none" stroke="#1E78E6" stroke-width="1.6" vector-effect="non-scaling-stroke" style="stroke-width:3px"/>';
+    else s+='<line x1="'+(m.x+14)+'" y1="'+(m.y+14)+'" x2="'+(m.x+3)+'" y2="'+(m.y+3)+'" stroke="#1E78E6" style="stroke-width:4px" vector-effect="non-scaling-stroke"/><polygon points="'+m.x+','+m.y+' '+(m.x+7)+','+(m.y+2)+' '+(m.x+2)+','+(m.y+7)+'" fill="#1E78E6"/>';
+  });
+  return s+'</svg>';
+}
+function botao(rotulo,cls,fn,desab){ var b=document.createElement('button'); b.type='button'; b.className='bt '+(cls||''); b.textContent=rotulo; if(desab) b.disabled=true; b.addEventListener('click',fn); return b; }
+function enviarMedico(c,txt){
+  if(!c.medico){ alertaSemMedico(); return; }
+  mover(c,'medico','enf',txt+' · sent to '+MEDICOS[c.medico]); FILA='medico'; desenha();
+}
+function alertaSemMedico(){ var a=document.getElementById('acoesEtapa'); if(a&&!document.getElementById('semMed')){ var p=document.createElement('p'); p.id='semMed'; p.className='quem'; p.style.color='var(--alerta)'; p.textContent='Choose the responsible doctor first (box at the top of the case).'; a.after(p); } }
+function acoesDaEtapa(c){
+  var a=document.getElementById('acoesEtapa'), d=document.getElementById('demoMed'), m=c.medico?MEDICOS[c.medico]:'responsible doctor';
+  switch(c.etapa){
+    case 'conferir':
+      a.appendChild(botao('Registration and consent confirmed','',function(){ h(c,'enf','Registration and consent confirmed'); c.conferido=true; desenha(); },c.conferido));
+      a.appendChild(botao('Close at the post (white tier)','',function(){ c.motivoFim='Closed at the post (white tier), by the protocol'; mover(c,'fechado','enf','Closed at the post (white tier), by the service protocol'); desenha(); },!c.conferido));
+      a.appendChild(botao('Send to the doctor queue','pri',function(){ mover(c,'medico','enf','Sent to the doctor queue'); FILA='medico'; desenha(); },!c.conferido));
+      break;
+    case 'medico':
+      a.appendChild(botao('Ask '+m+' about this case','med',function(){ abreChat('med'); }));
+      demoMedico(c,d); break;
+    case 'dermato':
+      if(c.pedido){ var p=document.createElement('p'); p.className='quem'; p.style.width='100%'; p.textContent='Doctor’s request: '+c.pedido; a.appendChild(p); }
+      a.appendChild(botao('Take the dermatoscope photo','',function(){ abreFoto('dermato'); }));
+      a.appendChild(botao('Send the dermoscopy to the responsible doctor','pri',function(){ enviarMedico(c,'Dermoscopy taken'); },!c.fotos.some(function(f){return f.tipo==='dermato'||f.tipo==='exame';})));
+      break;
+    case 'exames':
+      c.exames.forEach(function(e){ if(!e.ok) a.appendChild(botao('Result in: '+e.nome,'',function(){ e.ok=true; h(c,'enf','Result received: '+e.nome); desenha(); })); });
+      a.appendChild(botao('Send the results to the responsible doctor','pri',function(){ enviarMedico(c,'Exam results received'); },c.exames.some(function(e){return !e.ok;})));
+      break;
+    case 'preparo':
+      [['termo','Consent for the biopsy signed'],['anticoag','Anticoagulants and allergies checked'],['exames','Pre-biopsy exams in']].forEach(function(x){
+        var l=document.createElement('label'); l.className='check'; l.style.width='100%';
+        l.innerHTML='<input type="checkbox"'+(c.preparo[x[0]]?' checked':'')+'> '+esc(x[1]);
+        l.querySelector('input').addEventListener('change',function(){ c.preparo[x[0]]=this.checked; h(c,'enf',x[1]+(this.checked?'':' · unchecked')); desenha(); });
+        a.appendChild(l);
+      });
+      var pronto=c.preparo.termo&&c.preparo.anticoag&&c.preparo.exames;
+      a.appendChild(botao('Schedule in the biopsy session','pri',function(){ c.mutiraoData=dia(7); mover(c,'mutirao','enf','Scheduled for the biopsy session on '+fmt(c.mutiraoData)); FILA='mutirao'; desenha(); },!pronto));
+      a.appendChild(botao('Send a question to the responsible doctor','med',function(){ abreChat('med'); }));
+      break;
+    case 'mutirao':
+      a.appendChild(botao('Remind the patient','pac',function(){ c.chatPac.push({de:'eu',t:'Reminder: your biopsy is on '+fmt(c.mutiraoData)+' at the health post.'}); h(c,'enf','Patient reminded of the biopsy session'); desenha(); }));
+      a.appendChild(botao('Biopsy done','pri',function(){ mover(c,'laudo_esp','enf','Biopsy done in the session; sample sent to the laboratory'); FILA='laudo_esp'; desenha(); }));
+      a.appendChild(botao('Patient did not come · reschedule','',function(){ c.mutiraoData=dia(14); h(c,'enf','Patient did not come; rescheduled for '+fmt(c.mutiraoData)); desenha(); }));
+      break;
+    case 'laudo_esp':
+      a.appendChild(botao('Report arrived · attach','pri',function(){ c.laudo='Report received from the pathology laboratory (invented)'; mover(c,'laudo_ok','enf','Biopsy report received'); FILA='laudo_ok'; desenha(); }));
+      a.appendChild(botao('Ask the laboratory','',function(){ h(c,'enf','Laboratory contacted about the report'); desenha(); }));
+      break;
+    case 'laudo_ok':
+      a.appendChild(botao('Send the report to the responsible doctor','pri',function(){ c.reportEnviado=true; h(c,'enf','Report sent to '+(c.medico?MEDICOS[c.medico]:'—')); desenha(); },!c.medico||c.reportEnviado));
+      if(c.reportEnviado) demoMedico(c,d,true);
+      break;
+    case 'retorno':
+      a.appendChild(botao('Remind the patient','pac',function(){ c.chatPac.push({de:'eu',t:'Reminder: a new photo of the same lesion is due on '+fmt(c.retornoData)+'.'}); h(c,'enf','Patient reminded of the follow-up photo'); desenha(); }));
+      a.appendChild(botao('New photo arrived · send to the responsible doctor','pri',function(){ enviarMedico(c,'Follow-up photo received'); }));
+      break;
+    default:
+      var q=document.createElement('p'); q.className='quem'; q.textContent='Nothing left to do in this case.'; a.appendChild(q);
+  }
+}
+/* Demonstracao: a resposta do medico chega ao painel da enfermagem. */
+function demoMedico(c,d,final){
+  var ops=final?[['fechado','Final conduct: cycle closed, patient followed at the post'],['encaminhado','Final conduct: referred to another level of care']]
+               :[['dermato','Requests dermoscopy at the post'],['exames','Requests exams'],['preparo','Indicates biopsy'],['retorno','Follow-up photo in 3 months'],['fechado','Reassures and gives advice'],['encaminhado','Refers to another specialty']];
+  d.innerHTML='<div class="demo"><b>Demonstration</b>, the doctor’s reply that arrives here:<select id="selDemo">'+ops.map(function(o){return '<option value="'+o[0]+'">'+esc(o[1])+'</option>';}).join('')+'</select><button type="button" class="bt med" id="btDemo">Simulate</button></div>';
+  document.getElementById('btDemo').addEventListener('click',function(){
+    var v=document.getElementById('selDemo').value, txt=ops.filter(function(o){return o[0]===v;})[0][1], quem=c.medico?MEDICOS[c.medico]:'The doctor';
+    if(!c.medico){ c.medico='d1'; h(c,'med',MEDICOS.d1+' took the case'); quem=MEDICOS.d1; }
+    if(v==='exames') c.exames=[{nome:'Complete blood count',ok:false},{nome:'Coagulation tests',ok:false}];
+    if(v==='dermato') c.pedido='Dermoscopy of the lesion, with the 12 mm dot';
+    if(v==='retorno') c.retornoData=dia(90);
+    if(v==='fechado'||v==='encaminhado') c.motivoFim=txt.replace(/^Final conduct: /,'');
+    mover(c,v,'med',quem+': '+txt); FILA=v; desenha();
+  });
+}
+
+/* ---------- foto ---------- */
+var FT={tipo:null,src:null,marcas:[],ferr:'circulo'};
+var dF=document.getElementById('dFoto');
+function abreFoto(tipo){
+  FT={tipo:tipo,src:null,marcas:[],ferr:'circulo'};
+  document.getElementById('fTit').textContent=nomeFoto(tipo);
+  document.getElementById('fNota').textContent={telefone:'The nursing team takes the photo for the patient, at the post, with the phone of the health post (never a personal phone).',dermato:'Photo through the dermatoscope attached to the phone of the health post.',exame:'Attach a dermoscopy already taken (exam image).'}[tipo];
+  document.getElementById('fLembrete').hidden=(tipo==='exame');
+  document.getElementById('fPalcoW').hidden=true; document.getElementById('fSalva').disabled=true;
+  document.getElementById('fArq').value='';
+  desenhaMarcas(); dF.showModal();
+}
+function carregaFoto(src){ FT.src=src; var im=document.getElementById('fImg'); im.src=src; document.getElementById('fPalcoW').hidden=false; document.getElementById('fSalva').disabled=false; desenhaMarcas(); }
+document.getElementById('fEx').addEventListener('click',function(){ carregaFoto(EX[FT.tipo]); });
+document.getElementById('fArq').addEventListener('change',function(){ var f=this.files&&this.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(){ carregaFoto(r.result); }; r.readAsDataURL(f); });
+[].forEach.call(document.querySelectorAll('[data-f]'),function(b){ b.addEventListener('click',function(){ FT.ferr=b.dataset.f; [].forEach.call(document.querySelectorAll('[data-f]'),function(x){ x.setAttribute('aria-pressed',x===b?'true':'false'); }); }); });
+document.getElementById('fLimpa').addEventListener('click',function(){ FT.marcas=[]; desenhaMarcas(); });
+document.getElementById('fPalco').addEventListener('click',function(ev){
+  var r=this.getBoundingClientRect(); FT.marcas.push({f:FT.ferr,x:+((ev.clientX-r.left)/r.width*100).toFixed(1),y:+((ev.clientY-r.top)/r.height*100).toFixed(1)}); desenhaMarcas();
+});
+function desenhaMarcas(){ var s=document.getElementById('fSvg'); s.outerHTML=svgMarcas(FT.marcas).replace('<svg ','<svg id="fSvg" '); }
+document.getElementById('fCancela').addEventListener('click',function(){ dF.close(); });
+document.getElementById('fSalva').addEventListener('click',function(){
+  var c=ATUAL; c.fotos.push({tipo:FT.tipo,src:FT.src,marcas:FT.marcas.slice(),quando:new Date()});
+  h(c,'enf',nomeFoto(FT.tipo)+' added'+(FT.marcas.length?' with the lesion marked':'')); dF.close(); desenha();
+});
+
+/* ---------- conversa ---------- */
+var dC=document.getElementById('dChat'), CH=null;
+function abreChat(qual){
+  CH=qual; var c=ATUAL;
+  document.getElementById('cTit').textContent=qual==='med'?'Talk to the doctor':'Talk to the patient';
+  document.getElementById('cNota').textContent=qual==='med'?('Goes to the responsible doctor: '+(c.medico?MEDICOS[c.medico]:'not yet assigned')+'. If the doctor changes, the conversation follows the case.'):'Plain language. The nursing team tells the referral; the diagnosis is told by the doctor.';
+  desenhaChat(); document.getElementById('cTxt').value=''; dC.showModal();
+}
+function desenhaChat(){
+  var c=ATUAL, L=CH==='med'?c.chatMed:c.chatPac, log=document.getElementById('cLog');
+  log.innerHTML=L.length?L.map(function(m){ return '<p class="'+(m.de==='eu'?'eu':(CH==='med'?'ele':'pac'))+'"><b>'+(m.de==='eu'?'Nursing':(CH==='med'?(c.medico?MEDICOS[c.medico]:'Doctor'):c.nome))+':</b> '+esc(m.t)+'</p>'; }).join(''):'<p class="quem">No messages yet.</p>';
+}
+document.getElementById('cFecha').addEventListener('click',function(){ dC.close(); desenha(); });
+document.getElementById('cEnvia').addEventListener('click',function(){
+  var t=document.getElementById('cTxt').value.trim(); if(!t) return; var c=ATUAL;
+  if(CH==='med'&&!c.medico){ document.getElementById('cNota').textContent='Choose the responsible doctor first (box at the top of the case).'; return; }
+  (CH==='med'?c.chatMed:c.chatPac).push({de:'eu',t:t});
+  h(c,'enf',(CH==='med'?'Message to '+MEDICOS[c.medico]:'Message to the patient')+': '+t);
+  document.getElementById('cTxt').value=''; desenhaChat();
+});
+
+/* ---------- encaminhamento a profissional de apoio ---------- */
+var PROFS=['Social worker','Psychologist','Psychiatrist','Nutritionist'], dA=document.getElementById('dApoio'), PROF=null;
+function abreApoio(){
+  PROF=null; var box=document.getElementById('aProf'); box.innerHTML='';
+  PROFS.forEach(function(p){ var b=document.createElement('button'); b.type='button'; b.className='bt'; b.textContent=p; b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',function(){ PROF=p; [].forEach.call(box.children,function(x){ x.setAttribute('aria-pressed',x===b?'true':'false'); }); document.getElementById('aEnvia').disabled=false; }); box.appendChild(b); });
+  document.getElementById('aTxt').value=''; document.getElementById('aEnvia').disabled=true; dA.showModal();
+}
+document.getElementById('aFecha').addEventListener('click',function(){ dA.close(); });
+document.getElementById('aEnvia').addEventListener('click',function(){
+  var c=ATUAL, nota=document.getElementById('aTxt').value.trim(); if(!PROF) return;
+  (c.apoio=c.apoio||[]).push({prof:PROF,nota:nota,d:new Date()});
+  h(c,'enf','Referred to the '+PROF.toLowerCase()+(nota?': '+nota:''));
+  dA.close(); desenha();
+});
+
+/* ---------- ecomapa (editor proprio, na ideia dos programas de genograma e ecomapa) ---------- */
+var SISTEMAS=['Family at home','Extended family','Friends and neighbours','Work','Religious community','Health post','Community health agent','Social assistance (CRAS)','School','Transport to the biopsy','Other health services','Leisure'];
+var TIPOS={forte:'Strong bond',fraco:'Weak bond',estresse:'Stressful bond'};
+var DIRS={nenhuma:'No direction',para:'Support flows to the patient',de:'Energy flows from the patient',ambos:'Both ways'};
+var EW=640, EH=440, ED=null, ESEL=null, dE=document.getElementById('dEco');
+function ecoNovo(c){ return {centro:{x:EW/2,y:EH/2},nos:[],d:null}; }
+function ecoCopia(e){ return JSON.parse(JSON.stringify(e)); }
+function posLivre(n){ var a=-Math.PI/2+n*0.9, r=165; return {x:Math.round(EW/2+r*1.25*Math.cos(a)),y:Math.round(EH/2+r*0.95*Math.sin(a))}; }
+function svgEcoDados(E,nome,editor){
+  var s='', cx=E.centro.x, cy=E.centro.y;
+  s+='<defs><marker id="ponta'+(editor?'E':'F')+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f7a5c"/></marker><marker id="pontaR'+(editor?'E':'F')+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b5462f"/></marker></defs>';
+  E.nos.forEach(function(n){
+    var dx=n.x-cx, dy=n.y-cy, L=Math.sqrt(dx*dx+dy*dy)||1, ux=dx/L, uy=dy/L;
+    var x1=cx+ux*58, y1=cy+uy*36, x2=n.x-ux*64, y2=n.y-uy*26, cor=n.tipo==='estresse'?'#b5462f':'#2f7a5c', mk=n.tipo==='estresse'?'pontaR':'ponta';
+    mk+=(editor?'E':'F');
+    var ini=(n.dir==='de'||n.dir==='ambos')?' marker-end="url(#'+mk+')"':'', fim=(n.dir==='para'||n.dir==='ambos')?' marker-start="url(#'+mk+')"':'';
+    if(n.tipo==='estresse'){ var k=10, pts=[]; for(var j=0;j<=k;j++){ var px=x1+(x2-x1)*j/k, py=y1+(y2-y1)*j/k, off=(j===0||j===k)?0:(j%2?6:-6); pts.push((px-off*uy).toFixed(1)+','+(py+off*ux).toFixed(1)); }
+      s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+cor+'" stroke-width="2.5"'+ini+fim+'/>'; }
+    else s+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+cor+'" stroke-width="'+(n.tipo==='forte'?4:2)+'"'+(n.tipo==='fraco'?' stroke-dasharray="7 6"':'')+ini+fim+'/>';
+  });
+  E.nos.forEach(function(n,i){
+    var t=n.nome.length>26?n.nome.slice(0,25)+'…':n.nome;
+    s+='<g class="no" data-i="'+i+'"><ellipse cx="'+n.x+'" cy="'+n.y+'" rx="64" ry="26" fill="#fff" stroke="'+(editor&&ESEL===i?'#2f7a5c':'#c9c3b5')+'" stroke-width="'+(editor&&ESEL===i?3:1.5)+'"/><text x="'+n.x+'" y="'+(n.y+4)+'" text-anchor="middle" font-size="11.5" fill="#1f2a26" font-family="Source Sans 3, sans-serif">'+esc(t)+'</text></g>';
+  });
+  s+='<g class="no" data-i="c"><ellipse cx="'+cx+'" cy="'+cy+'" rx="58" ry="36" fill="#e8f4ef" stroke="#2f7a5c" stroke-width="2.5"/><text x="'+cx+'" y="'+(cy+5)+'" text-anchor="middle" font-size="14" font-weight="600" fill="#22604a" font-family="Source Sans 3, sans-serif">'+esc(nome)+'</text></g>';
+  if(!E.nos.length) s+='<text x="'+cx+'" y="'+(cy+70)+'" text-anchor="middle" font-size="13" fill="#5f6b66">Add people and places around the patient</text>';
+  return s;
+}
+function svgEco(c){ var E=c.eco; if(E.lig) E=migraEco(c); return '<svg viewBox="0 0 '+EW+' '+EH+'" role="img" aria-label="Ecomap of '+esc(c.nome)+'">'+svgEcoDados(E,c.nome,false)+'</svg>'; }
+function migraEco(c){ var E=ecoNovo(c), n=0; Object.keys(c.eco.lig).forEach(function(k){ var p=posLivre(n++); E.nos.push({nome:k,tipo:c.eco.lig[k],dir:'nenhuma',x:p.x,y:p.y}); }); E.d=c.eco.d; c.eco=E; return E; }
+function abreEco(){
+  var c=ATUAL; if(c.eco&&c.eco.lig) migraEco(c);
+  ED=c.eco?ecoCopia(c.eco):ecoNovo(c); ESEL=null;
+  var sel=document.getElementById('eAddSel'); sel.innerHTML='<option value="">Add from the list…</option>'+SISTEMAS.map(function(x){return '<option>'+esc(x)+'</option>';}).join('');
+  document.getElementById('eAddTxt').value=''; desenhaEditor(); dE.showModal();
+}
+function desenhaEditor(){
+  document.getElementById('eSvg').innerHTML=svgEcoDados(ED,ATUAL.nome,true);
+  var lado=document.getElementById('eLado');
+  if(ESEL===null||!ED.nos[ESEL]){ lado.innerHTML='<p class="quem">Tap a circle to edit its bond. Drag to move it. The patient stays at the centre, but can be moved too.</p>'; return; }
+  var n=ED.nos[ESEL];
+  lado.innerHTML='<label for="eNome">Name</label><input id="eNome" value="'+esc(n.nome)+'">'+
+    '<label for="eTipo">Bond</label><select id="eTipo">'+Object.keys(TIPOS).map(function(k){return '<option value="'+k+'"'+(n.tipo===k?' selected':'')+'>'+TIPOS[k]+'</option>';}).join('')+'</select>'+
+    '<label for="eDir">Direction</label><select id="eDir">'+Object.keys(DIRS).map(function(k){return '<option value="'+k+'"'+(n.dir===k?' selected':'')+'>'+DIRS[k]+'</option>';}).join('')+'</select>'+
+    '<div class="acoes" style="margin-top:12px"><button type="button" class="bt" id="eDel">Remove</button></div>';
+  document.getElementById('eNome').addEventListener('input',function(){ n.nome=this.value||'—'; document.getElementById('eSvg').innerHTML=svgEcoDados(ED,ATUAL.nome,true); });
+  document.getElementById('eTipo').addEventListener('change',function(){ n.tipo=this.value; desenhaEditor(); });
+  document.getElementById('eDir').addEventListener('change',function(){ n.dir=this.value; desenhaEditor(); });
+  document.getElementById('eDel').addEventListener('click',function(){ ED.nos.splice(ESEL,1); ESEL=null; desenhaEditor(); });
+}
+document.getElementById('eAdd').addEventListener('click',function(){
+  var nome=document.getElementById('eAddTxt').value.trim()||document.getElementById('eAddSel').value; if(!nome) return;
+  var p=posLivre(ED.nos.length); ED.nos.push({nome:nome,tipo:'forte',dir:'nenhuma',x:p.x,y:p.y}); ESEL=ED.nos.length-1;
+  document.getElementById('eAddTxt').value=''; document.getElementById('eAddSel').value=''; desenhaEditor();
+});
+(function arrasto(){
+  var svg=document.getElementById('eSvg'), alvo=null, moveu=false, ox=0, oy=0;
+  function pt(ev){ var r=svg.getBoundingClientRect(); return {x:(ev.clientX-r.left)/r.width*EW, y:(ev.clientY-r.top)/r.height*EH}; }
+  svg.addEventListener('pointerdown',function(ev){
+    var g=ev.target.closest('g.no'); if(!g) return; ev.preventDefault();
+    alvo=g.dataset.i==='c'?ED.centro:ED.nos[+g.dataset.i]; alvo._i=g.dataset.i; var p=pt(ev); ox=p.x-alvo.x; oy=p.y-alvo.y; moveu=false;
+    svg.setPointerCapture(ev.pointerId);
+  });
+  svg.addEventListener('pointermove',function(ev){
+    if(!alvo) return; var p=pt(ev);
+    alvo.x=Math.round(Math.max(66,Math.min(EW-66,p.x-ox))); alvo.y=Math.round(Math.max(30,Math.min(EH-30,p.y-oy))); moveu=true;
+    svg.innerHTML=svgEcoDados(ED,ATUAL.nome,true);
+  });
+  svg.addEventListener('pointerup',function(){
+    if(!alvo) return; var i=alvo._i; delete alvo._i; alvo=null;
+    if(i!=='c'){ ESEL=+i; } desenhaEditor();
+  });
+})();
+document.getElementById('ePng').addEventListener('click',function(){
+  var xml='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+EW+' '+EH+'" width="'+EW*2+'" height="'+EH*2+'"><rect width="100%" height="100%" fill="#faf8f3"/>'+svgEcoDados(ED,ATUAL.nome,false)+'</svg>';
+  var img=new Image(); img.onload=function(){ var cv=document.createElement('canvas'); cv.width=EW*2; cv.height=EH*2; var g=cv.getContext('2d'); g.drawImage(img,0,0,cv.width,cv.height);
+    var a=document.createElement('a'); a.download='ecomap_'+ATUAL.cod+'.png'; a.href=cv.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove(); };
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);
+});
+document.getElementById('eFecha').addEventListener('click',function(){ dE.close(); });
+document.getElementById('eSalva').addEventListener('click',function(){
+  var c=ATUAL, novo=!c.eco; c.eco=ecoCopia(ED); c.eco.d=new Date();
+  var fortes=ED.nos.filter(function(n){return n.tipo==='forte';}).map(function(n){return n.nome;}), est=ED.nos.filter(function(n){return n.tipo==='estresse';}).map(function(n){return n.nome;});
+  h(c,'enf',(novo?'Ecomap built':'Ecomap updated')+(fortes.length?' · strong bonds: '+fortes.join(', '):'')+(est.length?' · stressful: '+est.join(', '):''));
+  dE.close(); desenha();
+});
+
+/* ---------- estatistica ---------- */
+function barras(titulo,sub,linhas,clique){
+  var max=Math.max.apply(null,linhas.map(function(l){return l.v;}).concat([1]));
+  var s='<div class="graf"><h3>'+esc(titulo)+'</h3><p class="s">'+esc(sub)+'</p>';
+  linhas.forEach(function(l,i){
+    var tag=clique?'button':'div';
+    s+='<'+tag+(clique?' type="button" data-i="'+i+'"':'')+' class="barra" title="'+esc(l.r+': '+l.t)+'"><span>'+esc(l.r)+'</span><span class="trilho"><span style="width:'+(l.v/max*100).toFixed(1)+'%"></span></span><span class="val">'+esc(l.t)+'</span></'+tag+'>';
+  });
+  return s+'</div>';
+}
+function desenhaEst(){
+  var el=document.getElementById('vEst');
+  var abertos=CASOS.filter(function(c){return c.etapa!=='fechado'&&c.etapa!=='encaminhado';});
+  var fechados=CASOS.length-abertos.length;
+  var esperaMed=CASOS.filter(function(c){return c.etapa==='medico';}).length;
+  var atras=abertos.filter(urgente).length;
+  var media=abertos.length?(abertos.reduce(function(s,c){return s+dias(c.desde);},0)/abertos.length):0;
+  var s='<div class="cartoes">'+
+    '<div class="cartao"><div class="v">'+abertos.length+'</div><div class="r">open cases</div></div>'+
+    '<div class="cartao"><div class="v">'+fechados+'</div><div class="r">cycles closed or referred</div></div>'+
+    '<div class="cartao"><div class="v">'+esperaMed+'</div><div class="r">waiting for the doctor</div></div>'+
+    '<div class="cartao"><div class="v">'+atras+'</div><div class="r">overdue in their stage</div></div>'+
+    '<div class="cartao"><div class="v">'+media.toFixed(1)+'</div><div class="r">days, on average, in the current stage (open cases)</div></div></div>';
+  var porEtapa=ETAPAS.map(function(e){ var n=CASOS.filter(function(c){return c.etapa===e.id;}).length; return {r:e.fila,v:n,t:String(n),id:e.id}; });
+  s+=barras('Cases by stage','Tap a bar to open that queue.',porEtapa,true);
+  var porMed=Object.keys(MEDICOS).map(function(k){ var n=abertos.filter(function(c){return c.medico===k;}).length; return {r:MEDICOS[k],v:n,t:String(n)}; });
+  porMed.push({r:'Not yet assigned',v:abertos.filter(function(c){return !c.medico;}).length,t:String(abertos.filter(function(c){return !c.medico;}).length)});
+  s+=barras('Open cases by responsible doctor','Each case stays linked to one doctor across all stages.',porMed,false);
+  var tempo=ETAPAS.filter(function(e){return e.id!=='fechado'&&e.id!=='encaminhado';}).map(function(e){
+    var L=CASOS.filter(function(c){return c.etapa===e.id;}); var m=L.length?L.reduce(function(s,c){return s+dias(c.desde);},0)/L.length:0;
+    return {r:e.fila,v:m,t:L.length?m.toFixed(1)+' d':'–'};
+  });
+  s+=barras('Average days in the current stage','Invented cases; in real use, these numbers show where the queue is stuck.',tempo,false);
+  el.innerHTML=s;
+  [].forEach.call(el.querySelectorAll('button.barra'),function(b){ b.addEventListener('click',function(){ FILA=porEtapa[+b.dataset.i].id; ATUAL=null; trocaAba('casos'); }); });
+}
+
+/* ---------- inicio ---------- */
+var DESC={conferir:'New cases to check: registration, consent, destination.',medico:'Waiting for the doctor’s assessment.',dermato:'The doctor asked for a dermoscopy at the post.',exames:'Waiting for exam results.',preparo:'Consent, anticoagulants and pre-biopsy exams.',mutirao:'Scheduled for the biopsy session.',laudo_esp:'Biopsy done; waiting for the pathology report.',laudo_ok:'Report arrived; send it to the responsible doctor.',retorno:'New photo of the same lesion scheduled.',fechado:'Cycle closed.',encaminhado:'Referred to another level of care.'};
+function desenhaInicio(){
+  var d=new Date(), hh=d.getHours();
+  document.getElementById('iSaud').textContent=(hh<12?'Good morning':(hh<18?'Good afternoon':'Good evening'))+', Nurse Rita';
+  document.getElementById('iHoje').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  var abertos=CASOS.filter(function(c){return c.etapa!=='fechado'&&c.etapa!=='encaminhado';});
+  var minha=CASOS.filter(function(c){return ['conferir','dermato','exames','preparo','mutirao','laudo_esp','laudo_ok','retorno'].indexOf(c.etapa)>=0;}).length;
+  document.getElementById('iNums').innerHTML='<div><b>'+abertos.length+'</b><span>open cases</span></div><div><b>'+minha+'</b><span>with the nursing team</span></div><div><b>'+CASOS.filter(function(c){return c.etapa==='medico';}).length+'</b><span>with the doctors</span></div>';
+  var atr=abertos.filter(urgente);
+  document.getElementById('iAtras').innerHTML='<h3>Needs attention</h3>'+(atr.length?'<ul>'+atr.map(function(c){return '<li><b>'+esc(c.nome)+'</b> · '+esc(ET[c.etapa].nome)+' · '+dias(c.desde)+' days</li>';}).join('')+'</ul>':'<p class="quem">Nothing overdue.</p>');
+  var g=document.getElementById('iGrade'); g.innerHTML='';
+  ORDEM_FILAS.filter(function(id){return id!=='todos';}).forEach(function(id){
+    var L=CASOS.filter(function(c){return c.etapa===id;}), n=L.length, at=L.filter(urgente).length;
+    var b=document.createElement('button'); b.type='button'; b.className='i-tg'+(n?'':' zero')+(at?' atr':'');
+    b.innerHTML='<b>'+n+'</b><span>'+esc(ET[id].fila)+'</span><small>'+esc(DESC[id])+(at?' · '+at+' overdue':'')+'</small>';
+    b.addEventListener('click',function(){ FILA=id; ATUAL=null; trocaAba('casos'); });
+    g.appendChild(b);
+  });
+}
+document.getElementById('iAbre').addEventListener('click',function(){ trocaAba('casos'); });
+
+/* 01/12/2026 (Fabio): updates tied to the patient. Clicking opens that patient's record, with what arrived on top. */
+var AV=[
+ {cod:'DOP-1022',de:'med',quem:'Dr. Ana Ribeiro',o:'“Ask her to stop aspirin 7 days before the biopsy, if her doctor agrees.”',q:'08:05',chat:'med'},
+ {cod:'DOP-1027',de:'lab',quem:'Laboratory',o:'Coagulation tests arrived: normal.',q:'07:40',exame:'Coagulation tests'},
+ {cod:'DOP-0998',de:'pac',quem:'Patient',o:'“I sent the new photo of the mole, as you asked.”',q:'yesterday',chat:'pac'},
+ {cod:'DOP-1008',de:'lab',quem:'Pathology',o:'Biopsy report arrived; it goes to the responsible doctor.',q:'yesterday'}
+];
+var TAGAV={med:'Doctor',pac:'Patient',lab:'Exam'};
+function casoCod(k){ for(var i=0;i<CASOS.length;i++) if(CASOS[i].cod===k) return CASOS[i]; }
+function desenhaAvisos(){
+  var el=document.getElementById('avisos'), n=AV.filter(function(a){return !a.lido;}).length, b=document.getElementById('nAv');
+  b.textContent=n||''; b.style.display=n?'':'none';
+  if(!n){ el.innerHTML='<p class="av-vazio">No new updates. Everything that arrives shows here, already tied to its patient.</p>'; return; }
+  el.innerHTML='';
+  AV.forEach(function(a){ if(a.lido) return; var c=casoCod(a.cod);
+    var x=document.createElement('button'); x.type='button'; x.className='av';
+    x.innerHTML='<span class="tag '+a.de+'">'+TAGAV[a.de]+'</span><span class="tx"><b>'+esc(c.nome)+'</b><p>'+esc(a.quem)+' · '+esc(a.o)+'</p></span><span class="q">'+a.q+'</span>';
+    x.addEventListener('click',function(){ abreAviso(a); }); el.appendChild(x); });
+}
+function abreAviso(a){
+  var c=casoCod(a.cod);
+  if(!a.feito){ a.feito=true;
+    if(a.chat==='med') c.chatMed.push({de:'ele',t:a.o.replace(/[“”]/g,'')});
+    if(a.chat==='pac') c.chatPac.push({de:'ele',t:a.o.replace(/[“”]/g,'')});
+    if(a.exame&&c.exames) c.exames.forEach(function(e){ if(e.nome===a.exame) e.ok=true; });
+    h(c,a.de==='lab'?'sis':a.de,a.quem+': '+a.o.replace(/[“”]/g,''));
+  }
+  a.lido=true; c._chega=a; FILA=c.etapa; ATUAL=c; trocaAba('casos'); desenhaAvisos();
+  window.scrollTo(0,0);
+}
+
+/* ---------- geral ---------- */
+function desenha(){ desenhaFilas(); desenhaLista(); desenhaFicha(); if(ABA==='est') desenhaEst(); if(ABA==='inicio'){ desenhaInicio(); desenhaAvisos(); } }
+function trocaAba(a){
+  ABA=a; document.getElementById('vCasos').hidden=a!=='casos'; document.getElementById('vEst').hidden=a!=='est'; document.getElementById('vInicio').hidden=a!=='inicio';
+  [].forEach.call(document.querySelectorAll('[data-aba]'),function(b){ b.setAttribute('aria-pressed',b.dataset.aba===a?'true':'false'); });
+  desenha();
+}
+[].forEach.call(document.querySelectorAll('[data-aba]'),function(b){ b.addEventListener('click',function(){ trocaAba(b.dataset.aba); }); });
+desenha();
+})();
+</script>
+<script data-goatcounter="https://deolhonapele.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
