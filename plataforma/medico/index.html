@@ -145,6 +145,17 @@ body{margin:0;background:var(--creme);color:var(--tinta);
 .tg .sub{position:absolute;top:15px;right:16px;font-size:11px;font-weight:800;letter-spacing:.4px;
   text-transform:uppercase;color:var(--azul);background:var(--azul-bg);padding:3px 9px;border-radius:20px}
 
+.tg .st{border-top:1px dashed var(--linha);padding-top:8px;margin-top:auto;font-size:12px;color:var(--tinta2);line-height:1.45;display:flex;flex-direction:column;gap:4px}
+.tg .st .ln{display:flex;align-items:center;gap:7px;font-weight:600;color:var(--tinta)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.dot.verd{background:#2E8B57}.dot.ama{background:#D4A017}.dot.ver{background:#C0392B}
+.resumo-geral{margin:-4px 0 14px;font-size:14px;color:var(--tinta2)}.resumo-geral b{color:var(--tinta)}.resumo-geral b.r{color:var(--vermelho)}
+.resumo-geral .leg{display:inline-flex;align-items:center;gap:6px;margin-left:8px;font-size:12px}.resumo-geral .leg .dot{margin-left:6px}
+.tg.pesc{background:linear-gradient(160deg,#5E6E66,#7D8A83);border-color:#5E6E66;color:#fff}
+.tg.pesc .n,.tg.pesc .t{color:#fff}.tg.pesc .d,.tg.pesc .st{color:rgba(255,255,255,.85)}.tg.pesc .st{border-color:rgba(255,255,255,.3)}.tg.pesc .st .ln{color:#fff}
+.tg.pesc .ic{background:rgba(255,255,255,.18)}.tg.pesc .ic svg{stroke:#fff}
+.tg.pesc.livre{background:linear-gradient(160deg,#1F6B4E,#2F8A64);border-color:#1F6B4E}
+.tg.pesc .sub{background:rgba(255,255,255,.2);color:#fff}
 /* ── porta de comunicação ── */
 .avisos{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
 .avi{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1px solid var(--linha,#E6E0D3);border-radius:14px;padding:12px 16px;cursor:pointer;font:inherit;color:inherit}
@@ -220,6 +231,117 @@ a.btn-pesca[aria-disabled="true"]{background:rgba(255,255,255,.28);color:rgba(25
     <button class="x" onclick="this.parentNode.remove()" title="close" aria-label="Close">×</button>
   </div>
 
+  <!-- TAGS -->
+  <div class="sec">My patients’ status</div>
+  <p class="resumo-geral"><b>48</b> open patients · <b class="r">5</b> need attention · the oldest has waited <b>10 days</b> · <span class="leg"><i class="dot verd"></i>on time <i class="dot ama"></i>near the limit <i class="dot ver"></i>past the limit</span></p>
+
+  <div class="grade">
+
+    <button class="tg pesc" id="tgPesca" onclick="tagPesca()">
+      <span class="sub" id="tgPescaSub">Locked</span>
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12c3-4 7-5 11-3l5-3-1 6 1 6-5-3c-4 2-8 1-11-3z"/><circle cx="8" cy="11" r=".9"/></svg></div>
+      <div class="n">23</div>
+      <div class="t">Fishing: next patient for report</div>
+      <div class="d" id="tgPescaD">Record the assessment of Aparecida R. to unlock it.</div>
+      <div class="st"><div>Blind: by priority and waiting time</div><div class="ln"><i class="dot ama"></i>Oldest lesion in the queue waiting 3 days</div></div>
+    </button>
+
+    <button class="tg alerta" onclick="painel('Sent to the nursing team','You asked for something and the answer has not come back yet. What goes past the deadline moves up.')">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="n">6</div>
+      <div class="t">Sent to the nursing team</div>
+      <div class="d">Waiting for a photo, an exam or information you asked for.</div>
+    
+      <div class="st"><div>2 second photo · 1 second dermoscopy · 3 complementary exams</div><div class="ln"><i class="dot ver"></i>Exams for José F. asked 9 days ago</div></div>
+    </button>
+
+    <button class="tg pronto" onclick="painel('Returned by the nursing team','What you asked for has arrived. The ball is with you.')">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></div>
+      <div class="n">3</div>
+      <div class="t">Returned by the nursing team</div>
+      <div class="d">The answer arrived and waits for your reading.</div>
+    
+      <div class="st"><div>Decide: release, advise, biopsy, or ask again</div><div class="ln"><i class="dot ama"></i>Photo of Maria S. received 4 days ago</div></div>
+    </button>
+
+    <button class="tg" onclick="painel('Received my advice','You gave advice and are waiting for a new answer from the patient or the team.')">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="3.2"/></svg></div>
+      <div class="n">9</div>
+      <div class="t">Received my advice</div>
+      <div class="d">Advised by you; some are waiting for a new answer.</div>
+    
+      <div class="st"><div>Waiting for the patient or the team to answer</div><div class="ln"><i class="dot verd"></i>Oldest answer awaited 2 days</div></div>
+    </button>
+
+    <button class="tg azul" onclick="painel('Selection for biopsy','Sub-platform: biopsy days, signed consent, pending exams, allergies, risk and history.')">
+      <span class="sub">Sub-platform</span>
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M14 3l7 7-9 9H5v-7l9-9z"/><path d="M12 5l7 7"/></svg></div>
+      <div class="n">11</div>
+      <div class="t">Selection for biopsy</div>
+      <div class="d">Schedule, consent, exams, allergies and risk, all in one place.</div>
+    
+      <div class="st"><div>Thu 10 Dec: 6 of 8 places · Tue 15 Dec: 3 of 8</div><div class="ln"><i class="dot verd"></i>The session doctor may be another one</div></div>
+    </button>
+
+    <button class="tg pronto" onclick="painelPrazo('Biopsy results','The pathology report is back. The 60-day clock started when the report was signed.')">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M7 3h10v18H7z"/><path d="M10 8h4M10 12h4M10 16h2"/></svg></div>
+      <span class="alr">1 due in 11 days</span>
+      <div class="n">2</div>
+      <div class="t">Biopsy results</div>
+      <div class="d">The report arrived; decide the destination. The legal deadline is already running.</div>
+    
+      <div class="st"><div>1 to verify · 1 already sent to the nursing team</div><div class="ln"><i class="dot ver"></i>60-day clock: 11 days left for Sebastião N.</div></div>
+    </button>
+
+    <button class="tg" onclick="painel('In-person assessment or minor procedure','List for the day of the biopsy session: who confirmed, who still has to confirm.')">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2.4"/></svg></div>
+      <div class="n">8</div>
+      <div class="t">In-person assessment or minor procedure</div>
+      <div class="d">For the biopsy-session window. Confirmed and pending.</div>
+    
+      <div class="st"><div>5 confirmed · 3 still to confirm</div><div class="ln"><i class="dot ama"></i>Oldest pending confirmation: 6 days</div></div>
+    </button>
+
+    <button class="tg azul" onclick="painel('Watch over time: new photo scheduled','Few, on purpose: only those who really need a new photo over time.')">
+      <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 8v4.4l2.8 1.6"/></svg></div>
+      <div class="n">4</div>
+      <div class="t">Watch over time: new photo scheduled</div>
+      <div class="d">You asked to see it again over time. The system calls the patient.</div>
+    
+      <div class="st"><div>The system calls the patient on the date</div><div class="ln"><i class="dot verd"></i>Next photo due in 12 days</div></div>
+    </button>
+
+    <button class="tg alerta" onclick="painelPrazo('Referred to oncology','Referring is not closing: the patient stays here until the other service confirms it received them.')">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 12h6l2-4 3 8 2-4h3"/></svg></div>
+      <span class="alr">1 due in 11 days</span>
+      <div class="n">3</div>
+      <div class="t">Referred to oncology</div>
+      <div class="d">Beyond what we treat here. Leaves the list only when the other service confirms.</div>
+    
+      <div class="st"><div>1 not yet confirmed by the other service</div><div class="ln"><i class="dot ver"></i>11 days left on the legal clock</div></div>
+    </button>
+
+    <button class="tg alerta" onclick="painel('No answer from the patient','Did not send the photo or missed the exam or the session. The nursing team does the active search; the case does not disappear.')">
+      <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.5v5M12 16v.5"/></svg></div>
+      <div class="n">2</div>
+      <div class="t">No answer from the patient</div>
+      <div class="d">Missed the session or did not send what was asked. The nursing team is calling.</div>
+      <div class="st"><div>1 missed the biopsy session · 1 did not send the photo</div><div class="ln"><i class="dot ver"></i>Oldest without answer: 10 days</div></div>
+    </button>
+
+    <button class="tg zero" onclick="painel('Closed','History. The full trail stays in the record of each lesion.')">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <div class="n">37</div>
+      <div class="t">Closed</div>
+      <div class="d">Closed by you, with the trail kept.</div>
+    
+      <div class="st"><div>4 closed this week</div></div>
+    </button>
+
+  </div>
+
+  <div id="painel"></div>
+
   <!-- LOCK + FISHING -->
   <div class="hero">
 
@@ -267,80 +389,6 @@ a.btn-pesca[aria-disabled="true"]{background:rgba(255,255,255,.28);color:rgba(25
   <div class="sec">Updates on my patients <span class="nav-n" id="nAv"></span></div>
   <div class="avisos" id="avisos"></div>
 
-  <!-- TAGS -->
-  <div class="sec">My patients</div>
-
-  <div class="grade">
-
-    <button class="tg alerta" onclick="painel('Sent to the nursing team','You asked for something and the answer has not come back yet. What goes past the deadline moves up.')">
-      <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-      <div class="n">6</div>
-      <div class="t">Sent to the nursing team</div>
-      <div class="d">Waiting for a photo, an exam or information you asked for.</div>
-    </button>
-
-    <button class="tg pronto" onclick="painel('Returned by the nursing team','What you asked for has arrived. The ball is with you.')">
-      <div class="ic"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></div>
-      <div class="n">3</div>
-      <div class="t">Returned by the nursing team</div>
-      <div class="d">The answer arrived and waits for your reading.</div>
-    </button>
-
-    <button class="tg" onclick="painel('Received my advice','You gave advice and are waiting for a new answer from the patient or the team.')">
-      <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="3.2"/></svg></div>
-      <div class="n">9</div>
-      <div class="t">Received my advice</div>
-      <div class="d">Advised by you; some are waiting for a new answer.</div>
-    </button>
-
-    <button class="tg azul" onclick="painel('Selection for biopsy','Sub-platform: biopsy days, signed consent, pending exams, allergies, risk and history.')">
-      <span class="sub">Sub-platform</span>
-      <div class="ic"><svg viewBox="0 0 24 24"><path d="M14 3l7 7-9 9H5v-7l9-9z"/><path d="M12 5l7 7"/></svg></div>
-      <div class="n">11</div>
-      <div class="t">Selection for biopsy</div>
-      <div class="d">Schedule, consent, exams, allergies and risk, all in one place.</div>
-    </button>
-
-    <button class="tg pronto" onclick="painelPrazo('Biopsy results','The pathology report is back. The 60-day clock started when the report was signed.')">
-      <div class="ic"><svg viewBox="0 0 24 24"><path d="M7 3h10v18H7z"/><path d="M10 8h4M10 12h4M10 16h2"/></svg></div>
-      <span class="alr">1 due in 11 days</span>
-      <div class="n">2</div>
-      <div class="t">Biopsy results</div>
-      <div class="d">The report arrived; decide the destination. The legal deadline is already running.</div>
-    </button>
-
-    <button class="tg" onclick="painel('In-person assessment or minor procedure','List for the day of the biopsy session: who confirmed, who still has to confirm.')">
-      <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2.4"/></svg></div>
-      <div class="n">8</div>
-      <div class="t">In-person assessment or minor procedure</div>
-      <div class="d">For the biopsy-session window. Confirmed and pending.</div>
-    </button>
-
-    <button class="tg azul" onclick="painel('Watch over time: new photo scheduled','Few, on purpose: only those who really need a new photo over time.')">
-      <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 8v4.4l2.8 1.6"/></svg></div>
-      <div class="n">4</div>
-      <div class="t">Watch over time: new photo scheduled</div>
-      <div class="d">You asked to see it again over time. The system calls the patient.</div>
-    </button>
-
-    <button class="tg alerta" onclick="painelPrazo('Referred to oncology','Referring is not closing: the patient stays here until the other service confirms it received them.')">
-      <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 12h6l2-4 3 8 2-4h3"/></svg></div>
-      <span class="alr">1 due in 11 days</span>
-      <div class="n">3</div>
-      <div class="t">Referred to oncology</div>
-      <div class="d">Beyond what we treat here. Leaves the list only when the other service confirms.</div>
-    </button>
-
-    <button class="tg zero" onclick="painel('Closed','History. The full trail stays in the record of each lesion.')">
-      <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-      <div class="n">37</div>
-      <div class="t">Closed</div>
-      <div class="d">Closed by you, with the trail kept.</div>
-    </button>
-
-  </div>
-
-  <div id="painel"></div>
 
   <div class="rodape">
     <b>Demonstration: the layout only.</b> No number here is real and no button calculates anything;
@@ -356,6 +404,11 @@ var F={feito:false};
 (function(){ var d=new Date(); document.getElementById('hoje').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   var h=d.getHours(); document.getElementById('saud').textContent=(h<12?'Good morning':(h<18?'Good afternoon':'Good evening'))+', Dr. Marina'; })();
 /* 30/08 (Fabio): a single lock — what unlocks is the MEDICAL ACT (report + destination). Outlining is optional. */
+function tagPesca(){
+  if(F.feito){ window.open(document.getElementById('btnpesca').href,'_blank','noopener'); return; }
+  var g=document.getElementById('gate'); g.scrollIntoView({behavior:'smooth',block:'center'});
+  var p=document.getElementById('pend'); p.style.outline='3px solid #C08A2E'; setTimeout(function(){ p.style.outline=''; },1200);
+}
 function marcar(){ F.feito=!F.feito; pinta(); }
 document.getElementById('p2').addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); marcar(); } });
 function pinta(){
@@ -369,6 +422,9 @@ function pinta(){
     ? 'The next lesion in the queue opens the full patient area. What you decide sends the patient to one of the tags below.'
     : 'Record the assessment of the patient who is already yours to unlock the next fishing.';
   var b=document.getElementById('btnpesca'); b.setAttribute('aria-disabled',livre?'false':'true');
+  document.getElementById('tgPesca').className='tg pesc'+(livre?' livre':'');
+  document.getElementById('tgPescaSub').textContent=livre?'Open':'Locked';
+  document.getElementById('tgPescaD').textContent=livre?'Open: the next lesion is waiting for you.':'Record the assessment of Aparecida R. to unlock it.';
   var n=livre?5:4; document.getElementById('nHoje').textContent=n; document.getElementById('nHoje2').textContent=n;
 }
 document.getElementById('btnpesca').addEventListener('click',function(e){ if(this.getAttribute('aria-disabled')==='true'){ e.preventDefault(); var p=document.getElementById('pend'); p.style.outline='3px solid #C08A2E'; setTimeout(function(){ p.style.outline=''; },900); } });
@@ -424,12 +480,21 @@ function painelPrazo(t,d){
   rola();
 }
 function prazo(a,b,n,u,cor){ return '<div class="lin"><div><div class="a">'+a+'</div><div class="b">'+b+'</div></div><div class="cont '+cor+'"><b>'+n+'</b><span>'+u+'</span></div></div>'; }
+var LISTA={
+ 'Sent to the nursing team':[['José F.','Complementary exams · blood count, coagulation',9,'ver'],['Helena F.','Second dermoscopy at the post',5,'ama'],['Rita S.','Second photo with the ball',2,'verd']],
+ 'Returned by the nursing team':[['Maria S.','New photo of the lower lip arrived',4,'ama'],['Antônio R.','Exams arrived, normal',1,'verd'],['Lúcia B.','Consent signed',0,'verd']],
+ 'Received my advice':[['Clara V.','Advised a new photo in 3 months',2,'verd'],['Teresa G.','Reassured, waiting for confirmation',1,'verd']],
+ 'Selection for biopsy':[['Sônia T.','Thu 10 Dec · Dr. Paulo Matos does the biopsy',6,'verd'],['Lúcia B.','Thu 10 Dec · stop aspirin 7 days before',4,'verd'],['Pedro L.','Tue 15 Dec · allergy to check',2,'verd']],
+ 'In-person assessment or minor procedure':[['Raul D.','Not yet confirmed',6,'ama'],['Bruno K.','Confirmed for Thu 10 Dec',3,'verd']],
+ 'Watch over time: new photo scheduled':[['Clara V.','New photo due in 12 days',0,'verd'],['Maria S.','New photo due in 40 days',0,'verd']],
+ 'No answer from the patient':[['Jorge N.','Missed the biopsy session · nursing called twice',10,'ver'],['Ana C.','Did not send the second photo',7,'ama']],
+ 'Closed':[['Teresa G.','Closed by you · reassured',8,'verd'],['Bruno K.','Closed at the post by protocol',12,'verd']]
+};
 function painel(t,d){
+  var L=(LISTA[t]||[]).slice().sort(function(a,b){return b[2]-a[2];});
   document.getElementById('painel').innerHTML=
-   '<div class="painel"><h3>'+t+'</h3><div class="ph">'+d+'</div>'+
-   linha('Aparecida R.','Lump · right collarbone','today · 07:41')+
-   linha('José F.','Spot · left forearm','yesterday · 16:02')+
-   linha('Maria S.','Lower lip','27 Nov · 09:15')+
+   '<div class="painel"><h3>'+t+'</h3><div class="ph">'+d+' Oldest first.</div>'+
+   L.map(function(r){ return '<div class="lin"><div><div class="a">'+r[0]+'</div><div class="b">'+r[1]+'</div></div><div class="q" style="display:flex;align-items:center;gap:7px"><i class="dot '+r[3]+'"></i>'+(r[2]?r[2]+' days':'today')+'</div></div>'; }).join('')+
    '<div style="margin-top:14px"><button class="fechar" onclick="fecha()">close</button></div></div>';
   rola();
 }
