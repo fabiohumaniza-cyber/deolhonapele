@@ -141,6 +141,11 @@ dialog.fic::backdrop{background:rgba(15,25,30,.5)}
 .ck li.ama{background:#FDF6E3;color:#7A5A10}.ck li.ama .mk{background:#D4A017}
 .ck li.ver{background:#FCEDEC;color:#8E2A2F}.ck li.ver .mk{background:#C0392B}
 .ck li small{margin-left:auto;font-size:12px}
+.resp-app{max-height:260px;overflow:auto;border:1px solid var(--linha);border-radius:12px;padding:4px 10px 8px;background:#FBFAF6}
+.resp-app .tab{width:100%;border-collapse:collapse;font-size:13px}
+.resp-app .tab th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--tinta3);padding:10px 4px 4px;position:sticky;top:0;background:#FBFAF6}
+.resp-app .tab td{padding:5px 4px;border-bottom:1px solid var(--linha);vertical-align:top}
+.resp-app .tab td:first-child{color:var(--tinta2);width:52%}
 .nota{font-size:12px;color:var(--tinta3);margin:6px 0 0}
 .mant{border:1px solid var(--linha);border-radius:10px;padding:9px 12px;margin-bottom:6px;font-size:13.5px}
 .mant.nova{border-color:#E6C77F;background:#FFF8EC}
@@ -393,7 +398,7 @@ function abre(id,foco){ ATUAL=P.filter(function(p){return p.id===id;})[0]; PEDID
 function ficha(){
   var p=ATUAL; if(!p) return;
   document.getElementById('ficT').textContent=p.n; document.getElementById('ficLes').href='../ferramenta/?caso='+p.id; document.getElementById('ficS').textContent=p.i+' years · '+p.l+' · '+p.mun+' · now in '+nomeCat(p.cat);
-  var c='<div class="h3">The cycle of this patient</div><ul class="ck">'+p.ck.map(function(x){ return '<li class="'+(x.e==='pend'?'':x.e)+'"><span class="mk">'+(x.e==='ok'?'✓':(x.e==='pend'?'':'!'))+'</span>'+esc(x.t)+'<small>'+esc(x.q)+'</small></li>'; }).join('')+'</ul><p class="nota">Example steps. Each service writes its own cycle.</p>';
+  var c='<div class="h3">Answers from the app</div><div class="resp-app">'+respostasHtml(p)+'</div>'+'<div class="h3">The cycle of this patient</div><ul class="ck">'+p.ck.map(function(x){ return '<li class="'+(x.e==='pend'?'':x.e)+'"><span class="mk">'+(x.e==='ok'?'✓':(x.e==='pend'?'':'!'))+'</span>'+esc(x.t)+'<small>'+esc(x.q)+'</small></li>'; }).join('')+'</ul><p class="nota">Example steps. Each service writes its own cycle.</p>';
   var ms=p.m||[];
   c+='<div class="h3" id="msgsP">Messages about this patient</div>';
   if(!ms.length) c+='<p class="vazio">No messages yet.</p>';
