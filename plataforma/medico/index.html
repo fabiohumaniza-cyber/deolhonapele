@@ -141,6 +141,12 @@ dialog.fic::backdrop{background:rgba(15,25,30,.5)}
 .ck li.ama{background:#FDF6E3;color:#7A5A10}.ck li.ama .mk{background:#D4A017}
 .ck li.ver{background:#FCEDEC;color:#8E2A2F}.ck li.ver .mk{background:#C0392B}
 .ck li small{margin-left:auto;font-size:12px}
+.pdf-it{display:grid;grid-template-columns:1fr 1fr;gap:12px;border:1px solid var(--linha);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fff}
+@media (max-width:700px){.pdf-it{grid-template-columns:1fr}}
+.pdf-l{display:flex;gap:10px;align-items:flex-start;font-size:13.5px}
+.pdf-ic{flex:0 0 auto;background:#B23A3F;color:#fff;font-weight:800;font-size:11px;border-radius:6px;padding:8px 6px}
+.pdf-o{background:#EEF3FB;border-radius:9px;padding:7px 10px;font-size:13px;margin-bottom:6px}
+.lk{border:0;background:none;color:var(--verde);font-weight:700;cursor:pointer;padding:0}
 .resp-app{max-height:260px;overflow:auto;border:1px solid var(--linha);border-radius:12px;padding:4px 10px 8px;background:#FBFAF6}
 .resp-app .tab{width:100%;border-collapse:collapse;font-size:13px}
 .resp-app .tab th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--tinta3);padding:10px 4px 4px;position:sticky;top:0;background:#FBFAF6}
@@ -398,7 +404,7 @@ function abre(id,foco){ ATUAL=P.filter(function(p){return p.id===id;})[0]; PEDID
 function ficha(){
   var p=ATUAL; if(!p) return;
   document.getElementById('ficT').textContent=p.n; document.getElementById('ficLes').href='../ferramenta/?caso='+p.id; document.getElementById('ficS').textContent=p.i+' years · '+p.l+' · '+p.mun+' · now in '+nomeCat(p.cat);
-  var c='<div class="h3">Answers from the app</div><div class="resp-app">'+respostasHtml(p)+'</div>'+'<div class="h3">The cycle of this patient</div><ul class="ck">'+p.ck.map(function(x){ return '<li class="'+(x.e==='pend'?'':x.e)+'"><span class="mk">'+(x.e==='ok'?'✓':(x.e==='pend'?'':'!'))+'</span>'+esc(x.t)+'<small>'+esc(x.q)+'</small></li>'; }).join('')+'</ul><p class="nota">Example steps. Each service writes its own cycle.</p>';
+  var c='<div class="h3">Answers from the app</div><div class="resp-app">'+respostasHtml(p)+'</div>'+'<div class="h3">Exam results</div>'+pdfsHtml(p,'med')+'<div class="h3">The cycle of this patient</div><ul class="ck">'+p.ck.map(function(x){ return '<li class="'+(x.e==='pend'?'':x.e)+'"><span class="mk">'+(x.e==='ok'?'✓':(x.e==='pend'?'':'!'))+'</span>'+esc(x.t)+'<small>'+esc(x.q)+'</small></li>'; }).join('')+'</ul><p class="nota">Example steps. Each service writes its own cycle.</p>';
   var ms=p.m||[];
   c+='<div class="h3" id="msgsP">Messages about this patient</div>';
   if(!ms.length) c+='<p class="vazio">No messages yet.</p>';
@@ -414,6 +420,8 @@ function mHtml(m,i,nova){
   return '<div class="mant'+(nova&&aMim(m)?' nova':'')+'"><div class="q"><span class="de '+m.de+'" style="padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:800;text-transform:uppercase">'+({enf:'Nursing',med:'Doctor',pac:'Patient',lab:'Exam'}[m.de])+'</span>'+esc(m.quem)+' · '+esc(m.dt)+'<span class="est">'+est+'</span></div>'+esc(m.t)+
    (aMim(m)?'<div class="resp"><input id="r'+i+'" placeholder="Reply"><button class="bt" onclick="responde('+i+')">Reply</button><button class="bt claro" onclick="resolve('+i+')">Resolved, close</button></div>':'')+'</div>';
 }
+function pdfAbre(i){ pdfAbreSrc(ATUAL.pdfs[i]); }
+function pdfObs(i){ var t=v('po'+i); if(!t){ toast('Write the observation.'); return; } var p=ATUAL, f=p.pdfs[i]; f.obs=f.obs||[]; f.obs.push({quem:'Dr. Marina Alves',t:t,data:hoje()}); p.h.push(hoje()+' · Observation on '+f.nome+': '+t); p.ck.forEach(function(x){ if((/exam/i.test(x.t)||/reported/i.test(x.t))&&x.e!=='ok'){ x.e='ok'; x.q='checked '+hoje(); } }); if(p.s==='ver'||p.s==='ama'){ if(!p.prazo) p.s='verd'; } p.m.forEach(function(m){ if(aMim(m)&&m.de==='lab') m.est='resp'; }); salva(); ficha(); tudo(); toast('Observation saved. The nursing team sees it in the record.'); }
 function responde(i){ var t=v('r'+i); if(!t){ toast('Write the reply.'); return; } var p=ATUAL; p.m[i].est='resp'; var pa=p.m[i].de==='pac'?'pac':'enf'; p.m.unshift(M('med','Dr. Marina Alves (you)',t,hoje(),pa==='enf'?'aguarda':'resp',pa)); p.h.push(hoje()+' · You replied to '+p.m[i+1].quem); salva(); ficha(); tudo(); toast('Reply sent.'); }
 function resolve(i){ var p=ATUAL; p.m[i].est='resolvida'; p.h.push(hoje()+' · Message from '+p.m[i].quem+' closed as resolved'); salva(); ficha(); tudo(); toast('Closed as resolved.'); }
 document.getElementById('busca').addEventListener('change',function(){ var q=this.value.trim().toLowerCase(), p=P.filter(function(x){return x.n.toLowerCase()===q;})[0]; if(p){ abre(p.id); this.value=''; } });

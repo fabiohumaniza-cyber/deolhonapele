@@ -55,7 +55,7 @@ var SESSOES=[{dia:'Thu 10 Dec',med:'Dr. Paulo Matos',vagas:8},{dia:'Tue 15 Dec',
   if(p.id===9) p.sessao='Thu 10 Dec';
  }); })();
 var CHAVE_REDE='dop_rede_demo_v1';
-function redeCarrega(){ try{ var r=JSON.parse(localStorage.getItem(CHAVE_REDE)||'null'); if(r&&r.P) return r; }catch(e){} return {P:JSON.parse(JSON.stringify(BASE)),F:{feito:false},MED:JSON.parse(JSON.stringify(MEDICOS)),SES:JSON.parse(JSON.stringify(SESSOES))}; }
+function redeCarrega(){ try{ var r=JSON.parse(localStorage.getItem(CHAVE_REDE)||'null'); if(r&&r.P){ r.P.forEach(function(p){ if(!p.pdfs){ var b=BASE.filter(function(x){return x.id===p.id;})[0]; if(b&&b.pdfs) p.pdfs=JSON.parse(JSON.stringify(b.pdfs)); } }); return r; } }catch(e){} return {P:JSON.parse(JSON.stringify(BASE)),F:{feito:false},MED:JSON.parse(JSON.stringify(MEDICOS)),SES:JSON.parse(JSON.stringify(SESSOES))}; }
 function redeSalva(R){ try{ localStorage.setItem(CHAVE_REDE,JSON.stringify(R)); }catch(e){} }
 
 /* 01/12/2026 (Fabio): what the patient answered in the phone app, for the doctor and the nursing team to check (invented, derived from the case). */
@@ -77,3 +77,22 @@ function respostasHtml(p){
    '<tr><th colspan="2">Alerts</th></tr>'+al.map(function(a){return '<tr><td colspan="2">⚠ '+a+'</td></tr>';}).join('')+
    '</table><p class="nota">Invented answers. The scores are the author’s counts from published instruments, not validated.</p>';
 }
+
+/* 01/12/2026 (Fabio): exam results as PDFs. The nursing team attaches them in the patient's record; the doctor opens each one and writes an observation beside it. */
+(function(){ function ach(id){ return BASE.filter(function(p){return p.id===id;})[0]; }
+ ach(1).pdfs=[{nome:'Complete blood count',tipo:'Laboratory exam',data:'22 Nov',por:'Nursing · Example health post',src:'../exemplos/blood_count_example.pdf',obs:[]},{nome:'Coagulation tests',tipo:'Laboratory exam',data:'22 Nov',por:'Nursing · Example health post',src:'../exemplos/coagulation_example.pdf',obs:[]}];
+ ach(2).pdfs=[{nome:'Coagulation tests',tipo:'Laboratory exam',data:'28 Nov',por:'Nursing · Second health post',src:'../exemplos/coagulation_example.pdf',obs:[]}];
+ ach(14).pdfs=[{nome:'Pathology report · skin biopsy',tipo:'Biopsy report',data:'30 Nov',por:'Nursing · Example health post',src:'../exemplos/biopsy_report_example.pdf',obs:[]}];
+})();
+function pdfsHtml(p,papel){
+  var L=p.pdfs||[];
+  if(!L.length) return '<p class="vazio">No exam results attached yet.'+(papel==='enf'?'':' The nursing team attaches the PDFs in the patient’s record.')+'</p>';
+  return L.map(function(f,i){
+    return '<div class="pdf-it"><div class="pdf-l"><span class="pdf-ic">PDF</span><div><b>'+esc(f.nome)+'</b><br><span class="it">'+esc(f.tipo)+' · '+esc(f.data)+' · attached by '+esc(f.por)+'</span><br><button class="lk" onclick="pdfAbre('+i+')">Open the PDF</button></div></div>'+
+     '<div class="pdf-r">'+(f.obs||[]).map(function(o){ return '<div class="pdf-o"><b>'+esc(o.quem)+'</b> · '+esc(o.data)+'<br>'+esc(o.t)+'</div>'; }).join('')+
+     (papel==='med'?'<div class="resp"><input id="po'+i+'" placeholder="Your observation on this exam"><button class="bt" onclick="pdfObs('+i+')">Save</button></div>':((f.obs||[]).length?'':'<p class="nota">The doctor’s observation appears here.</p>'))+'</div></div>';
+  }).join('');
+}
+function pdfAbreSrc(f){ if(!f.src){ alert('Demonstration: only the file name was kept.'); return; }
+  if(f.src.indexOf('data:')===0){ try{ var b=atob(f.src.split(',')[1]), u=new Uint8Array(b.length); for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i); window.open(URL.createObjectURL(new Blob([u],{type:'application/pdf'})),'_blank'); }catch(e){} }
+  else window.open(f.src,'_blank','noopener'); }
