@@ -39,10 +39,10 @@ BASE.push(
  ach(18).m.unshift(M('med','Dr. Marina Alves','Any news from oncology about Terezinha? The legal clock is running.','29 Nov','aguarda','enf'));
 })();
 var MEDICOS=[
- {n:'Dr. Marina Alves',esp:'Dermatology',mun:'Example, Second, Third',bio:'Tue',ativo:true,tel:'(00) 0000-0001'},
- {n:'Dr. Paulo Matos',esp:'Dermatology',mun:'Example, Second',bio:'Thu',ativo:true,tel:'(00) 0000-0002'},
- {n:'Dr. Henrique Sales',esp:'Dermatology',mun:'Third',bio:'—',ativo:true,tel:'(00) 0000-0003'},
- {n:'Dr. Lia Santos',esp:'General practice with dermatology training',mun:'Second',bio:'Thu',ativo:false,tel:'(00) 0000-0004'}
+ {n:'Dr. Marina Alves',crm:'000001',uf:'SP',rqe:'00001',esp:'Dermatology',mun:'Example, Second, Third',bio:'Tue',ativo:true,tel:'(00) 0000-0001',mail:'marina.alves@example.org',hor:'Mon–Fri, 8–12'},
+ {n:'Dr. Paulo Matos',crm:'000002',uf:'SP',rqe:'00002',esp:'Dermatology',mun:'Example, Second',bio:'Thu',ativo:true,tel:'(00) 0000-0002',mail:'paulo.matos@example.org',hor:'Tue and Thu, 13–17'},
+ {n:'Dr. Henrique Sales',crm:'000003',uf:'MG',rqe:'00003',esp:'Dermatology',mun:'Third',bio:'—',ativo:true,tel:'(00) 0000-0003',mail:'henrique.sales@example.org',hor:'Wed, 8–17'},
+ {n:'Dr. Lia Santos',crm:'000004',uf:'SP',rqe:'',esp:'General practice with dermatology training',mun:'Second',bio:'Thu',ativo:false,tel:'(00) 0000-0004',mail:'lia.santos@example.org',hor:'—'}
 ];
 var SESSOES=[{dia:'Thu 10 Dec',med:'Dr. Paulo Matos',vagas:8},{dia:'Tue 15 Dec',med:'Dr. Marina Alves',vagas:8},{dia:'Thu 7 Jan',med:'Dr. Paulo Matos',vagas:8}];
 (function(){ var tel=1000; BASE.forEach(function(p,k){
@@ -55,7 +55,7 @@ var SESSOES=[{dia:'Thu 10 Dec',med:'Dr. Paulo Matos',vagas:8},{dia:'Tue 15 Dec',
   if(p.id===9) p.sessao='Thu 10 Dec';
  }); })();
 var CHAVE_REDE='dop_rede_demo_v1';
-function redeCarrega(){ try{ var r=JSON.parse(localStorage.getItem(CHAVE_REDE)||'null'); if(r&&r.P){ r.P.forEach(function(p){ if(!p.pdfs){ var b=BASE.filter(function(x){return x.id===p.id;})[0]; if(b&&b.pdfs) p.pdfs=JSON.parse(JSON.stringify(b.pdfs)); } }); return r; } }catch(e){} return {P:JSON.parse(JSON.stringify(BASE)),F:{feito:false},MED:JSON.parse(JSON.stringify(MEDICOS)),SES:JSON.parse(JSON.stringify(SESSOES))}; }
+function redeCarrega(){ try{ var r=JSON.parse(localStorage.getItem(CHAVE_REDE)||'null'); if(r&&r.P){ r.P.forEach(function(p){ if(!p.pdfs){ var b=BASE.filter(function(x){return x.id===p.id;})[0]; if(b&&b.pdfs) p.pdfs=JSON.parse(JSON.stringify(b.pdfs)); } }); if(r.MED) r.MED.forEach(function(m){ if(m.crm===undefined){ var b=MEDICOS.filter(function(x){return x.n===m.n;})[0]; if(b){ ['crm','uf','rqe','mail','hor'].forEach(function(k){ m[k]=b[k]; }); } } }); return r; } }catch(e){} return {P:JSON.parse(JSON.stringify(BASE)),F:{feito:false},MED:JSON.parse(JSON.stringify(MEDICOS)),SES:JSON.parse(JSON.stringify(SESSOES))}; }
 function redeSalva(R){ try{ localStorage.setItem(CHAVE_REDE,JSON.stringify(R)); }catch(e){} }
 
 /* 01/12/2026 (Fabio): what the patient answered in the phone app, for the doctor and the nursing team to check (invented, derived from the case). */
