@@ -5701,14 +5701,20 @@ function irRecebido(){
 <script>
 /* 02/12/2026 (Fabio): first time = authorisation + registration, then the panel. Afterwards the app opens on the panel.
    A new complaint (?nova=1) has its own authorisation for that lesion; the registration is not asked again. */
-function dopEntra(){ try{ var c={nome:(typeof PERFIL!=='undefined'&&PERFIL.nome)||'',idade:(typeof PERFIL!=='undefined'&&PERFIL.idade)||'',dt:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'})}; localStorage.setItem('dop_pac_cad',JSON.stringify(c)); }catch(e){} location.href='../painel/'; }
+function dopEntra(){ try{ var c={nome:(typeof PERFIL!=='undefined'&&PERFIL.nome)||'',idade:(typeof PERFIL!=='undefined'&&PERFIL.idade)||'',sus:(typeof PERFIL!=='undefined'&&PERFIL.sus)||'',dt:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'})}; localStorage.setItem('dop_pac_cad',JSON.stringify(c)); }catch(e){} location.href='../painel/'; }
 (function(){ var q=new URLSearchParams(location.search), cad=null; try{ cad=JSON.parse(localStorage.getItem('dop_pac_cad')||'null'); }catch(e){}
  if(q.get('nova')!=='1'){ if(cad&&!q.get('inicio')) location.replace('../painel/'); return; }
- var h=q.get('hist'), ov=document.createElement('div'); ov.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;padding:16px';
- ov.innerHTML='<div style="background:#fff;border-radius:16px;max-width:420px;padding:18px;font:16px/1.45 system-ui,sans-serif"><h2 style="margin:0 0 8px">Authorisation for this complaint</h2><p>This is a new complaint, with its own record. For the doctor to assess this lesion, the system keeps the <b>photos</b> and <b>answers</b> about it. Who sees them: the health post team, the programme nurse and the doctor who assesses the case.</p><p>You can see, ask to correct or withdraw this authorisation later, in your panel. Withdrawing applies to this record only.</p>'+(h?'<p style="background:#EAF5EE;border-radius:10px;padding:8px">'+'Your history was answered on {d}. If something changed, tell the nursing team through the panel.'.replace('{d}',h)+'</p>':'')+'<label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="dopAutF"> I have read and I authorise the use of the photos and answers about this lesion.</label><button id="dopAutB" disabled style="margin-top:12px;width:100%;border:0;border-radius:12px;background:#1f4d3a;color:#fff;font:inherit;font-weight:700;padding:13px">Continue</button></div>';
- document.body.appendChild(ov);
- document.getElementById('dopAutF').onchange=function(){ document.getElementById('dopAutB').disabled=!this.checked; };
- document.getElementById('dopAutB').onclick=function(){ ov.remove(); try{ if(cad&&typeof PERFIL!=='undefined'){ PERFIL.nome=PERFIL.nome||cad.nome; PERFIL.idade=PERFIL.idade||cad.idade; } go('formas'); }catch(e){} };
+ /* 02/12/2026 (Fabio): a new complaint shows the same opening page again, without the registration fields: only the authorisations */
+ var h=q.get('hist'), sec=document.querySelector('section[data-step="0"]'); if(!sec) return;
+ var nm=(cad&&cad.nome)?String(cad.nome).split(' ')[0]:'';
+ var t2=sec.querySelector('h2.big'); if(t2) t2.textContent='New consultation'+(nm?' · '+nm:'');
+ var bd=sec.querySelector('p.body'); if(bd) bd.textContent='Let us look at this new lesion, calmly. Your registration is already saved: only the authorisation for this complaint is missing.';
+ var f=document.getElementById('inNome'); if(f&&f.parentNode) f.parentNode.style.display='none';
+ var a1=sec.querySelector('.aut .aut-c'); if(a1){ var tt=a1.querySelector('.lgpd-t'); if(tt) tt.textContent='Use of the photos and answers about this lesion'; var ps=a1.querySelectorAll('.lgpd-p');
+  if(ps[0]) ps[0].innerHTML='This is a <b>new complaint</b>, with its own record. For the doctor to assess this lesion, the system keeps the <b>photos</b> and <b>answers</b> about it. Your registration is not asked again.'; if(ps[2]) ps[2].innerHTML='You can see, ask to correct or withdraw this authorisation later, in your panel. Withdrawing applies to this record only. If you do not want to, you are still seen normally by the public health service.';
+  if(h&&ps[0]){ var hn=document.createElement('p'); hn.className='lgpd-p'; hn.style.cssText='background:#EAF5EE;border-radius:10px;padding:8px'; hn.textContent='Your history was answered on {d}. If something changed, tell the nursing team through the panel.'.replace('{d}',h); ps[0].parentNode.insertBefore(hn,ps[0].nextSibling); }
+  var sp=a1.querySelector('.check span'); if(sp) sp.innerHTML='I have read and I <b>authorise</b> the use of the photos and answers about this lesion, for my care.'; }
+ var b=document.getElementById('btnComecar'); if(b){ b.textContent='Continue'; b.onclick=function(){ try{ if(cad&&typeof PERFIL!=='undefined'){ PERFIL.nome=PERFIL.nome||cad.nome; PERFIL.idade=PERFIL.idade||cad.idade; } go('formas'); }catch(e){} }; }
 })();
 (function(){ var b=document.getElementById('rcbVolta'); if(!b) return; var a=document.createElement('button'); a.className='btn'; a.style.marginTop='10px'; a.textContent='See it in my panel'; a.onclick=function(){ location.href='../painel/'; }; b.parentNode.insertBefore(a,b.nextSibling); })();
 </script>
