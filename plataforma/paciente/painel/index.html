@@ -61,6 +61,8 @@ select{width:100%;padding:10px;border:1px solid var(--linha);border-radius:10px;
 .dl .tit{font-size:24px;line-height:1.05;font-weight:800;color:#B33A00;letter-spacing:.02em;text-transform:uppercase;margin:2px 0 6px}
 .dl .msg{font-size:14px;line-height:1.35;color:#5a2a00}
 .dl-svg{width:118px;height:126px;flex:none;position:relative}
+.cx.resp{padding:10px 14px;background:#fafaf8}
+.cx.resp .sub{color:var(--tinta2);font-size:14px;margin-top:2px}
 </style>
 </head>
 <body>
@@ -102,12 +104,13 @@ function acoes(p){
 function letra(p){ return fichaLetra(p,P); }
 
 function tela(){
-  if(PES==null){ var me=meu(); if(me){ if(me.pes==null){ me.pes=900+Math.floor(Math.random()*90); R.PES=R.PES||{}; R.PES[me.pes]={corr:{},hist:me.dt,cad:{n:me.nome||'You',i:me.idade||'',tel:me.tel||'',end:'',posto:'Your health post',mun:'',wa:true,cel:true}}; redeSalva(R); try{ localStorage.setItem('dop_pac_cad',JSON.stringify(me)); }catch(e){} } PES=me.pes; } }
+  if(PES==null){ var me=meu(); if(me){ if(me.pes==null){ me.pes=900+Math.floor(Math.random()*90); R.PES=R.PES||{}; R.PES[me.pes]={corr:{},hist:me.dt,cad:{n:me.nome||'You',i:me.idade||'',tel:me.tel||'',sus:me.sus||'',end:'',posto:'Your health post',mun:'',wa:true,cel:true}}; redeSalva(R); try{ localStorage.setItem('dop_pac_cad',JSON.stringify(me)); }catch(e){} } PES=me.pes; } }
   if(PES==null){ return escolher(); }
   var L=fichas(), cad=pesCad(R,PES).cad;
   document.getElementById('sub').textContent=cad.posto||'My panel';
   if(VISTA) return vista(VISTA);
   var h='<h1>Hello, '+esc(String(cad.n||'').split(' ')[0])+'!</h1>';
+  h+='<div class="cx resp"><b>'+esc(cad.posto||'Your health post')+'</b><div class="sub">Responsible nurse: '+esc(cad.enf||'Nurse Ana (example)')+' · she is who you talk to about everything</div></div>';
   h+='<div class="banner"><span class="tag">Example · each service decides this message</span><div>Look at your skin once a month, in good light. If a spot changes, bleeds or does not heal, tell your health post.</div></div>';
   h+='<div class="dl"><div class="tx"><span class="tag">Example · each service decides this message</span><div class="tit">Orange<br>December</div><div class="msg">Skin cancer prevention: do not overdo the sun, protect yourself. If you notice anything out of the ordinary on your skin, use the app or see the doctor.</div></div><svg class="dl-svg" viewBox="0 0 140 150" aria-hidden="true"><circle cx="112" cy="26" r="15" fill="#FFD23F"/><g stroke="#FFD23F" stroke-width="3" stroke-linecap="round"><line x1="112" y1="3" x2="112" y2="8"/><line x1="112" y1="44" x2="112" y2="49"/><line x1="89" y1="26" x2="94" y2="26"/><line x1="130" y1="26" x2="135" y2="26"/><line x1="96" y1="10" x2="99" y2="13"/><line x1="125" y1="39" x2="128" y2="42"/><line x1="96" y1="42" x2="99" y2="39"/><line x1="125" y1="13" x2="128" y2="10"/></g><path d="M8 74 Q48 22 92 74 Z" fill="#E8590C"/><path d="M8 74 Q22 60 36 74 Q50 60 64 74 Q78 60 92 74" fill="#FF922B"/><path d="M50 30 L50 120 Q50 132 40 130" fill="none" stroke="#7A3E0F" stroke-width="3.5" stroke-linecap="round"/><rect x="80" y="82" width="34" height="56" rx="7" fill="#fff"/><rect x="86" y="72" width="22" height="12" rx="3" fill="#E8590C"/><circle cx="97" cy="108" r="8" fill="#FFB703"/><g stroke="#FFB703" stroke-width="2" stroke-linecap="round"><line x1="97" y1="95" x2="97" y2="98"/><line x1="97" y1="118" x2="97" y2="121"/><line x1="84" y1="108" x2="87" y2="108"/><line x1="107" y1="108" x2="110" y2="108"/></g><text x="97" y="132" font-size="7" font-weight="700" fill="#E8590C" text-anchor="middle" font-family="system-ui,sans-serif">FPS 30+</text><path d="M14 146 Q26 128 40 146 Z" fill="#FF922B" opacity=".55"/><path d="M118 146 Q128 132 138 146 Z" fill="#FF922B" opacity=".55"/></svg></div>';
   h+='<div class="cx nova"><h3>Make a new consultation</h3><p class="it" style="margin:2px 0 10px">For a new spot, mole, lump or sore. Each complaint is a record of its own, with its own authorisation, questions and photo. Your registration is not asked again'+(cad?'; your history only after one month':'')+'.</p><button class="bt" onclick="novaQueixa()">+ New complaint</button></div>';
@@ -171,7 +174,7 @@ function vista(v){
     h+='<p>A result, a report or another document. It goes to the nursing team, who checks it and passes it on.</p><label>Which complaint is it about?<select id="d_f">'+LL.map(function(f){return '<option value="'+f.id+'">Record '+letra(f)+' · '+esc(tituloPac(f))+'</option>';}).join('')+'</select></label><label>What is it?<input type="text" id="d_n" placeholder="e.g. blood test, report from another doctor"></label><input type="file" accept="image/*,application/pdf" onchange="pegaFoto(this)">'+(FOTO&&/^data:image/.test(FOTO)?'<img class="prev" src="'+FOTO+'" alt="Your document">':'')+'<button class="bt" '+(FOTO?'':'disabled')+' onclick="enviaDoc()">Send to the nursing team</button>';
     m.innerHTML=h; return; }
   if(v.tipo==='cad'){ var c=pesCad(R,PES).cad;
-    h+='<h1>My registration</h1><p class="it">It is the same for all your records: changing it here changes it in every one.</p><label>Phone<input type="tel" id="c_tel" value="'+esc(c.tel)+'"></label><label>Address<input type="text" id="c_end" value="'+esc(c.end)+'"></label><label>Health post<input type="text" id="c_posto" value="'+esc(c.posto)+'"></label><label class="ck"><input type="checkbox" id="c_wa" '+(c.wa?'checked':'')+'> This number receives WhatsApp</label><label class="ck"><input type="checkbox" id="c_cel" '+(c.cel!==false?'checked':'')+'> I use a mobile phone myself</label><button class="bt" onclick="salvaCad()">Save</button>';
+    h+='<h1>My registration</h1><p class="it">It is the same for all your records: changing it here changes it in every one.</p><label>Phone<input type="tel" id="c_tel" value="'+esc(c.tel)+'"></label><label>SUS card (public health card)<input type="text" inputmode="numeric" id="c_sus" value="'+esc(c.sus||'')+'"></label><label>Address<input type="text" id="c_end" value="'+esc(c.end)+'"></label><label>Health post<input type="text" id="c_posto" value="'+esc(c.posto)+'"></label><label class="ck"><input type="checkbox" id="c_wa" '+(c.wa?'checked':'')+'> This number receives WhatsApp</label><label class="ck"><input type="checkbox" id="c_cel" '+(c.cel!==false?'checked':'')+'> I use a mobile phone myself</label><p class="it">Responsible nurse at your health post: <b>'+esc(c.enf||'Nurse Ana (example)')+'</b>. The health post changes it.</p><button class="bt" onclick="salvaCad()">Save</button>';
     m.innerHTML=h; return; }
   m.innerHTML=h;
 }
@@ -225,7 +228,7 @@ function assina(id){ var p=F(id), d=hoje(); p.bio=p.bio||{}; p.bio.termo={lido:t
 function enviaEx(id,i){ var p=F(id), x=p.exPed[i], d=hoje(); x.est='enviado'; x.arq=FOTO; x.adt=d; p.h.push(d+' · '+fichaCod(p,P)+' · The patient sent the result of '+x.nome+' in the panel (to check)'); p.ev.push({dt:d,t:'You sent the result of '+x.nome}); salva(); ir(null); }
 function enviaDoc(){ var p=F(+document.getElementById('d_f').value), n=(document.getElementById('d_n').value||'').trim()||'Document', d=hoje(); p.exPed=p.exPed||[]; p.exPed.push({nome:n,por:'pac',dt:d,est:'enviado',arq:FOTO,adt:d}); p.h.push(d+' · '+fichaCod(p,P)+' · The patient sent a document in the panel: '+n+' (to check)'); p.ev.push({dt:d,t:'You sent a document: '+n}); salva(); ir(null); }
 function salvaCad(){ var c=pesCad(R,PES).cad, v=function(k){return document.getElementById(k).value.trim();}; var antes=c.posto;
-  c.tel=v('c_tel'); c.end=v('c_end'); c.posto=v('c_posto'); c.wa=document.getElementById('c_wa').checked; c.cel=document.getElementById('c_cel').checked; c.falhou=false;
+  c.tel=v('c_tel'); c.sus=v('c_sus'); c.end=v('c_end'); c.posto=v('c_posto'); c.wa=document.getElementById('c_wa').checked; c.cel=document.getElementById('c_cel').checked; c.falhou=false;
   var d=hoje(); fichas().forEach(function(p){ p.h.push(d+' · The patient updated the registration in the panel (valid for all records)'+(antes!==c.posto?' · health post: '+antes+' → '+c.posto:'')); }); salva(); ir(null); }
 tela();
 </script>
