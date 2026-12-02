@@ -55,27 +55,77 @@ var SESSOES=[{dia:'Thu 10 Dec',med:'Dr. Paulo Matos',vagas:8},{dia:'Tue 15 Dec',
   if(p.id===9) p.sessao='Thu 10 Dec';
  }); })();
 var CHAVE_REDE='dop_rede_demo_v1';
-function redeCarrega(){ try{ var r=JSON.parse(localStorage.getItem(CHAVE_REDE)||'null'); if(r&&r.P){ r.P.forEach(function(p){ if(!p.pdfs){ var b=BASE.filter(function(x){return x.id===p.id;})[0]; if(b&&b.pdfs) p.pdfs=JSON.parse(JSON.stringify(b.pdfs)); } }); if(r.MED) r.MED.forEach(function(m){ if(m.crm===undefined){ var b=MEDICOS.filter(function(x){return x.n===m.n;})[0]; if(b){ ['crm','uf','rqe','mail','hor'].forEach(function(k){ m[k]=b[k]; }); } } }); return r; } }catch(e){} return {P:JSON.parse(JSON.stringify(BASE)),F:{feito:false},MED:JSON.parse(JSON.stringify(MEDICOS)),SES:JSON.parse(JSON.stringify(SESSOES))}; }
+function redeCarrega(){ try{ var r=JSON.parse(localStorage.getItem(CHAVE_REDE)||'null'); if(r&&r.P){ r.P.forEach(function(p){ if(!p.pdfs){ var b=BASE.filter(function(x){return x.id===p.id;})[0]; if(b&&b.pdfs) p.pdfs=JSON.parse(JSON.stringify(b.pdfs)); } }); redeFichasMigra(r); if(r.MED) r.MED.forEach(function(m){ if(m.crm===undefined){ var b=MEDICOS.filter(function(x){return x.n===m.n;})[0]; if(b){ ['crm','uf','rqe','mail','hor'].forEach(function(k){ m[k]=b[k]; }); } } }); return r; } }catch(e){} var n0={P:JSON.parse(JSON.stringify(BASE)),F:{feito:false},MED:JSON.parse(JSON.stringify(MEDICOS)),SES:JSON.parse(JSON.stringify(SESSOES))}; redeFichasMigra(n0); return n0; }
 function redeSalva(R){ try{ localStorage.setItem(CHAVE_REDE,JSON.stringify(R)); }catch(e){} }
 
 /* 01/12/2026 (Fabio): what the patient answered in the phone app, for the doctor and the nursing team to check (invented, derived from the case). */
+var OPC={
+ sn:['Yes','I think so','I think not','No'],
+ tempo:['A few weeks','A few months','More than a year','I don’t know'],
+ metades:['Equal halves','I think they are equal','I think they are different','Different halves'],
+ borda:['Smooth','I think it is smooth','I think it is jagged','Jagged, like a map'],
+ cor:['One colour','I think one colour','I think two or more','Two or more colours'],
+ sintomas:['No','Bleeds','Itches','Hurts','Sore that does not heal'],
+ elevada:['No','Yes, soft','Yes, firm when pressed'],
+ foto:['None: general path','“Dark mole, almost black, round”','“Brown spot with a jagged edge, like a map”','“Dark raised mole, with volume”','“Small spot, easy to miss”'],
+ monk:['1 of 10','2 of 10','3 of 10','4 of 10','5 of 10','6 of 10','7 of 10','8 of 10','9 of 10','10 of 10'],
+ txt:null
+};
+function pessoaDe(p){ var R0=(typeof R!=='undefined'&&R)?R:null; if(!R0) return {corr:{}}; if(!R0.PES) R0.PES={}; if(!R0.PES[p.pes]) R0.PES[p.pes]={corr:{}}; return R0.PES[p.pes]; }
+function perguntasApp(p){
+  var ele=/raised|bump|nodule|lump/i.test(p.l), abc=(p.id%4)+1, base=fichasDe(p,(typeof R!=='undefined'&&R)?R.P:undefined)[0]||p, rf=(base.id%3)+2, monk=(base.id%6)+2;
+  var L=[
+   ['les','onde','Where on the body',p.l.split(' · ').pop(),'txt'],
+   ['les','tempo','How long has it been there?',abc>2?'More than a year':'A few months','tempo'],
+   ['les','cresceu','Has it grown?',abc>2?'Yes':'I think so','sn'],
+   ['les','mudoucor','Has it changed colour?',abc>3?'Yes':'No','sn'],
+   ['les','mudouforma','Has it changed shape?',abc>2?'I think so':'No','sn'],
+   ['les','metades','Halves (figure)',abc>1?'Different halves':'I think they are equal','metades'],
+   ['les','borda','Border (figure)',abc>2?'Jagged, like a map':'Smooth','borda'],
+   ['les','cor','Colour (figure)',abc>3?'Two or more colours':'One colour','cor'],
+   ['les','sintomas','Bleeds, itches, hurts?',/bleed/i.test(p.l+p.it)?'Bleeds':'No','sintomas'],
+   ['les','elevada','Is it raised?',ele?'Yes, firm when pressed':'No','elevada'],
+   ['les','diferente','Different from the other moles?',abc>2?'Yes':'No','sn'],
+   ['les','fotoref','Reference photo chosen',abc>3?'“Brown spot with a jagged edge, like a map”':'None: general path','foto'],
+   ['pes','queima','Skin that burns easily in the sun',rf>3?'Yes':'No','sn'],
+   ['pes','sol','Long time in the sun (work)',rf>2?'Yes':'No','sn'],
+   ['pes','bolha','Strong sunburn with blisters',rf>4?'Yes':'No','sn'],
+   ['pes','familia','Skin cancer in the family',rf>3?'Yes':'No','sn'],
+   ['pes','pintas','Many moles',rf>4?'Yes':'No','sn'],
+   ['pes','monk','Skin tone (Monk scale)',monk+' of 10','monk'],
+   ['pes','antec','Background','Hypertension; uses aspirin','txt']
+  ];
+  var cl=p.corr||{}, cp=pessoaDe(p).corr||{};
+  return L.map(function(x){ var o={sec:x[0],k:x[1],q:x[2],a:x[3],op:x[4]}, c=(x[0]==='pes'?cp:cl)[x[1]]; if(c){ o.antes=c.antes; o.a=c.a; o.quando=c.quando; } return o; });
+}
+function respSim(v){ return /^(Yes|I think so|Different halves|I think they are different|Jagged|I think it is jagged|Two or more|I think two)/.test(v||''); }
+function termometros(p){
+  var Q={}; perguntasApp(p).forEach(function(x){ Q[x.k]=x.a; });
+  var A=respSim(Q.metades)?1:0, B=respSim(Q.borda)?1:0, C=respSim(Q.cor)?1:0, D=(p.id%3===0)?1:0, E=(respSim(Q.cresceu)||respSim(Q.mudoucor)||respSim(Q.mudouforma))?1:0;
+  var ele=/^Yes/.test(Q.elevada||''), efg=ele?(1+(/firm/.test(Q.elevada)?1:0)+(respSim(Q.cresceu)?1:0)):null;
+  var rf=['queima','sol','bolha','familia','pintas'].filter(function(k){return Q[k]==='Yes';}).length;
+  var blk=/None/.test(Q.fotoref||'None')?null:Math.min(4,(respSim(Q.borda)?1:0)+(respSim(Q.cor)?1:0)+(respSim(Q.cresceu)?1:0)+(respSim(Q.metades)?1:0));
+  return {abc:A+B+C+D+E,efg:efg,rf:rf,blk:blk};
+}
+function termBarra(v,max){ var w=Math.round(100*v/max); return '<span style="display:inline-block;vertical-align:middle;width:90px;height:8px;border-radius:5px;background:#e7e5df;margin-left:8px;overflow:hidden"><span style="display:block;height:100%;width:'+w+'%;background:'+(v/max>=0.6?'#B23B2E':(v/max>=0.4?'#C08A1B':'#2f7a5c'))+'"></span></span>'; }
+function termometrosHtml(p){
+  var t=termometros(p), r=function(q,a){ return '<tr><td>'+q+'</td><td>'+a+'</td></tr>'; };
+  return r('ABCDE (lesion)','<b>'+t.abc+'</b> of 5'+termBarra(t.abc,5))+
+   r('EFG (lesion)',t.efg!=null?'<b>'+t.efg+'</b> of 3'+termBarra(t.efg,3):'not asked (flat lesion)')+
+   r('Reference-photo block (lesion)',t.blk!=null?'<b>'+t.blk+'</b> of 4'+termBarra(t.blk,4):'no reference photo chosen')+
+   r('Risk factors (person)','<b>'+t.rf+'</b> of 5'+termBarra(t.rf,5));
+}
+function respCel(x){ return esc(x.a)+(x.antes!=null?'<br><span class="it">corrected '+esc(x.quando||'')+' · before: '+esc(x.antes)+'</span>':''); }
 function respostasHtml(p){
-  var ele=/raised|bump|nodule|lump/i.test(p.l), abc=(p.id%4)+1, efg=ele?2:null, rf=(p.id%3)+2, monk=(p.id%6)+2;
-  var al=[]; if(/bleed/i.test(p.l+p.it)) al.push('Bleeding'); if(/not heal|sore/i.test(p.l)) al.push('Sore that does not heal'); if(/grew|changed/i.test(p.l)) al.push('New or changed lesion'); if(/back|shoulder|scalp/i.test(p.l)) al.push('Blind spot: the person cannot see it'); if(/nose|cheek|lip|ear|forehead/i.test(p.l)) al.push('H zone of the face'); if(/hand|foot|nail|palm/i.test(p.l)) al.push('Hand, foot or nail'); if(!al.length) al.push('No alert');
-  function r(q,a){ return '<tr><td>'+q+'</td><td>'+a+'</td></tr>'; }
-  return '<table class="tab"><tr><th colspan="2">The lesion (ABCDE · EFG)</th></tr>'+
-   r('Where on the body',p.l.split(' · ').pop())+r('How long has it been there?',abc>2?'More than a year':'A few months')+
-   r('Has it grown?',abc>2?'Yes':'I think so')+r('Has it changed colour?',abc>3?'Yes':'No')+r('Has it changed shape?',abc>2?'I think so':'No')+
-   r('Halves (figure)',abc>1?'Different halves':'I think they are equal')+r('Border (figure)',abc>2?'Jagged, like a map':'Smooth')+r('Colour (figure)',abc>3?'Two or more colours':'One colour')+
-   r('Bleeds, itches, hurts?',/bleed/i.test(p.l+p.it)?'Bleeds':'No')+r('Is it raised?',ele?'Yes, firm when pressed':'No')+r('Different from the other moles?',abc>2?'Yes':'No')+
-   r('Reference photo chosen',abc>3?'“Brown spot with a jagged edge, like a map”':'None: general path')+
-   '<tr><th colspan="2">The person (risk factors and background)</th></tr>'+
-   r('Skin that burns easily in the sun',rf>3?'Yes':'No')+r('Long time in the sun (work)',rf>2?'Yes':'No')+r('Strong sunburn with blisters',rf>4?'Yes':'No')+r('Skin cancer in the family',rf>3?'Yes':'No')+r('Many moles',rf>4?'Yes':'No')+
-   r('Skin tone (Monk scale)',monk+' of 10')+r('Background','Hypertension; uses aspirin')+
-   '<tr><th colspan="2">Scores (never added together)</th></tr>'+
-   r('ABCDE (lesion)','<b>'+abc+'</b> of 5')+r('EFG (lesion)',efg?'<b>'+efg+'</b> of 3':'not asked (flat lesion)')+r('Risk factors (person)','<b>'+rf+'</b> of 5')+
+  var Q=perguntasApp(p);
+  var al=[]; if(/bleed/i.test(p.l+p.it)) al.push('Bleeding'); if(/not heal|sore/i.test(p.l)) al.push('Sore that does not heal'); if(/grew|changed/i.test(p.l)) al.push('New or changed lesion'); if(/back|shoulder|scalp/i.test(p.l)) al.push('Blind spot: the person cannot see it'); if(/nose|cheek|lip|ear|forehead/i.test(p.l)) al.push('H zone of the face'); if(/hand|foot|nail|palm|sole/i.test(p.l)) al.push('Hand, foot or nail'); if(!al.length) al.push('No alert');
+  var rv=p.rev&&p.rev.estado==='aguarda'?'<tr><td colspan="2" style="background:#FFF6E0">⏳ The nursing team asked the patient to redo '+p.rev.itens.length+' answer(s)'+(p.rev.foto?' and a new photo':'')+' on '+esc(p.rev.data)+'.</td></tr>':'';
+  function sec(t,k){ return '<tr><th colspan="2">'+t+'</th></tr>'+Q.filter(function(x){return x.sec===k;}).map(function(x){ return '<tr><td>'+x.q+'</td><td>'+respCel(x)+'</td></tr>'; }).join(''); }
+  if(p.rev&&p.rev.estado==='respondido') rv+='<tr><td colspan="2" style="background:#EAF5EE">✓ Corrected answers from the patient arrived on '+esc(p.rev.resp)+(p.rev.term?'. Attention thermometers changed: '+esc(p.rev.term):'')+'. Any assessment made before that date was based on the earlier answers, shown under each corrected one.</td></tr>';
+  return '<table class="tab">'+rv+sec('This record · the lesion (ABCDE · EFG)','les')+sec('The person (risk factors and background · same in every record, latest answers)','pes')+
+   '<tr><th colspan="2">Attention thermometers (never added together)</th></tr>'+termometrosHtml(p)+
    '<tr><th colspan="2">Alerts</th></tr>'+al.map(function(a){return '<tr><td colspan="2">⚠ '+a+'</td></tr>';}).join('')+
-   '</table><p class="nota">Invented answers. The scores are the author’s counts from published instruments, not validated.</p>';
+   '</table><p class="nota">Invented answers. The attention thermometers point where to look; they do not diagnose, are never added together and the doctor may disagree. They are the author’s counts from published instruments, not validated.</p>';
 }
 
 /* 01/12/2026 (Fabio): exam results as PDFs. The nursing team attaches them in the patient's record; the doctor opens each one and writes an observation beside it. */
@@ -96,3 +146,36 @@ function pdfsHtml(p,papel){
 function pdfAbreSrc(f){ if(!f.src){ alert('Demonstration: only the file name was kept.'); return; }
   if(f.src.indexOf('data:')===0){ try{ var b=atob(f.src.split(',')[1]), u=new Uint8Array(b.length); for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i); window.open(URL.createObjectURL(new Blob([u],{type:'application/pdf'})),'_blank'); }catch(e){} }
   else window.open(f.src,'_blank','noopener'); }
+
+
+/* 02/12/2026 (Fabio): one person, several records. The person's history (risk factors and background) is shared by all records
+   and kept as last answered; each record (one per complaint or lesion) has its own answers, photos, cycle, queue and requests. */
+var FICHAS_EXTRA=[
+ {id:41,pes:5,l:'New mole · back',cat:'fu_tempo',it:'New photo due in 30 days',d:0,s:'verd',ck:[st('Photo taken','ok','10 Nov'),st('New photo of the same lesion','pend','due in 30 days')],h:['10 Nov · Second complaint sent from the app','12 Nov · Doctor: watch over time, new photo in 3 months']},
+ {id:42,pes:13,l:'Rough spot · forehead',cat:'ex_fotos',it:'New photo from the app',d:2,s:'ama',ck:[st('Photo taken','ok','29 Nov'),st('Assessed by the doctor','pend','')],h:['29 Nov · Second complaint sent from the app']},
+ {id:43,pes:9,l:'Dark spot · sole of the right foot',cat:'enf_conferir',it:'Second complaint from the app · check the photo',d:0,s:'ama',ck:[st('Photos sent from the app','ok','today'),st('Nursing check','pend','')],h:['Today · Second complaint sent from the app (alert: sole of the foot)']},
+ {id:44,pes:2,l:'Scaly patch · back of the left hand',cat:'mp_orient',it:'Advised sunscreen; review in 6 months',d:3,s:'verd',ck:[st('Photo taken','ok','20 Nov'),st('Guidance given','ok','29 Nov')],h:['20 Nov · Second complaint sent from the app','29 Nov · Doctor: guidance and review in 6 months']}
+];
+function redeFichasMigra(r){
+  r.P.forEach(function(p){ if(p.pes==null) p.pes=p.id; });
+  FICHAS_EXTRA.forEach(function(x){
+    if(r.P.some(function(p){return p.id===x.id;})) return;
+    var irm=r.P.filter(function(p){return p.id===x.pes;})[0]; if(!irm) return;
+    var f=JSON.parse(JSON.stringify(x));
+    ['n','i','mun','tel','end','posto','med'].forEach(function(k){ if(irm[k]!==undefined) f[k]=irm[k]; });
+    f.m=[]; r.P.push(f);
+  });
+  if(!r.PES) r.PES={};
+}
+function fichasDe(p,L){ L=L||(typeof P!=='undefined'?P:[]); return L.filter(function(x){return x.pes===p.pes;}).sort(function(a,b){return a.id-b.id;}); }
+function fichaLetra(p,L){ var f=fichasDe(p,L), i=f.map(function(x){return x.id;}).indexOf(p.id); return String.fromCharCode(65+Math.max(i,0)); }
+function fichaCod(p,L){ return 'DOP-'+(1000+p.pes)+'-'+fichaLetra(p,L); }
+function fichaTag(p,L){ return fichasDe(p,L).length>1?' · Record '+fichaLetra(p,L):''; }
+function fichasFaixa(p,abrirFn,L){
+  var f=fichasDe(p,L); if(f.length<1) return '';
+  return '<div class="fichas-faixa"><span class="ff-rot">Records of this person</span>'+f.map(function(x){
+    return '<button class="ff-b'+(x.id===p.id?' on':'')+'" onclick="'+abrirFn+'('+x.id+')"><b>'+fichaLetra(x,L)+'</b> '+esc(x.l)+'<br><small>'+esc(fichaCod(x,L))+(typeof nomeCat==='function'?' · '+esc(nomeCat(x.cat)):'')+'</small></button>'; }).join('')+
+   '</div><p class="nota" style="margin:2px 0 10px">The person’s history (risk factors and background) is the same in every record and shows the latest answers. Each record has its own complaint, answers, photos and cycle.</p>';
+}
+var FF_CSS='.fichas-faixa{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0 2px}.ff-rot{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6b6b66;margin-right:4px}.ff-b{border:1px solid #d8d6cf;background:#fff;border-radius:10px;padding:6px 10px;text-align:left;font:inherit;font-size:13px;cursor:pointer;line-height:1.25}.ff-b.on{border-color:#1f4d3a;background:#eaf3ee;box-shadow:inset 0 0 0 1px #1f4d3a}.ff-b small{color:#6b6b66}';
+(function(){ try{ var st=document.createElement('style'); st.textContent=FF_CSS; document.head.appendChild(st); }catch(e){} })();

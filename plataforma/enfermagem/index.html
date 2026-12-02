@@ -159,6 +159,7 @@ details.antigas summary{cursor:pointer;font-size:13px;color:var(--verde);font-we
 .form .rot{font-size:12px;color:var(--tinta2);font-weight:700}
 #medF input,#medF select,#medF textarea{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid var(--linha);border-radius:8px;font:inherit;background:#fff}
 .crmc{white-space:nowrap}
+.rv-box{background:#FFF6E0;border:1px solid #E8D29A;border-radius:10px;padding:10px 12px;margin:8px 0}.rv-box.ok{background:#EAF5EE;border-color:#A8D3B8}
 .form select,.form textarea,.form input[type=text]{width:100%;padding:8px 10px;border:1px solid #D9D2C3;border-radius:9px;font:inherit;font-size:14px;background:#fff}
 .form textarea{min-height:64px}
 .form .linha{display:flex;gap:12px;flex-wrap:wrap}
@@ -428,14 +429,14 @@ function desenhaCol2(){
   var minha=A.filter(function(p){return ['enf_conferir','enf_parou','mp_enviados','mp_semresp','bi_aguarda','bi_agendada','bi_espera','fu_presencial'].indexOf(p.cat)>=0||((p.cat==='en_onco'||p.cat==='en_cir')&&!p.conf);}).length;
   document.getElementById('hojeN').innerHTML='<div><b>'+A.length+'</b><span>open patients</span></div><div><b>'+minha+'</b><span>with the nursing team</span></div><div><b style="color:var(--vermelho)">'+at+'</b><span>past the limit</span></div><div><b>'+listaBusca().length+'</b><span>in active search</span></div>';
   var M2=msgs().filter(function(x){return aMim(x.m);}).slice(0,4), nov=nCat('enf_conferir');
-  document.getElementById('chegou').innerHTML=nov.map(function(p){ return '<button class="aviso-it" onclick="abre('+p.id+')"><b>'+esc(p.n)+'</b><span>New case · '+esc(p.it)+'</span></button>'; }).join('')+
+  document.getElementById('chegou').innerHTML=nov.map(function(p){ return '<button class="aviso-it" onclick="abre('+p.id+')"><b>'+esc(p.n)+esc(fichaTag(p))+'</b><span>New case · '+esc(p.it)+'</span></button>'; }).join('')+
     M2.map(function(x){ return '<button class="aviso-it" onclick="abre('+x.p.id+',\'msgs\')"><b>'+esc(x.p.n)+'</b><span>'+esc(quem(x.m))+' · '+esc(x.m.t.slice(0,60))+(x.m.t.length>60?'…':'')+'</span></button>'; }).join('')||'<p class="vazio">Nothing new.</p>';
   var ag=msgs().filter(function(x){return aMim(x.m);}).length, rs=msgs().filter(function(x){return x.m.para==='enf'&&!aMim(x.m);}).length;
   document.getElementById('comAg').textContent=ag; document.getElementById('comResp').textContent=rs;
   document.getElementById('comPto').style.display=ag?'':'none'; var s=document.getElementById('nSino'); s.textContent=ag; s.style.display=ag?'':'none';
   document.getElementById('nomes').innerHTML=P.map(function(p){return '<option value="'+esc(p.n)+'">';}).join('');
 }
-function linhaP(p){ return '<button class="lp" onclick="abre('+p.id+')"><i class="dot '+p.s+'"></i><span><span class="nm">'+esc(p.n)+'</span><br><span class="it">'+esc(p.it)+(p.med?' · '+esc(p.med):'')+'</span></span><span class="dd">'+(p.prazo!=null&&p.cat!=='fechados'?p.prazo+' days left':(p.d?p.d+(p.d===1?' day':' days'):'today'))+'</span></button>'; }
+function linhaP(p){ return '<button class="lp" onclick="abre('+p.id+')"><i class="dot '+p.s+'"></i><span><span class="nm">'+esc(p.n)+esc(fichaTag(p))+'</span><br><span class="it">'+esc(p.it)+(p.med?' · '+esc(p.med):'')+'</span></span><span class="dd">'+(p.prazo!=null&&p.cat!=='fechados'?p.prazo+' days left':(p.d?p.d+(p.d===1?' day':' days'):'today'))+'</span></button>'; }
 var IDEIA='<details class="ideia"><summary>An idea, not a finished product: how far this platform goes</summary><ul><li><b>Built and tested:</b> the engine that outlines the lesion on the photo (tested apart, in 1,000 images and in the PH2 dataset).</li><li><b>Built as a navigable demonstration, not validated:</b> the patient app, the nursing and doctor screens, the blind fishing and the single lock.</li><li><b>Only an idea:</b> this overview, the queues, the cycle checklist, deadlines and colour signals, the biopsy-session schedule, active search, WhatsApp reminders and the messages between panels. Each service has its own flow; whoever adopts the tool designs and validates its own.</li></ul></details>';
 var JAN=[['enf_conferir','New cases to check'],['q_pedidos','Requests from the doctors to carry out'],['bi_aguarda','Biopsies to schedule'],['bi_espera','Waiting for the pathology report'],['enc','Referrals not yet confirmed'],['fu_presencial','Procedures to confirm'],['enf_parou','Started the app and stopped'],['n_sumidos','Missing: active search'],['bi_agendada','Biopsies scheduled'],['fu_tempo','Follow-up photos due'],['q_medico','With the doctors']];
 function vVisao(){
@@ -631,12 +632,13 @@ function tudo(){
   if(VISTA==='cfg'&&SUBK==='cfg_quem') conversa();
 }
 /* ---------- patient record ---------- */
+function abreFicha(id){ abre(id,ABA); }
 function abre(id,aba){ ATUAL=pp(id); ABA=aba||'acoes'; ficha(); var d=document.getElementById('fic'); if(!d.open) d.showModal(); }
 var ABAS=[['acoes','What to do'],['info','Patient info'],['hist','Lesion history'],['fotos','Photos and exams'],['ciclo','Cycle'],['cons','Consent'],['rede','Support network'],['msgs','Messages'],['log','History']];
 function ficha(){
   var p=ATUAL; if(!p) return;
-  document.getElementById('ficT').textContent=p.n; document.getElementById('ficS').textContent=p.i+' years · '+p.l+' · '+p.posto+' · '+ondeEsta(p);
-  var c='<div class="abas f">'+ABAS.map(function(x){ var n=x[0]==='msgs'?(p.m||[]).filter(aMim).length:0; return '<button class="'+(ABA===x[0]?'on':'')+'" onclick="ABA=\''+x[0]+'\';ficha()">'+x[1]+(n?' <b class="nb">'+n+'</b>':'')+'</button>'; }).join('')+'</div>';
+  document.getElementById('ficT').textContent=p.n+fichaTag(p); document.getElementById('ficS').textContent=p.i+' years · '+fichaCod(p)+' · '+p.l+' · '+p.posto+' · '+ondeEsta(p);
+  var c=fichasFaixa(p,'abreFicha')+'<div class="abas f">'+ABAS.map(function(x){ var n=x[0]==='msgs'?(p.m||[]).filter(aMim).length:0; return '<button class="'+(ABA===x[0]?'on':'')+'" onclick="ABA=\''+x[0]+'\';ficha()">'+x[1]+(n?' <b class="nb">'+n+'</b>':'')+'</button>'; }).join('')+'</div>';
   c+='<div class="fgrade"><div>'+corpoAba(p)+'</div><aside class="resumo"><div class="rot">Summary</div><p><b>Responsible doctor</b><br>'+esc(p.med||'not yet assigned')+'</p><p><b>Where it stands</b><br><i class="dot '+p.s+'"></i> '+esc(ondeEsta(p))+'</p><p><b>Waiting</b><br>'+(p.d?p.d+(p.d===1?' day':' days'):'today')+'</p><p><b>Contacts</b><br>'+(p.contatos||0)+'</p><p><b>Phone</b><br>'+esc(p.tel)+'</p><div class="resp"><button class="bt claro" onclick="whats('+p.id+')">WhatsApp</button><button class="bt claro" onclick="window.print()">Print</button></div></aside></div>';
   document.getElementById('ficC').innerHTML=c;
 }
@@ -660,7 +662,8 @@ function escreve(){ var t=v('nm'); if(!t) return; var p=ATUAL; p.m.unshift(M('en
 function apoio(x){ var p=ATUAL; p.h.push(hoje()+' · Referred to the '+x.toLowerCase()); salva(); toast('Referral to the '+x.toLowerCase()+' recorded.'); ficha(); }
 function acoes(p){
   var docs=R.MED.filter(function(m){return m.ativo;}).map(function(m){return '<option'+(p.med===m.n?' selected':'')+'>'+esc(m.n)+'</option>';}).join('');
-  var h='<div class="cx"><h3>'+esc(ondeEsta(p))+'</h3><p class="nota">'+esc(p.it)+'</p><div class="acs">';
+  var rvp=p.rev&&p.rev.estado==='aguarda', rvr=p.rev&&p.rev.estado==='respondido'&&!p.rev.visto;
+  var h='<div class="cx"><h3>'+esc(ondeEsta(p))+'</h3><p class="nota">'+esc(p.it)+'</p>'+(rvp?'<p class="rv-box">⏳ Waiting for the patient to redo '+p.rev.itens.length+' answer(s)'+(p.rev.foto?' and a new photo':'')+' (asked '+esc(p.rev.data)+').</p>':'')+(rvr?'<p class="rv-box ok">✓ Corrected answers arrived '+esc(p.rev.resp)+'.</p>':'')+'<div class="resp" style="margin:6px 0 10px"><button class="bt claro" onclick="ABA=\'hist\';ficha()">📝 Review the patient’s answers</button></div><div class="acs">';
   var c=p.cat;
   if(c==='enf_conferir') h+='<div class="form"><label class="lin2"><input type="checkbox" id="a1" '+(p.consent?'checked':'')+'> Registration confirmed and consent signed</label><span class="rot">Responsible doctor</span><select id="a2">'+docs+'</select><div class="resp"><button class="bt" onclick="paraFila()">Send to the doctors’ queue</button><button class="bt claro" onclick="faixaBranca()">Close at the post (white tier, by protocol)</button></div><p class="nota">Only the nursing team closes the white tier, when it is clear there is no skin problem, by the protocol written with the responsible dermatologist.</p></div>';
   else if(c==='enf_parou') h+='<div class="resp"><button class="bt" onclick="whats('+p.id+',\'foto\')">WhatsApp: finish the photos</button><button class="bt claro" onclick="liga('+p.id+')">Call</button><button class="bt claro" onclick="chegouFoto()">Photos arrived</button></div>';
@@ -751,11 +754,48 @@ function anexaOk(){ var p=ATUAL, esc0=v('axT'), t=grupoArq(esc0), n=v('axN')||es
   else toast('Choose a PDF or tick the example.'); }
 function pdfAbre(i){ pdfAbreSrc(ATUAL.pdfs[i]); }
 
-function abaHist(p){ var ele=/raised|bump|nodule|lump/i.test(p.l), abc=(p.id%4)+1, efg=ele?2:null, rf=(p.id%3)+2;
-  var al=[]; if(/bleed/i.test(p.l+p.it)) al.push('Bleeding'); if(/not heal|sore/i.test(p.l)) al.push('Sore that does not heal'); if(/grew|changed/i.test(p.l)) al.push('New or changed lesion'); if(/back|shoulder|scalp/i.test(p.l)) al.push('Blind spot: the person cannot see it'); if(/nose|cheek|lip|ear|forehead/i.test(p.l)) al.push('H zone of the face'); if(!al.length) al.push('No alert');
-  return '<div class="cx"><h3>From the app</h3><p><b>Lesion:</b> '+esc(p.l)+'</p><table class="tab"><tr><th>Question</th><th>Answer</th></tr><tr><td>Has it grown?</td><td>'+(abc>2?'Yes':'I think so')+'</td></tr><tr><td>Has it changed colour?</td><td>'+(abc>3?'Yes':'No')+'</td></tr><tr><td>Halves (figure)</td><td>'+(abc>1?'Different halves':'I think they are equal')+'</td></tr><tr><td>Border (figure)</td><td>'+(abc>2?'Jagged, like a map':'Smooth')+'</td></tr><tr><td>Is it raised?</td><td>'+(ele?'Yes, firm when pressed':'No')+'</td></tr></table>'+
-   '<h3 style="margin-top:14px">Scores (never added together)</h3><table class="tab"><tr><th>Score</th><th>Value</th></tr><tr><td>ABCDE (lesion)</td><td><b>'+abc+'</b> of 5</td></tr><tr><td>EFG (lesion)</td><td>'+(efg?'<b>'+efg+'</b> of 3':'not asked (flat lesion)')+'</td></tr><tr><td>Risk factors (person)</td><td><b>'+rf+'</b> of 5</td></tr></table>'+
-   '<h3 style="margin-top:14px">Alerts for the doctor</h3><ul>'+al.map(function(a){return '<li>'+a+'</li>';}).join('')+'</ul><p class="nota">Invented answers. The scores are the author’s counts from published instruments, not validated.</p></div>'; }
+function abaHist(p){
+  var Q=perguntasApp(p), rv=p.rev, pend=rv&&rv.estado==='aguarda';
+  if(rv&&rv.estado==='respondido'&&!rv.visto){ rv.visto=true; salva(); }
+  var al=[]; if(/bleed/i.test(p.l+p.it)) al.push('Bleeding'); if(/not heal|sore/i.test(p.l)) al.push('Sore that does not heal'); if(/grew|changed/i.test(p.l)) al.push('New or changed lesion'); if(/back|shoulder|scalp/i.test(p.l)) al.push('Blind spot: the person cannot see it'); if(/nose|cheek|lip|ear|forehead/i.test(p.l)) al.push('H zone of the face'); if(/hand|foot|nail|palm|sole/i.test(p.l)) al.push('Hand, foot or nail'); if(!al.length) al.push('No alert');
+  var topo='';
+  if(pend) topo='<div class="rv-box">⏳ <b>Waiting for the patient</b> since '+esc(rv.data)+': '+rv.itens.length+' answer(s)'+(rv.foto?' and a new photo':'')+'.'+(rv.obs?'<br>Your note: “'+esc(rv.obs)+'”':'')+'<div class="resp" style="margin-top:6px"><button class="bt claro" onclick="rvMsg('+p.id+')">See the message to the patient</button><button class="bt claro" onclick="rvCancela('+p.id+')">Cancel the request</button></div></div>';
+  else if(rv&&rv.estado==='respondido') topo='<div class="rv-box ok">✓ <b>Corrected answers arrived</b> on '+esc(rv.resp)+'. The new answers replaced the old ones; each old answer is kept under the new one.'+(rv.term?'<br><b>Attention thermometers changed:</b> '+esc(rv.term):'')+(p.med&&!/^enf_/.test(p.cat)?'<br>The doctor was told that the answers changed after the assessment.':'')+(rv.fotoNova?'<br><img src="'+rv.fotoNova+'" alt="New photo sent by the patient" style="max-width:180px;border-radius:8px;margin-top:6px">':'')+'</div>';
+  function linhas(k,t){ return '<tr><th colspan="3">'+t+'</th></tr>'+Q.filter(function(x){return x.sec===k;}).map(function(x){
+    return '<tr><td style="width:30px;vertical-align:top"><input type="checkbox" class="rvck" data-k="'+x.k+'" aria-label="Ask to redo: '+esc(x.q)+'"'+(pend?' disabled':'')+' onchange="rvSel()"></td><td style="vertical-align:top">'+esc(x.q)+'<div id="rvo_'+x.k+'" hidden style="margin-top:4px"><input id="rvt_'+x.k+'" placeholder="Note for this question (optional)" style="width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid var(--linha);border-radius:8px;font:inherit"></div></td><td style="vertical-align:top">'+respCel(x)+'</td></tr>'; }).join(''); }
+  return '<div class="cx"><h3>From the app · '+esc(fichaCod(p))+'</h3><p><b>Complaint of this record:</b> '+esc(p.l)+'</p>'+topo+
+   (pend?'':'<p class="nota">To ask the patient to answer again, mark the answers (one or several). Write one note for all of them, or a note for each question. The patient receives the questions in the app and the new answers replace the old ones here and in the doctor’s record.</p>')+
+   '<table class="tab"><tr><th></th><th>Question</th><th>Answer</th></tr>'+linhas('les','This record · the lesion')+linhas('pes','The person · same in every record (latest answers)')+'</table>'+
+   (pend?'':'<div class="form"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="rvFoto" onchange="rvSel()"> Ask for a new photo of this lesion</label><input id="rvFotoObs" hidden placeholder="What to change in the photo (e.g. stick the yellow dot closer, no zoom, good light)" style="padding:8px;border:1px solid var(--linha);border-radius:8px;font:inherit"><span class="rot">Note for the patient (for all marked items)</span><textarea id="rvObs" rows="2" placeholder="e.g. Please look again at the border in good light and answer again."></textarea><div class="resp"><button class="bt" id="rvBt" disabled onclick="rvEnvia('+p.id+')">Send to the patient (<span id="rvN">0</span>)</button></div></div>')+
+   '<div id="rvMsgBox"></div>'+
+   '<h3 style="margin-top:14px">Attention thermometers (never added together)</h3><table class="tab"><tr><th>Thermometer</th><th>Value</th></tr>'+termometrosHtml(p)+'</table>'+
+   '<h3 style="margin-top:14px">Alerts for the doctor</h3><ul>'+al.map(function(a){return '<li>'+a+'</li>';}).join('')+'</ul><p class="nota">Invented answers. The attention thermometers point where to look; they do not diagnose and are never added together. They are the author’s counts from published instruments, not validated.</p></div>'; }
+function rvSel(){
+  var n=0; document.querySelectorAll('.rvck').forEach(function(c){ var o=document.getElementById('rvo_'+c.dataset.k); if(o) o.hidden=!c.checked; if(c.checked) n++; });
+  var f=document.getElementById('rvFoto'), fo=document.getElementById('rvFotoObs'); if(f&&fo){ fo.hidden=!f.checked; if(f.checked) n++; }
+  var b=document.getElementById('rvBt'); if(b){ b.disabled=!n; document.getElementById('rvN').textContent=n; }
+}
+function rvEnvia(id){
+  var p=pp(id), Q=perguntasApp(p), it=[];
+  document.querySelectorAll('.rvck').forEach(function(c){ if(!c.checked) return; var x=Q.filter(function(q){return q.k===c.dataset.k;})[0]; it.push({k:x.k,sec:x.sec,q:x.q,op:x.op,antes:x.a,obs:v('rvt_'+x.k)}); });
+  var foto=document.getElementById('rvFoto').checked?{obs:v('rvFotoObs')}:null;
+  if(!it.length&&!foto) return;
+  p.rev={id:'R'+Date.now(),data:hoje(),itens:it,foto:foto,obs:v('rvObs'),estado:'aguarda'};
+  var txt='Asked the patient to redo '+it.length+' answer(s)'+(foto?' and a new photo':'')+(p.rev.obs?': “'+p.rev.obs+'”':'')+'.';
+  p.m=p.m||[]; p.m.unshift(M('enf',EU,txt,hoje(),'aguarda','pac'));
+  p.h.push(hoje()+' · '+fichaCod(p)+' · '+txt);
+  salva(); ficha(); tudo(); rvMsg(id); toast('Sent to the patient.');
+}
+function rvLink(p){ return new URL('../paciente/revisar/?p='+p.id+'&r='+p.rev.id, location.href).href; }
+function rvMsg(id){
+  var p=pp(id), rv=p.rev; if(!rv) return;
+  var n=rv.itens.length, primeiro=p.n.split(' ')[0];
+  var o=(n?'Please answer '+n+(n===1?' question':' questions')+' again':'')+(n&&rv.foto?' and take a new photo':(rv.foto?'Please take a new photo':''));
+  var msg='Hello, '+primeiro+'! The health post team reviewed what you sent about your '+p.l.split(' · ')[0].toLowerCase()+' ('+p.l.split(' · ').pop()+'). '+o+'. It takes a minute: '+rvLink(p);
+  var box=document.getElementById('rvMsgBox'); if(!box) return;
+  box.innerHTML='<div class="form"><b>Message to the patient (WhatsApp preview)</b><div style="background:#E7F6E4;border-radius:10px;padding:10px;white-space:pre-wrap">'+esc(msg)+'</div><p class="nota">Demonstration: nothing is sent. Open the link to play the patient: the answers you give there come back to this record and to the doctor’s.</p><div class="resp"><a class="bt" href="'+esc(rvLink(p))+'" target="_blank" rel="noopener">Open as the patient ▶</a></div></div>';
+}
+function rvCancela(id){ var p=pp(id); if(!p.rev) return; p.h.push(hoje()+' · '+fichaCod(p)+' · Request to the patient cancelled'); p.rev=null; salva(); ficha(); tudo(); toast('Request cancelled.'); }
 /* ecomap glue */
 function h(c,q,t){ c.h.push(hoje()+' · '+t); }
 function desenha(){ salva(); ficha(); tudo(); }

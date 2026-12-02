@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>De Olho na Pele · review your answers</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--verde:#1f4d3a;--verde2:#2f7a5c;--fundo:#f3f2ee;--tinta:#1d211f;--tinta2:#5c625f;--linha:#dcd9d1;--aviso:#FFF6E0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.tel{max-width:430px;margin:0 auto;min-height:100vh;background:#fff;box-shadow:0 0 0 1px var(--linha)}
+.topo{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--linha)}
+.topo i{width:26px;height:26px;border-radius:50%;background:var(--verde2);box-shadow:inset 0 0 0 6px #d8ece2}
+.topo b{display:block}.topo small{color:var(--tinta2)}
+.demo{background:var(--aviso);color:#6b5414;font-size:13px;text-align:center;padding:6px 12px}
+main{padding:16px}
+h1{font-size:22px;margin:4px 0 8px}
+.nota-enf{background:#EAF5EE;border:1px solid #A8D3B8;border-radius:12px;padding:12px;margin:12px 0}
+.nota-enf b{display:block;font-size:13px;color:var(--verde);margin-bottom:2px}
+.q{border:1px solid var(--linha);border-radius:14px;padding:14px;margin:14px 0}
+.q h2{font-size:17px;margin:0 0 4px}
+.q .antes{font-size:13px;color:var(--tinta2);margin-bottom:8px}
+.q .obs{font-size:14px;background:#FFF6E0;border-radius:8px;padding:6px 8px;margin:6px 0 10px}
+.op{display:block;width:100%;text-align:left;border:1px solid var(--linha);background:#fff;border-radius:10px;padding:11px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.op.on{border-color:var(--verde);background:#eaf3ee;box-shadow:inset 0 0 0 1px var(--verde)}
+textarea,input[type=text]{width:100%;border:1px solid var(--linha);border-radius:10px;padding:10px;font:inherit}
+.bt{display:block;width:100%;border:0;border-radius:12px;background:var(--verde);color:#fff;font:inherit;font-weight:700;padding:14px;margin-top:16px;cursor:pointer}
+.bt:disabled{opacity:.45;cursor:default}
+.prev{max-width:100%;border-radius:10px;margin-top:8px}
+.fim{text-align:center;padding:30px 10px}.fim .ok{font-size:46px}
+.it{font-size:13px;color:var(--tinta2)}
+</style>
+</head>
+<body>
+<div class="tel">
+  <div class="topo"><i></i><div><b>De Olho na Pele</b><small>Example municipality</small></div></div>
+  <div class="demo">Research demo · made-up case · nothing leaves this browser</div>
+  <main id="m"></main>
+</div>
+<script>
+function esc(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function hoje(){ return new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'}); }
+var R, P;
+</script>
+<script src="../../rede-demo.js"></script>
+<script>
+R=redeCarrega(); P=R.P;
+var qs=new URLSearchParams(location.search), pid=+qs.get('p'), rid=qs.get('r');
+var p=P.filter(function(x){return x.id===pid;})[0], rv=p&&p.rev;
+var RESP={}, FOTO=null, m=document.getElementById('m');
+function tela(){
+  if(!p||!rv||rv.id!==rid){ m.innerHTML='<div class="fim"><div class="ok">✓</div><h1>Nothing to review</h1><p>This request was already answered or cancelled by the health post. If you have a question, talk to the nursing team.</p></div>'; return; }
+  if(rv.estado!=='aguarda'){ m.innerHTML='<div class="fim"><div class="ok">✓</div><h1>Already sent</h1><p>You sent these answers on '+esc(rv.resp||'')+'. Thank you!</p></div>'; return; }
+  var h='<h1>Hello, '+esc(p.n.split(' ')[0])+'!</h1><p>The health post team looked at what you sent about your <b>'+esc(p.l)+'</b> and asked you to answer again. It only takes a minute.</p>';
+  if(rv.obs) h+='<div class="nota-enf"><b>Note from the nursing team</b>'+esc(rv.obs)+'</div>';
+  rv.itens.forEach(function(it,i){
+    var ops=OPC[it.op];
+    h+='<div class="q"><h2>'+esc(it.q)+'</h2><div class="antes">Your previous answer: '+esc(it.antes)+'</div>'+(it.obs?'<div class="obs">'+esc(it.obs)+'</div>':'')+
+      (ops?ops.map(function(o,j){ return '<button type="button" class="op'+(RESP[i]===o?' on':'')+'" onclick="esc1('+i+','+j+')">'+esc(o)+'</button>'; }).join(''):'<textarea rows="2" oninput="RESP['+i+']=this.value.trim();confere()" placeholder="Write your answer">'+esc(RESP[i]||'')+'</textarea>')+'</div>';
+  });
+  if(rv.foto) h+='<div class="q"><h2>A new photo of this lesion</h2>'+(rv.foto.obs?'<div class="obs">'+esc(rv.foto.obs)+'</div>':'')+'<p class="it">Stick the yellow dot beside the lesion, without touching it, and take the photo without zoom.</p><input type="file" accept="image/*" capture="environment" onchange="pegaFoto(this)">'+(FOTO?'<img class="prev" src="'+FOTO+'" alt="Your new photo">':'')+'</div>';
+  h+='<button class="bt" id="env" onclick="envia()" disabled>Send to the health post</button><p class="it" style="margin-top:10px">Your answers replace the old ones in your record. The old ones are kept, so the team can see what changed.</p>';
+  m.innerHTML=h; confere();
+}
+function esc1(i,j){ RESP[i]=OPC[rv.itens[i].op][j]; tela(); }
+function confere(){ var ok=rv.itens.every(function(it,i){return RESP[i];})&&(!rv.foto||FOTO); var b=document.getElementById('env'); if(b) b.disabled=!ok; }
+function pegaFoto(inp){ var f=inp.files&&inp.files[0]; if(!f) return; var rd=new FileReader(); rd.onload=function(){ var im=new Image(); im.onload=function(){ var k=Math.min(1,800/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext('2d').drawImage(im,0,0,c.width,c.height); FOTO=c.toDataURL('image/jpeg',0.8); tela(); }; im.src=rd.result; }; rd.readAsDataURL(f); }
+function envia(){
+  var d=hoje(), t0=termometros(p);
+  rv.itens.forEach(function(it,i){
+    var alvo; if(it.sec==='pes'){ alvo=pessoaDe(p).corr=pessoaDe(p).corr||{}; } else { alvo=p.corr=p.corr||{}; }
+    alvo[it.k]={a:RESP[i],antes:it.antes,quando:d};
+  });
+  rv.estado='respondido'; rv.resp=d; rv.respostas=rv.itens.map(function(it,i){return {q:it.q,antes:it.antes,a:RESP[i]};}); if(FOTO) rv.fotoNova=FOTO;
+  var t1=termometros(p), nm={abc:'ABCDE',efg:'EFG',blk:'Reference-photo block',rf:'Risk factors'}, dif=[];
+  Object.keys(nm).forEach(function(k){ if(t0[k]!==t1[k]) dif.push(nm[k]+' '+(t0[k]==null?'—':t0[k])+' → '+(t1[k]==null?'—':t1[k])); });
+  if(dif.length) rv.term=dif.join('; ')+' ('+d+')';
+  var mud=rv.respostas.map(function(x){return x.q+': '+x.a+' (before: '+x.antes+')';}).join('; ');
+  p.m=p.m||[]; p.m.unshift(M('pac',p.n+' (patient)','I answered again'+(FOTO?' and sent a new photo':'')+'. '+mud,d,'aguarda','enf'));
+  p.h.push(d+' · '+fichaCod(p,P)+' · The patient answered again'+(FOTO?' and sent a new photo':'')+': '+mud);
+  if(rv.term) p.h.push(d+' · '+fichaCod(p,P)+' · Attention thermometers changed after the correction: '+rv.term);
+  if(p.med&&!/^enf_/.test(p.cat)) p.m.unshift(M('enf','Nursing · Example health post','Corrected answers from the patient arrived after your assessment ('+d+'). '+mud+(rv.term?' Thermometers: '+rv.term+'.':''),d,'aguarda','med'));
+  redeSalva(R);
+  m.innerHTML='<div class="fim"><div class="ok">✓</div><h1>Thank you, '+esc(p.n.split(' ')[0])+'!</h1><p>Your answers went to the health post. The nursing team and the doctor already see the new answers in your record.</p><p class="it">Demonstration: go back to the nursing tab to see the answers arrive.</p></div>';
+}
+tela();
+</script>
+</body>
+</html>
