@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>De Olho na Pele · meu painel</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--verde:#1f4d3a;--verde2:#2f7a5c;--fundo:#f3f2ee;--tinta:#1d211f;--tinta2:#5c625f;--linha:#dcd9d1;--aviso:#FFF6E0;--acao:#FDF1DC}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.tel{max-width:430px;margin:0 auto;min-height:100vh;background:#fff;box-shadow:0 0 0 1px var(--linha)}
+.topo{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--linha)}
+.topo i{width:26px;height:26px;border-radius:50%;background:var(--verde2);box-shadow:inset 0 0 0 6px #d8ece2;flex:none}
+.topo b{display:block}.topo small{color:var(--tinta2)}
+.topo .lk{margin-left:auto}
+.demo{background:var(--aviso);color:#6b5414;font-size:13px;text-align:center;padding:6px 12px}
+main{padding:14px 16px 40px}
+h1{font-size:22px;margin:4px 0 6px}
+h2{font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--tinta2);margin:22px 0 8px}
+h3{font-size:17px;margin:0 0 4px}
+.banner{border:1px dashed #9cb8aa;background:#f2f8f4;border-radius:14px;padding:12px 14px;margin:10px 0}
+.banner .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:#fff;border:1px solid #9cb8aa;color:var(--verde);border-radius:99px;padding:1px 8px;margin-bottom:4px}
+.cx{border:1px solid var(--linha);border-radius:14px;padding:13px 14px;margin:10px 0;background:#fff}
+.cx.acao{background:var(--acao);border-color:#E8C88A}
+.cx .rot{font-size:12px;font-weight:700;color:#8a5a12;text-transform:uppercase;letter-spacing:.04em}
+.cx .sub{font-size:14px;color:var(--tinta2)}
+.ficha .letra{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--verde);color:#fff;font-weight:700;font-size:13px;margin-right:6px}
+.st{font-size:14px;background:#f1f0ec;border-radius:8px;padding:6px 9px;margin:8px 0}
+.lt{list-style:none;padding:0;margin:8px 0 0;border-left:2px solid #cfe2d7}
+.lt li{padding:3px 0 3px 12px;font-size:14px;position:relative}
+.lt li:before{content:"";position:absolute;left:-6px;top:10px;width:10px;height:10px;border-radius:50%;background:#cfe2d7}
+.lt b{color:var(--tinta2);font-weight:600;margin-right:4px}
+.bt{display:block;width:100%;border:0;border-radius:12px;background:var(--verde);color:#fff;font:inherit;font-weight:700;padding:13px;margin-top:12px;cursor:pointer}
+.bt.claro{background:#fff;color:var(--verde);box-shadow:inset 0 0 0 1px var(--verde)}
+.bt:disabled{opacity:.45;cursor:default}
+.lk{background:none;border:0;color:var(--verde2);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:4px 0}
+.op{display:block;width:100%;text-align:left;border:1px solid var(--linha);background:#fff;border-radius:10px;padding:10px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.op.on{border-color:var(--verde);background:#eaf3ee;box-shadow:inset 0 0 0 1px var(--verde)}
+textarea,input[type=text],input[type=tel],select{width:100%;border:1px solid var(--linha);border-radius:10px;padding:10px;font:inherit;margin:4px 0}
+label.ck{display:flex;gap:8px;align-items:flex-start;font-size:15px;margin:8px 0}
+.obs{font-size:14px;background:#FFF6E0;border-radius:8px;padding:6px 8px;margin:6px 0}
+.obs.nao{background:#FBE3E1}
+.nota-enf{background:#EAF5EE;border:1px solid #A8D3B8;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:15px}
+.nota-enf b{display:block;font-size:13px;color:var(--verde)}
+.it{font-size:13px;color:var(--tinta2)}
+.prev{max-width:100%;border-radius:10px;margin-top:8px}
+canvas.ass{width:100%;height:140px;border:1px dashed #9a9a92;border-radius:10px;background:#fcfcfa;touch-action:none}
+.pessoas button{display:block;width:100%;text-align:left;border:1px solid var(--linha);background:#fff;border-radius:10px;padding:10px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.voltar{margin:0 0 6px}
+.cx.vazio{color:var(--tinta2);font-size:14px;background:#fafaf8}
+.cx.nova{border:1.5px solid var(--verde2);background:#f2f8f4}
+.cx.nova h3{color:var(--verde)}
+select{width:100%;padding:10px;border:1px solid var(--linha);border-radius:10px;font:inherit;margin:4px 0 10px}
+.banner.sol{border-color:#e0b46a;background:#fff8ec}
+.banner.sol .tag{border-color:#e0b46a;color:#8a5a12}
+.dl{position:relative;display:flex;gap:6px;align-items:center;border-radius:16px;padding:14px 10px 14px 16px;margin:10px 0;background:linear-gradient(135deg,#FFE066 0%,#FFC078 55%,#FFA94D 100%);overflow:hidden}
+.dl:before{content:'';position:absolute;left:-30px;bottom:-40px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.25)}
+.dl .tx{flex:1;position:relative}
+.dl .tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:rgba(255,255,255,.75);color:#8a3b00;border-radius:999px;padding:2px 8px;margin-bottom:6px}
+.dl .tit{font-size:24px;line-height:1.05;font-weight:800;color:#B33A00;letter-spacing:.02em;text-transform:uppercase;margin:2px 0 6px}
+.dl .msg{font-size:14px;line-height:1.35;color:#5a2a00}
+.dl-svg{width:118px;height:126px;flex:none;position:relative}
+</style>
+</head>
+<body>
+<div class="tel">
+  <div class="topo"><i></i><div><b>De Olho na Pele</b><small id="sub">Meu painel</small></div></div>
+  <div class="demo">Demonstração de pesquisa · casos inventados · nada sai deste navegador</div>
+  <main id="m"></main>
+</div>
+<script>
+function esc(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function hoje(){ return new Date().toLocaleDateString('pt-BR',{day:'numeric',month:'short'}); }
+var R, P;
+</script>
+<script src="../../../rede-demo.js"></script>
+<script>
+PAC_STATUS={enf_conferir:'Com a enfermagem: conferindo o que você enviou',enf_parou:'Você começou e não terminou',ex_exames:'Os exames chegaram; a equipe está olhando',ex_dermo:'A equipe está olhando a foto de perto feita no posto',ex_fotos:'A sua foto nova chegou; a equipe está olhando',mp_enviados:'A enfermagem pediu algo a você',mp_devolvidos:'A enfermagem está olhando o que você enviou',mp_orient:'Orientação dada; siga o que a enfermagem disse',mp_semresp:'Esperando você: a enfermagem pediu algo',fu_tempo:'Acompanhamento: uma foto nova mais adiante',fu_presencial:'Uma ida ao posto de saúde',fechados:'Fechada',q_medico:'Em avaliação',n_sumidos:'A enfermagem está tentando falar com você'};
+pacStatus=function(p){
+  if(p.aut&&p.aut.est==='ret') return 'Autorização retirada: esta ficha saiu das filas';
+  if(sensPendentes(p).length) return 'A sua ficha está com a equipe. A enfermagem vai conversar com você.';
+  var c=p.cat||'';
+  if(c==='bi_aguarda'||c==='bi_agendada') return 'Biópsia'+(p.sessao?' marcada para '+p.sessao:' sendo marcada')+(p.recusa?' · você decidiu não fazer':'');
+  if(c==='bi_espera') return 'Biópsia feita; esperando o resultado';
+  if(c==='bi_laudos') return 'O resultado da biópsia chegou; a enfermagem está acompanhando';
+  if(c==='en_onco') return 'Encaminhada à oncologia; a enfermagem está acompanhando';
+  if(c==='en_cir') return 'Encaminhada à cirurgia; a enfermagem está acompanhando';
+  return PAC_STATUS[c]||'Com a equipe';
+};
+PAC_CK={'Photo taken':'Você enviou as fotos','Photos sent from the app':'Você enviou as fotos','Nursing check':'A enfermagem conferiu o que você enviou','Complementary exams in':'Os exames chegaram','Dermoscopy taken':'Foto de perto feita no posto','New photo of the same lesion':'Nova foto da mesma lesão','Second photo with the ball':'Segunda foto com a bolinha amarela','Treatment plan defined':'A equipe definiu o que fazer','Assessed by the doctor':'O médico avaliou','Guidance given':'A enfermagem orientou você'};
+</script>
+<script>
+R=redeCarrega(); P=R.P;
+var qs=new URLSearchParams(location.search), PES=qs.get('pes')!=null?+qs.get('pes'):null, VISTA=qs.get('f')?{tipo:'corr',id:+qs.get('f')}:null;
+var m=document.getElementById('m'), RESP={}, FOTO=null, SIG=null;
+/* old WhatsApp links (../revisar/?p=ID&r=RID) arrive here too */
+if(PES==null&&qs.get('p')){ var _p=P.filter(function(x){return x.id===+qs.get('p');})[0]; if(_p){ PES=_p.pes; VISTA={tipo:'corr',id:_p.id}; } }
+function meu(){ try{ return JSON.parse(localStorage.getItem('dop_pac_cad')||'null'); }catch(e){ return null; } }
+function fichas(){ if(!R.P) return []; return P.filter(function(p){return p.pes===PES;}).sort(function(a,b){return a.id-b.id;}); }
+function F(id){ return P.filter(function(p){return p.id===id;})[0]; }
+function salva(){ cadSync(R); redeSalva(R); }
+function ir(v){ VISTA=v; RESP={}; FOTO=null; SIG=null; tela(); window.scrollTo(0,0); }
+
+/* actions waiting for the patient, per record: they go to the top */
+function acoes(p){
+  var a=[]; if(p.aut&&p.aut.est==='ret') return a;
+  var rv=p.rev; if(rv&&(rv.estado==='aguarda'||rv.estado==='reaberto')){ var n=rv.itens.filter(function(it){return it.ok!==true;}).length;
+    a.push({t:(rv.estado==='reaberto'?'Ainda não resolvido: ':'')+'a enfermagem pediu que você confira '+(n?n+' resposta'+(n>1?'s':''):'')+(n&&rv.foto&&!rv.fotoOk?' e ':'')+(rv.foto&&!rv.fotoOk?'tire uma foto nova':''),v:{tipo:'corr',id:p.id}}); }
+  (p.qinf||[]).forEach(function(q,i){ if(!q.resp) a.push({t:'O médico mandou uma pergunta para você. Você pode responder uma vez.',v:{tipo:'qinf',id:p.id,i:i}}); });
+  if(/^bi_(aguarda|agendada)$/.test(p.cat)&&comunicado(p,'bio')){ p.bio=p.bio||{};
+    if(!(p.bio.prep&&p.bio.prep.conf)) a.push({t:'Biópsia: leia como se preparar e confirme que vem',v:{tipo:'prep',id:p.id}});
+    else if(!p.bio.termo) a.push({t:'Biópsia: leia e assine o termo de consentimento',v:{tipo:'termo',id:p.id}}); }
+  (p.exPed||[]).forEach(function(x,i){ if(x.est==='pedido') a.push({t:'A enfermagem pediu um exame: '+x.nome+'. Mande o resultado aqui quando tiver.',v:{tipo:'exame',id:p.id,i:i}}); });
+  return a;
+}
+function letra(p){ return fichaLetra(p,P); }
+
+function tela(){
+  if(PES==null){ var me=meu(); if(me){ if(me.pes==null){ me.pes=900+Math.floor(Math.random()*90); R.PES=R.PES||{}; R.PES[me.pes]={corr:{},hist:me.dt,cad:{n:me.nome||'Você',i:me.idade||'',tel:me.tel||'',end:'',posto:'Seu posto de saúde',mun:'',wa:true,cel:true}}; redeSalva(R); try{ localStorage.setItem('dop_pac_cad',JSON.stringify(me)); }catch(e){} } PES=me.pes; } }
+  if(PES==null){ return escolher(); }
+  var L=fichas(), cad=pesCad(R,PES).cad;
+  document.getElementById('sub').textContent=cad.posto||'Meu painel';
+  if(VISTA) return vista(VISTA);
+  var h='<h1>Olá, '+esc(String(cad.n||'').split(' ')[0])+'!</h1>';
+  h+='<div class="banner"><span class="tag">Exemplo · cada serviço decide esta mensagem</span><div>Olhe a sua pele uma vez por mês, com boa luz. Se uma mancha mudar, sangrar ou não cicatrizar, avise o seu posto de saúde.</div></div>';
+  h+='<div class="dl"><div class="tx"><span class="tag">Exemplo · cada serviço decide esta mensagem</span><div class="tit">Dezembro<br>Laranja</div><div class="msg">Prevenção do câncer de pele: não abuse do sol, se proteja. Se notar qualquer coisa fora do comum na sua pele, use o aplicativo ou procure o médico.</div></div><svg class="dl-svg" viewBox="0 0 140 150" aria-hidden="true"><circle cx="112" cy="26" r="15" fill="#FFD23F"/><g stroke="#FFD23F" stroke-width="3" stroke-linecap="round"><line x1="112" y1="3" x2="112" y2="8"/><line x1="112" y1="44" x2="112" y2="49"/><line x1="89" y1="26" x2="94" y2="26"/><line x1="130" y1="26" x2="135" y2="26"/><line x1="96" y1="10" x2="99" y2="13"/><line x1="125" y1="39" x2="128" y2="42"/><line x1="96" y1="42" x2="99" y2="39"/><line x1="125" y1="13" x2="128" y2="10"/></g><path d="M8 74 Q48 22 92 74 Z" fill="#E8590C"/><path d="M8 74 Q22 60 36 74 Q50 60 64 74 Q78 60 92 74" fill="#FF922B"/><path d="M50 30 L50 120 Q50 132 40 130" fill="none" stroke="#7A3E0F" stroke-width="3.5" stroke-linecap="round"/><rect x="80" y="82" width="34" height="56" rx="7" fill="#fff"/><rect x="86" y="72" width="22" height="12" rx="3" fill="#E8590C"/><circle cx="97" cy="108" r="8" fill="#FFB703"/><g stroke="#FFB703" stroke-width="2" stroke-linecap="round"><line x1="97" y1="95" x2="97" y2="98"/><line x1="97" y1="118" x2="97" y2="121"/><line x1="84" y1="108" x2="87" y2="108"/><line x1="107" y1="108" x2="110" y2="108"/></g><text x="97" y="132" font-size="7" font-weight="700" fill="#E8590C" text-anchor="middle" font-family="system-ui,sans-serif">FPS 30+</text><path d="M14 146 Q26 128 40 146 Z" fill="#FF922B" opacity=".55"/><path d="M118 146 Q128 132 138 146 Z" fill="#FF922B" opacity=".55"/></svg></div>';
+  h+='<div class="cx nova"><h3>Fazer uma nova consulta</h3><p class="it" style="margin:2px 0 10px">Para uma mancha, pinta, caroço ou ferida nova. Cada queixa é uma ficha própria, com a sua autorização, perguntas e foto. O seu cadastro não é pedido de novo'+(cad?'; a sua história, só depois de um mês':'')+'.</p><button class="bt" onclick="novaQueixa()">+ Nova queixa</button></div>';
+  var todas=[]; L.forEach(function(p){ acoes(p).forEach(function(a){ a.p=p; todas.push(a); }); });
+  h+='<h2>Para você fazer</h2>'; if(!todas.length) h+='<div class="cx vazio">Nada pendente. Aqui aparecem as respostas ou a foto que a enfermagem pedir para você corrigir, uma pergunta do médico, o preparo e o termo da biópsia, e exames para enviar.</div>';
+  if(todas.length){ todas.forEach(function(a,k){ h+='<div class="cx acao"><div class="rot">Ficha '+letra(a.p)+' · '+esc(tituloPac(a.p))+'</div><div>'+esc(a.t)+'</div><button class="bt" onclick=\'ir('+JSON.stringify(a.v)+')\'>Abrir</button></div>'; }); }
+  var dias=[]; L.forEach(function(p){ if(p.sessao&&/^bi_/.test(p.cat)&&comunicado(p,'bio')&&!p.recusa) dias.push({p:p,t:'Biópsia · '+p.sessao}); if(p.cat==='fu_presencial') dias.push({p:p,t:'Ida ao posto de saúde · a enfermagem avisa o dia'}); if(p.cat==='fu_tempo') dias.push({p:p,t:'Nova foto desta lesão · '+(p.it||'mais adiante')}); });
+  h+='<h2>Datas</h2>'; if(!dias.length) h+='<div class="cx vazio">Nenhuma data ainda. Aqui aparecem os dias de biópsia, as idas ao posto de saúde e quando tirar uma nova foto de uma lesão.</div>';
+  if(dias.length){ dias.forEach(function(d){ h+='<div class="cx"><b>'+esc(d.t)+'</b><div class="sub">Ficha '+letra(d.p)+' · '+esc(tituloPac(d.p))+'</div></div>'; }); }
+  h+='<h2>Minhas queixas</h2>'; if(!L.length) h+='<div class="cx vazio">Você ainda não tem nenhuma queixa. Cada queixa que você enviar aparece aqui, e você acompanha cada passo: quando a enfermagem viu, quando foi ao médico, o que foi decidido.</div>';
+  if(L.length){ L.forEach(function(p){ h+='<div class="cx ficha"><h3><span class="letra">'+letra(p)+'</span>'+esc(tituloPac(p))+'</h3><div class="st">'+esc(pacStatus(p))+'</div><button class="lk" onclick=\'ir({tipo:"ficha",id:'+p.id+'})\'>Ver tudo desta ficha ›</button></div>'; }); }
+  var ex=[]; L.forEach(function(p){ (p.exPed||[]).forEach(function(x){ if(x.est!=='pedido') ex.push({p:p,x:x}); }); });
+  h+='<h2>Meus exames e documentos</h2>'; if(!ex.length) h+='<div class="cx vazio">Nenhum exame ainda. Aqui aparecem os exames que a enfermagem pedir e os documentos que você enviar.</div>';
+  if(ex.length){ ex.forEach(function(e){ h+='<div class="cx"><b>'+esc(e.x.nome)+'</b> · '+(e.x.est==='enviado'?'enviado, a enfermagem está conferindo':'conferido pela enfermagem')+'<div class="sub">Ficha '+letra(e.p)+' · pedido em '+esc(e.x.dt)+'</div></div>'; }); }
+  h+='<button class="bt claro" onclick=\'ir({tipo:"doc"})\'>Enviar documento ou exame</button>';
+  h+='<button class="bt claro" onclick=\'ir({tipo:"cad"})\'>Alterar meu cadastro</button>';
+  h+='<p class="it" style="margin-top:22px">Tudo o que você envia vai para a enfermagem do seu posto de saúde. Quem avalia a sua pele é sempre o médico, por meio da enfermagem. O aplicativo não dá diagnóstico.</p>';
+  if(qs.get('pes')==null&&meu()) h+='<p class="it">Demonstração: <button class="lk" onclick="try{localStorage.removeItem(\'dop_pac_cad\')}catch(e){};location.href=\'../../?inicio=1\'">começar de novo como outra pessoa</button> · <button class="lk" onclick="try{localStorage.removeItem(\'dop_pac_cad\')}catch(e){};PES=null;tela()">ver as pessoas de exemplo</button></p>';
+  if(qs.get('pes')!=null) h+='<p class="it">Demonstração: você está vendo o painel como esta pessoa o vê. <button class="lk" onclick="PES=null;history.replaceState(null,\'\',location.pathname);tela()">Escolher outro exemplo</button></p>';
+  m.innerHTML=h;
+}
+function escolher(){
+  var vis={}, h='<h1>Meu painel</h1><p>No aplicativo real, o painel abre para a pessoa que se cadastrou neste celular. Nesta demonstração, escolha uma pessoa de exemplo para ver o painel como ela vê.</p><div class="pessoas">';
+  P.forEach(function(p){ if(vis[p.pes]) return; vis[p.pes]=1; var n=fichasDe(p,P).length; h+='<button onclick="PES='+p.pes+';tela()"><b>'+esc(p.n)+'</b> · '+n+' ficha'+(n>1?'s':'')+'</button>'; });
+  h+='</div><p class="it">Sugestões: Clara V. (duas fichas, uma correção pendente), Raul D. (um passo sensível ainda não comunicado), Sônia T. (preparo e termo da biópsia), Antônio R. (uma ficha com a autorização retirada), Maria S. (uma pergunta do médico). Os casos de exemplo estão em inglês.</p>';
+  m.innerHTML=h;
+}
+function novaQueixa(){ var cad=pesCad(R,PES); location.href='../../?nova=1&pes='+PES+'&hist='+encodeURIComponent(cad.hist||''); }
+function topoVolta(){ return '<p class="voltar"><button class="lk" onclick="ir(null)">‹ Meu painel</button></p>'; }
+
+function vista(v){
+  var p=v.id!=null?F(v.id):null, h=topoVolta();
+  if(v.tipo==='ficha'){
+    h+='<h1><span class="letra" style="display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--verde);color:#fff;font-size:15px;margin-right:6px">'+letra(p)+'</span>'+esc(tituloPac(p))+'</h1><div class="st">'+esc(pacStatus(p))+'</div>';
+    acoes(p).forEach(function(a){ h+='<div class="cx acao"><div>'+esc(a.t)+'</div><button class="bt" onclick=\'ir('+JSON.stringify(a.v)+')\'>Abrir</button></div>'; });
+    h+='<h2>O que aconteceu</h2><ul class="lt">'+pacLinha(p).map(function(e){ return '<li><b>'+esc(e.dt||'')+'</b>'+esc(e.t)+'</li>'; }).join('')+'</ul>';
+    var msE=(p.m||[]).filter(function(x){return x.de==='enf'&&x.para==='pac';}); if(msE.length) h+='<h2>Da enfermagem</h2>'+msE.map(function(x){ return '<div class="nota-enf"><b>'+esc(x.dt)+'</b>'+esc(x.t)+'</div>'; }).join('');
+    if(p.aut&&p.aut.est!=='ret') h+='<h2>Escrever à enfermagem</h2><textarea id="msg" rows="2" placeholder="Sua mensagem sobre esta ficha"></textarea><button class="bt claro" onclick="manda('+p.id+')">Enviar à enfermagem</button>';
+    h+='<h2>Minha autorização desta ficha</h2><div class="cx">'+(p.aut&&p.aut.est==='ret'?'Você retirou em '+esc(p.aut.ret)+'. Esta ficha saiu das filas; as suas outras fichas continuam.':'Dada em '+esc(p.aut&&p.aut.dt)+' para as fotos e respostas desta lesão.<br><button class="lk" onclick="alert(\'Demonstração: aqui a pessoa vê os dados guardados nesta ficha e pode pedir à enfermagem que corrija algo.\')">Ver meus dados / pedir correção</button><br><button class="lk" onclick="retira('+p.id+')">Retirar a autorização desta ficha</button>')+'</div>';
+    m.innerHTML=h; return;
+  }
+  if(v.tipo==='corr') return corr(p,h);
+  if(v.tipo==='qinf'){ var q=p.qinf[v.i];
+    h+='<h1>Uma pergunta do médico</h1><div class="nota-enf"><b>O médico escreveu ('+esc(q.dt)+')</b>'+esc(q.t)+'</div>'+(q.resp?'<p>Você respondeu em '+esc(q.rdt)+': '+esc(q.resp)+'</p>':'<textarea id="qr" rows="3" placeholder="Sua resposta"></textarea><p class="it">Você pode responder esta mensagem uma vez. Para qualquer outra coisa, escreva à enfermagem.</p><button class="bt" onclick="respQ('+p.id+','+v.i+')">Enviar minha resposta</button>');
+    m.innerHTML=h; return; }
+  if(v.tipo==='prep'){
+    h+='<h1>Preparo para a biópsia</h1><div class="banner"><span class="tag">Exemplo · o texto é do serviço e do médico</span><ul style="margin:6px 0 0;padding-left:18px"><li>Se você toma AAS ou outro remédio que afina o sangue, siga o que a enfermagem disse. Não pare por conta própria.</li><li>Coma normalmente. Traga um documento com foto, o cartão do SUS e um acompanhante.</li><li>Dia: '+esc(p.sessao||'a enfermagem vai confirmar')+'.</li></ul></div>'+
+      '<label class="ck"><input type="checkbox" id="pl" onchange="document.getElementById(\'pc\').disabled=!this.checked"> Li como me preparar</label><button class="bt" id="pc" disabled onclick="confPrep('+p.id+')">Confirmo que vou</button><p class="it">Se não puder vir, escreva à enfermagem. Sem celular, a confirmação é feita no posto de saúde.</p>';
+    m.innerHTML=h; return; }
+  if(v.tipo==='termo'){
+    h+='<h1>Termo de consentimento da biópsia</h1><div class="cx" style="max-height:220px;overflow:auto;font-size:14px"><span class="tag" style="font-size:11px;font-weight:700;color:var(--verde)">TEXTO DE EXEMPLO</span><p>Fui informado de que um pedacinho da lesão será retirado para exame, com anestesia local, no posto de saúde. Fui informado dos efeitos possíveis (dor, sangramento, uma pequena cicatriz) e de que posso tirar dúvidas e mudar de ideia antes do procedimento.</p></div>'+
+      '<label class="ck"><input type="checkbox" id="tl" onchange="confT()"> Li o termo e concordo</label><p class="it" style="margin:0">Assine com o dedo:</p><canvas class="ass" id="cv" width="800" height="280"></canvas><button class="lk" onclick="limpaAss()">Limpar</button>'+
+      '<button class="bt" id="tb" disabled onclick="assina('+p.id+')">Assinar</button><p class="it">Assinatura digital ou em papel, como a lei e o serviço decidirem. Assinar não substitui a sua conversa com a equipe. Sem celular, você assina no posto de saúde.</p>';
+    m.innerHTML=h; assIni(); return; }
+  if(v.tipo==='exame'){ var x=p.exPed[v.i];
+    h+='<h1>'+esc(x.nome)+'</h1><p>A enfermagem pediu este exame em '+esc(x.dt)+'. Quando tiver o resultado, mande aqui uma foto ou o arquivo. Ele vai para a enfermagem, que confere e encaminha.</p><input type="file" accept="image/*,application/pdf" onchange="pegaFoto(this)">'+(FOTO&&/^data:image/.test(FOTO)?'<img class="prev" src="'+FOTO+'" alt="Seu exame">':'')+'<button class="bt" '+(FOTO?'':'disabled')+' onclick="enviaEx('+p.id+','+v.i+')">Enviar à enfermagem</button>';
+    m.innerHTML=h; return; }
+  if(v.tipo==='doc'){ var LL=fichas().filter(function(f){return !(f.aut&&f.aut.est==='ret');});
+    h+='<h1>Enviar documento ou exame</h1>';
+    if(!LL.length){ h+='<p>Para enviar um documento, faça primeiro uma consulta: o documento entra na ficha daquela queixa.</p><button class="bt" onclick="novaQueixa()">+ Nova queixa</button>'; m.innerHTML=h; return; }
+    h+='<p>Um resultado, um laudo ou outro documento. Ele vai para a enfermagem, que confere e encaminha.</p><label>É sobre qual queixa?<select id="d_f">'+LL.map(function(f){return '<option value="'+f.id+'">Ficha '+letra(f)+' · '+esc(tituloPac(f))+'</option>';}).join('')+'</select></label><label>O que é?<input type="text" id="d_n" placeholder="ex.: exame de sangue, laudo de outro médico"></label><input type="file" accept="image/*,application/pdf" onchange="pegaFoto(this)">'+(FOTO&&/^data:image/.test(FOTO)?'<img class="prev" src="'+FOTO+'" alt="Seu documento">':'')+'<button class="bt" '+(FOTO?'':'disabled')+' onclick="enviaDoc()">Enviar à enfermagem</button>';
+    m.innerHTML=h; return; }
+  if(v.tipo==='cad'){ var c=pesCad(R,PES).cad;
+    h+='<h1>Meu cadastro</h1><p class="it">É o mesmo para todas as suas fichas: mudar aqui muda em todas.</p><label>Telefone<input type="tel" id="c_tel" value="'+esc(c.tel)+'"></label><label>Endereço<input type="text" id="c_end" value="'+esc(c.end)+'"></label><label>Posto de saúde<input type="text" id="c_posto" value="'+esc(c.posto)+'"></label><label class="ck"><input type="checkbox" id="c_wa" '+(c.wa?'checked':'')+'> Este número recebe WhatsApp</label><label class="ck"><input type="checkbox" id="c_cel" '+(c.cel!==false?'checked':'')+'> Eu mesmo uso celular</label><button class="bt" onclick="salvaCad()">Salvar</button>';
+    m.innerHTML=h; return; }
+  m.innerHTML=h;
+}
+/* the correction tab: only the points the nursing team asked for */
+function corr(p,h){
+  var rv=p.rev;
+  if(!rv||(rv.estado!=='aguarda'&&rv.estado!=='reaberto')){ m.innerHTML=h+'<h1>Nada para corrigir</h1><p>'+(rv&&rv.estado==='respondido'?'Você enviou suas respostas em '+esc(rv.resp)+'. A enfermagem está olhando.':'Não há nada pendente nesta ficha.')+'</p>'; return; }
+  h+='<h1>Para você corrigir</h1><p>Ficha '+letra(p)+' · <b>'+esc(tituloPac(p))+'</b>. Mudar estas respostas muda só esta ficha'+(rv.itens.some(function(it){return it.sec==='pes';})?', menos a sua história, que é a mesma em todas as suas fichas':'')+'.</p>';
+  if(rv.obs) h+='<div class="nota-enf"><b>Da enfermagem</b>'+esc(rv.obs)+'</div>';
+  rv.itens.forEach(function(it,i){ if(it.ok===true) return; var ops=OPC[it.op];
+    h+='<div class="cx"><h3>'+esc(it.q)+'</h3><div class="it">Sua resposta agora: '+esc(it.antes)+'</div>'+(it.obs?'<div class="obs">'+esc(it.obs)+'</div>':'')+(it.ok===false?'<div class="obs nao"><b>Ainda não resolvido.</b> '+esc(it.obs2||'')+'</div>':'')+
+      (ops?ops.map(function(o,j){ return '<button type="button" class="op'+(RESP[i]===o?' on':'')+'" onclick="esc1('+p.id+','+i+','+j+')">'+esc(o)+'</button>'; }).join(''):'<textarea rows="2" oninput="RESP['+i+']=this.value.trim();confere('+p.id+')" placeholder="Escreva a sua resposta">'+esc(RESP[i]||'')+'</textarea>')+'</div>'; });
+  if(rv.foto&&!rv.fotoOk) h+='<div class="cx"><h3>Uma foto nova desta lesão</h3>'+(rv.foto.obs?'<div class="obs">'+esc(rv.foto.obs)+'</div>':'')+(rv.fotoNaoObs?'<div class="obs nao"><b>Ainda não resolvido.</b> '+esc(rv.fotoNaoObs)+'</div>':'')+'<p class="it">Cole a bolinha amarela ao lado da lesão, sem encostar nela, e tire a foto sem zoom.</p><input type="file" accept="image/*" capture="environment" onchange="pegaFoto(this,'+p.id+')">'+(FOTO?'<img class="prev" src="'+FOTO+'" alt="Sua foto nova">':'')+'</div>';
+  h+='<button class="bt" id="env" disabled onclick="enviaCorr('+p.id+')">Enviar à enfermagem</button><p class="it">As suas respostas antigas ficam guardadas, para a equipe ver o que mudou. A enfermagem avisa se está tudo resolvido.</p>';
+  m.innerHTML=h; confere(p.id);
+}
+function esc1(id,i,j){ RESP[i]=OPC[F(id).rev.itens[i].op][j]; corr(F(id),topoVolta()); }
+function confere(id){ var rv=F(id).rev, ok=rv.itens.every(function(it,i){return it.ok===true||RESP[i];})&&(!rv.foto||rv.fotoOk||FOTO); var b=document.getElementById('env'); if(b) b.disabled=!ok; }
+function pegaFoto(inp,id){ var f=inp.files&&inp.files[0]; if(!f) return; var rd=new FileReader();
+  rd.onload=function(){ if(!/^image\//.test(f.type)){ FOTO=rd.result; tela(); return; } var im=new Image(); im.onload=function(){ var k=Math.min(1,800/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext('2d').drawImage(im,0,0,c.width,c.height); FOTO=c.toDataURL('image/jpeg',0.8); if(id!=null) corr(F(id),topoVolta()); else tela(); }; im.src=rd.result; }; rd.readAsDataURL(f); }
+function enviaCorr(id){
+  var p=F(id), rv=p.rev, d=hoje(), t0=termometros(p), mud=[];
+  rv.itens.forEach(function(it,i){ if(it.ok===true||!RESP[i]) return; var alvo=it.sec==='pes'?(pessoaDe(p).corr=pessoaDe(p).corr||{}):(p.corr=p.corr||{}); alvo[it.k]={a:RESP[i],antes:it.antes,quando:d}; mud.push({q:it.q,antes:it.antes,a:RESP[i]}); it.a=RESP[i]; it.ok=null; });
+  if(FOTO){ rv.fotoNova=FOTO; rv.fotoNaoObs=''; }
+  rv.estado='respondido'; rv.resp=d; rv.respostas=mud; rv.rodada=(rv.rodada||0)+1;
+  /* thermometers are recalculated for the team only; the patient never sees them */
+  var t1=termometros(p), nm={abc:'ABCDE',efg:'EFG',blk:'Reference-photo block',rf:'Risk factors'}, dif=[];
+  Object.keys(nm).forEach(function(k){ if(t0[k]!==t1[k]) dif.push(nm[k]+' '+(t0[k]==null?'—':t0[k])+' → '+(t1[k]==null?'—':t1[k])); });
+  rv.term=dif.length?dif.join('; ')+' ('+d+')':'';
+  var txt=mud.map(function(x){return x.q+': '+x.a+' (before: '+x.antes+')';}).join('; ');
+  p.m=p.m||[]; p.m.unshift(M('pac',p.n+' (patient)','I corrected '+mud.length+' answer'+(mud.length===1?'':'s')+(FOTO?' and sent a new photo':'')+'. '+txt,d,'aguarda','enf'));
+  p.h.push(d+' · '+fichaCod(p,P)+' · The patient corrected '+mud.length+' answer(s)'+(FOTO?' and sent a new photo':'')+' in the panel: '+txt);
+  if(rv.term) p.h.push(d+' · '+fichaCod(p,P)+' · Attention thermometers recalculated after the correction (team only): '+rv.term);
+  if(rv.itens.some(function(it){return it.sec==='pes'&&mud.some(function(x){return x.q===it.q;});})) fichas().forEach(function(f){ if(f!==p) f.h.push(d+' · '+fichaCod(f,P)+' · The person’s history was corrected in record '+letra(p)+': the risk-factor thermometer changes in every record of this person (team only)'); });
+  p.ev.push({dt:d,t:'Você corrigiu '+mud.length+' resposta'+(mud.length===1?'':'s')+(FOTO?' e mandou uma foto nova':'')});
+  salva(); m.innerHTML=topoVolta()+'<h1>Obrigado!</h1><p>As suas correções foram para a enfermagem, que vai avisar se está tudo resolvido.</p><p class="it">Demonstração: abra a estação da enfermagem para ver as correções chegarem, com “Ok” ou “Não resolvido” em cada ponto (a estação está em inglês).</p>';
+}
+function manda(id){ var t=(document.getElementById('msg').value||'').trim(); if(!t) return; var p=F(id), d=hoje(); p.m=p.m||[]; p.m.unshift(M('pac',p.n+' (patient)',t,d,'aguarda','enf')); p.ev.push({dt:d,t:'Você escreveu à enfermagem'}); salva(); alert('Enviado à enfermagem.'); tela(); }
+function respQ(id,i){ var t=(document.getElementById('qr').value||'').trim(); if(!t) return; var p=F(id), q=p.qinf[i], d=hoje(); q.resp=t; q.rdt=d; salva(); ir({tipo:'ficha',id:id}); }
+function retira(id){ if(!confirm('Retirar a autorização só desta ficha? Ela sai das filas e a enfermagem vai falar com você. As suas outras fichas continuam.')) return; var p=F(id), d=hoje(); p.aut={dt:p.aut&&p.aut.dt,est:'ret',ret:d}; p.h.push(d+' · '+fichaCod(p,P)+' · The patient withdrew the authorisation for this record in the panel'); p.m=p.m||[]; p.m.unshift(M('pac',p.n+' (patient)','I withdrew the authorisation for record '+letra(p)+'.',d,'aguarda','enf')); salva(); ir({tipo:'ficha',id:id}); }
+function confPrep(id){ var p=F(id), d=hoje(); p.bio=p.bio||{}; p.bio.prep={lido:true,conf:true,dt:d,onde:'panel'}; p.h.push(d+' · '+fichaCod(p,P)+' · Biopsy preparation read and attendance confirmed by the patient in the panel'); p.ev.push({dt:d,t:'Você leu o preparo e confirmou que vem'}); salva(); ir({tipo:'termo',id:id}); }
+var DESENHOU=false;
+function confT(){ var b=document.getElementById('tb'); if(b) b.disabled=!(document.getElementById('tl').checked&&DESENHOU); }
+function assIni(){ DESENHOU=false; var c=document.getElementById('cv'), x=c.getContext('2d'), on=false; x.lineWidth=5; x.lineCap='round'; x.strokeStyle='#1d211f';
+  function pt(e){ var r=c.getBoundingClientRect(); return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]; }
+  c.onpointerdown=function(e){ on=true; var q=pt(e); x.beginPath(); x.moveTo(q[0],q[1]); };
+  c.onpointermove=function(e){ if(!on) return; var q=pt(e); x.lineTo(q[0],q[1]); x.stroke(); DESENHOU=true; confT(); };
+  c.onpointerup=c.onpointerleave=function(){ on=false; }; }
+function limpaAss(){ var c=document.getElementById('cv'); c.getContext('2d').clearRect(0,0,c.width,c.height); DESENHOU=false; confT(); }
+function assina(id){ var p=F(id), d=hoje(); p.bio=p.bio||{}; p.bio.termo={lido:true,assin:document.getElementById('cv').toDataURL('image/png'),dt:d,onde:'panel'}; p.h.push(d+' · '+fichaCod(p,P)+' · Biopsy consent form read and signed by the patient in the panel'); p.ev.push({dt:d,t:'Você assinou o termo de consentimento da biópsia'}); salva(); ir({tipo:'ficha',id:id}); }
+function enviaEx(id,i){ var p=F(id), x=p.exPed[i], d=hoje(); x.est='enviado'; x.arq=FOTO; x.adt=d; p.h.push(d+' · '+fichaCod(p,P)+' · The patient sent the result of '+x.nome+' in the panel (to check)'); p.ev.push({dt:d,t:'Você enviou o resultado de '+x.nome}); salva(); ir(null); }
+function enviaDoc(){ var p=F(+document.getElementById('d_f').value), n=(document.getElementById('d_n').value||'').trim()||'Documento', d=hoje(); p.exPed=p.exPed||[]; p.exPed.push({nome:n,por:'pac',dt:d,est:'enviado',arq:FOTO,adt:d}); p.h.push(d+' · '+fichaCod(p,P)+' · The patient sent a document in the panel: '+n+' (to check)'); p.ev.push({dt:d,t:'Você enviou um documento: '+n}); salva(); ir(null); }
+function salvaCad(){ var c=pesCad(R,PES).cad, v=function(k){return document.getElementById(k).value.trim();}; var antes=c.posto;
+  c.tel=v('c_tel'); c.end=v('c_end'); c.posto=v('c_posto'); c.wa=document.getElementById('c_wa').checked; c.cel=document.getElementById('c_cel').checked; c.falhou=false;
+  var d=hoje(); fichas().forEach(function(p){ p.h.push(d+' · The patient updated the registration in the panel (valid for all records)'+(antes!==c.posto?' · health post: '+antes+' → '+c.posto:'')); }); salva(); ir(null); }
+tela();
+</script>
+</body>
+</html>

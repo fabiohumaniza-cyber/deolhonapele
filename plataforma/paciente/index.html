@@ -5681,16 +5681,16 @@ function irRecebido(){
 <script>
 /* 02/12/2026 (Fabio): first time = authorisation + registration, then the panel. Afterwards the app opens on the panel.
    A new complaint (?nova=1) has its own authorisation for that lesion; the registration is not asked again. */
-function dopEntra(){ try{ var c={nome:(typeof PERFIL!=='undefined'&&PERFIL.nome)||'',idade:(typeof PERFIL!=='undefined'&&PERFIL.idade)||'',dt:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'})}; localStorage.setItem('dop_pac_cad',JSON.stringify(c)); }catch(e){} location.href='painel/'; }
+function dopEntra(){ try{ var c={nome:(typeof PERFIL!=='undefined'&&PERFIL.nome)||'',idade:(typeof PERFIL!=='undefined'&&PERFIL.idade)||'',dt:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'})}; localStorage.setItem('dop_pac_cad',JSON.stringify(c)); }catch(e){} location.href='painel/pt/'; }
 (function(){ var q=new URLSearchParams(location.search), cad=null; try{ cad=JSON.parse(localStorage.getItem('dop_pac_cad')||'null'); }catch(e){}
- if(q.get('nova')!=='1'){ if(cad&&!q.get('inicio')) location.replace('painel/'); return; }
+ if(q.get('nova')!=='1'){ if(cad&&!q.get('inicio')) location.replace('painel/pt/'); return; }
  var h=q.get('hist'), ov=document.createElement('div'); ov.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;padding:16px';
  ov.innerHTML='<div style="background:#fff;border-radius:16px;max-width:420px;padding:18px;font:16px/1.45 system-ui,sans-serif"><h2 style="margin:0 0 8px">Autorização desta queixa</h2><p>Esta é uma nova queixa, com ficha própria. Para o médico avaliar esta lesão, o sistema guarda as <b>fotos</b> e as <b>respostas</b> sobre ela. Quem vê: a equipe do posto, o enfermeiro do programa e o médico que avalia o caso.</p><p>Você pode ver, pedir correção ou retirar esta autorização depois, no seu painel. Retirar vale só para esta ficha.</p>'+(h?'<p style="background:#EAF5EE;border-radius:10px;padding:8px">'+'Sua história foi respondida em {d}. Se algo mudou, avise a enfermagem pelo painel.'.replace('{d}',h)+'</p>':'')+'<label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="dopAutF"> Li e autorizo o uso das fotos e respostas desta lesão.</label><button id="dopAutB" disabled style="margin-top:12px;width:100%;border:0;border-radius:12px;background:#1f4d3a;color:#fff;font:inherit;font-weight:700;padding:13px">Continuar</button></div>';
  document.body.appendChild(ov);
  document.getElementById('dopAutF').onchange=function(){ document.getElementById('dopAutB').disabled=!this.checked; };
  document.getElementById('dopAutB').onclick=function(){ ov.remove(); try{ if(cad&&typeof PERFIL!=='undefined'){ PERFIL.nome=PERFIL.nome||cad.nome; PERFIL.idade=PERFIL.idade||cad.idade; } go('formas'); }catch(e){} };
 })();
-(function(){ var b=document.getElementById('rcbVolta'); if(!b) return; var a=document.createElement('button'); a.className='btn'; a.style.marginTop='10px'; a.textContent='Ver no meu painel'; a.onclick=function(){ location.href='painel/'; }; b.parentNode.insertBefore(a,b.nextSibling); })();
+(function(){ var b=document.getElementById('rcbVolta'); if(!b) return; var a=document.createElement('button'); a.className='btn'; a.style.marginTop='10px'; a.textContent='Ver no meu painel'; a.onclick=function(){ location.href='painel/pt/'; }; b.parentNode.insertBefore(a,b.nextSibling); })();
 </script>
 </body>
 </html>
