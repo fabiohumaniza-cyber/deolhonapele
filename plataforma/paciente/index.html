@@ -456,6 +456,8 @@ p.body{font-size:14px;color:var(--mute);text-align:center;line-height:1.6;margin
 <div class="topbar">
 <button id="btnVoltar" onclick="voltarTela()" aria-label="Voltar" style="display:none;position:absolute;left:10px;top:12px;z-index:40;border:none;background:#EFE6D8;color:#2F4F3E;width:38px;height:38px;border-radius:10px;font-size:20px;line-height:1;cursor:pointer">‹</button>
 <button id="btnReload" onclick="location.reload(true)" aria-label="Recarregar" title="Recarregar o app" style="position:absolute;right:10px;top:12px;z-index:40;border:none;background:#EFE6D8;color:#2F4F3E;width:38px;height:38px;border-radius:10px;font-size:18px;line-height:1;cursor:pointer">↻</button>
+<button id="btnPainel" onclick="location.href='painel/pt/'" title="Voltar ao meu painel" style="display:none;position:absolute;right:56px;top:12px;z-index:40;border:none;background:#1f4d3a;color:#fff;height:38px;padding:0 12px;border-radius:10px;font:600 14px system-ui,sans-serif;cursor:pointer">‹ Meu painel</button>
+<script>try{ if(localStorage.getItem('dop_pac_cad')) document.getElementById('btnPainel').style.display='block'; }catch(e){}</script>
 <div class="eye"><i></i></div>
 <div class="brand">De Olho na Pele<small id="cityLabel">Município-exemplo</small></div>
 </div>
