@@ -48,6 +48,19 @@ label.ck{display:flex;gap:8px;align-items:flex-start;font-size:15px;margin:8px 0
 canvas.ass{width:100%;height:140px;border:1px dashed #9a9a92;border-radius:10px;background:#fcfcfa;touch-action:none}
 .pessoas button{display:block;width:100%;text-align:left;border:1px solid var(--linha);background:#fff;border-radius:10px;padding:10px 12px;margin:6px 0;font:inherit;cursor:pointer}
 .voltar{margin:0 0 6px}
+.cx.vazio{color:var(--tinta2);font-size:14px;background:#fafaf8}
+.cx.nova{border:1.5px solid var(--verde2);background:#f2f8f4}
+.cx.nova h3{color:var(--verde)}
+select{width:100%;padding:10px;border:1px solid var(--linha);border-radius:10px;font:inherit;margin:4px 0 10px}
+.banner.sol{border-color:#e0b46a;background:#fff8ec}
+.banner.sol .tag{border-color:#e0b46a;color:#8a5a12}
+.dl{position:relative;display:flex;gap:6px;align-items:center;border-radius:16px;padding:14px 10px 14px 16px;margin:10px 0;background:linear-gradient(135deg,#FFE066 0%,#FFC078 55%,#FFA94D 100%);overflow:hidden}
+.dl:before{content:'';position:absolute;left:-30px;bottom:-40px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.25)}
+.dl .tx{flex:1;position:relative}
+.dl .tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:rgba(255,255,255,.75);color:#8a3b00;border-radius:999px;padding:2px 8px;margin-bottom:6px}
+.dl .tit{font-size:24px;line-height:1.05;font-weight:800;color:#B33A00;letter-spacing:.02em;text-transform:uppercase;margin:2px 0 6px}
+.dl .msg{font-size:14px;line-height:1.35;color:#5a2a00}
+.dl-svg{width:118px;height:126px;flex:none;position:relative}
 </style>
 </head>
 <body>
@@ -96,14 +109,20 @@ function tela(){
   if(VISTA) return vista(VISTA);
   var h='<h1>Hello, '+esc(String(cad.n||'').split(' ')[0])+'!</h1>';
   h+='<div class="banner"><span class="tag">Example · each service decides this message</span><div>Look at your skin once a month, in good light. If a spot changes, bleeds or does not heal, tell your health post.</div></div>';
+  h+='<div class="dl"><div class="tx"><span class="tag">Example · each service decides this message</span><div class="tit">Orange<br>December</div><div class="msg">Skin cancer prevention: do not overdo the sun, protect yourself. If you notice anything out of the ordinary on your skin, use the app or see the doctor.</div></div><svg class="dl-svg" viewBox="0 0 140 150" aria-hidden="true"><circle cx="112" cy="26" r="15" fill="#FFD23F"/><g stroke="#FFD23F" stroke-width="3" stroke-linecap="round"><line x1="112" y1="3" x2="112" y2="8"/><line x1="112" y1="44" x2="112" y2="49"/><line x1="89" y1="26" x2="94" y2="26"/><line x1="130" y1="26" x2="135" y2="26"/><line x1="96" y1="10" x2="99" y2="13"/><line x1="125" y1="39" x2="128" y2="42"/><line x1="96" y1="42" x2="99" y2="39"/><line x1="125" y1="13" x2="128" y2="10"/></g><path d="M8 74 Q48 22 92 74 Z" fill="#E8590C"/><path d="M8 74 Q22 60 36 74 Q50 60 64 74 Q78 60 92 74" fill="#FF922B"/><path d="M50 30 L50 120 Q50 132 40 130" fill="none" stroke="#7A3E0F" stroke-width="3.5" stroke-linecap="round"/><rect x="80" y="82" width="34" height="56" rx="7" fill="#fff"/><rect x="86" y="72" width="22" height="12" rx="3" fill="#E8590C"/><circle cx="97" cy="108" r="8" fill="#FFB703"/><g stroke="#FFB703" stroke-width="2" stroke-linecap="round"><line x1="97" y1="95" x2="97" y2="98"/><line x1="97" y1="118" x2="97" y2="121"/><line x1="84" y1="108" x2="87" y2="108"/><line x1="107" y1="108" x2="110" y2="108"/></g><text x="97" y="132" font-size="7" font-weight="700" fill="#E8590C" text-anchor="middle" font-family="system-ui,sans-serif">FPS 30+</text><path d="M14 146 Q26 128 40 146 Z" fill="#FF922B" opacity=".55"/><path d="M118 146 Q128 132 138 146 Z" fill="#FF922B" opacity=".55"/></svg></div>';
+  h+='<div class="cx nova"><h3>Make a new consultation</h3><p class="it" style="margin:2px 0 10px">For a new spot, mole, lump or sore. Each complaint is a record of its own, with its own authorisation, questions and photo. Your registration is not asked again'+(cad?'; your history only after one month':'')+'.</p><button class="bt" onclick="novaQueixa()">+ New complaint</button></div>';
   var todas=[]; L.forEach(function(p){ acoes(p).forEach(function(a){ a.p=p; todas.push(a); }); });
-  if(todas.length){ h+='<h2>For you to do</h2>'; todas.forEach(function(a,k){ h+='<div class="cx acao"><div class="rot">Record '+letra(a.p)+' · '+esc(tituloPac(a.p))+'</div><div>'+esc(a.t)+'</div><button class="bt" onclick=\'ir('+JSON.stringify(a.v)+')\'>Open</button></div>'; }); }
+  h+='<h2>For you to do</h2>'; if(!todas.length) h+='<div class="cx vazio">Nothing pending. Here appear the answers or photo the nursing team asks you to correct, a question from the doctor, the biopsy preparation and consent form, and exams to send.</div>';
+  if(todas.length){ todas.forEach(function(a,k){ h+='<div class="cx acao"><div class="rot">Record '+letra(a.p)+' · '+esc(tituloPac(a.p))+'</div><div>'+esc(a.t)+'</div><button class="bt" onclick=\'ir('+JSON.stringify(a.v)+')\'>Open</button></div>'; }); }
   var dias=[]; L.forEach(function(p){ if(p.sessao&&/^bi_/.test(p.cat)&&comunicado(p,'bio')&&!p.recusa) dias.push({p:p,t:'Biopsy · '+p.sessao}); if(p.cat==='fu_presencial') dias.push({p:p,t:'Appointment at the health post · the nursing team will tell you the day'}); if(p.cat==='fu_tempo') dias.push({p:p,t:'New photo of this lesion · '+(p.it||'later on')}); });
-  if(dias.length){ h+='<h2>Dates</h2>'; dias.forEach(function(d){ h+='<div class="cx"><b>'+esc(d.t)+'</b><div class="sub">Record '+letra(d.p)+' · '+esc(tituloPac(d.p))+'</div></div>'; }); }
-  if(L.length){ h+='<h2>My complaints</h2>'; L.forEach(function(p){ h+='<div class="cx ficha"><h3><span class="letra">'+letra(p)+'</span>'+esc(tituloPac(p))+'</h3><div class="st">'+esc(pacStatus(p))+'</div><button class="lk" onclick=\'ir({tipo:"ficha",id:'+p.id+'})\'>See everything in this record ›</button></div>'; }); }
+  h+='<h2>Dates</h2>'; if(!dias.length) h+='<div class="cx vazio">No dates yet. Here appear biopsy days, appointments at the health post and when to take a new photo of a lesion.</div>';
+  if(dias.length){ dias.forEach(function(d){ h+='<div class="cx"><b>'+esc(d.t)+'</b><div class="sub">Record '+letra(d.p)+' · '+esc(tituloPac(d.p))+'</div></div>'; }); }
+  h+='<h2>My complaints</h2>'; if(!L.length) h+='<div class="cx vazio">You have no complaint yet. Each complaint you send appears here, and you follow every step: when the nursing team saw it, when it went to the doctor, what was decided.</div>';
+  if(L.length){ L.forEach(function(p){ h+='<div class="cx ficha"><h3><span class="letra">'+letra(p)+'</span>'+esc(tituloPac(p))+'</h3><div class="st">'+esc(pacStatus(p))+'</div><button class="lk" onclick=\'ir({tipo:"ficha",id:'+p.id+'})\'>See everything in this record ›</button></div>'; }); }
   var ex=[]; L.forEach(function(p){ (p.exPed||[]).forEach(function(x){ if(x.est!=='pedido') ex.push({p:p,x:x}); }); });
-  if(ex.length){ h+='<h2>My exams</h2>'; ex.forEach(function(e){ h+='<div class="cx"><b>'+esc(e.x.nome)+'</b> · '+(e.x.est==='enviado'?'sent, the nursing team is checking':'checked by the nursing team')+'<div class="sub">Record '+letra(e.p)+' · asked on '+esc(e.x.dt)+'</div></div>'; }); }
-  h+='<button class="bt" onclick="novaQueixa()">+ New complaint</button><p class="it">A new spot, mole, lump or sore is a new record: it has its own authorisation, questions and photo. Your registration is not asked again'+(cad?'; your history only after one month':'')+'.</p>';
+  h+='<h2>My exams and documents</h2>'; if(!ex.length) h+='<div class="cx vazio">No exams yet. Exams the nursing team asks for, and documents you send, appear here.</div>';
+  if(ex.length){ ex.forEach(function(e){ h+='<div class="cx"><b>'+esc(e.x.nome)+'</b> · '+(e.x.est==='enviado'?'sent, the nursing team is checking':'checked by the nursing team')+'<div class="sub">Record '+letra(e.p)+' · asked on '+esc(e.x.dt)+'</div></div>'; }); }
+  h+='<button class="bt claro" onclick=\'ir({tipo:"doc"})\'>Send a document or exam</button>';
   h+='<button class="bt claro" onclick=\'ir({tipo:"cad"})\'>Change my registration</button>';
   h+='<p class="it" style="margin-top:22px">Everything you send goes to the nursing team of your health post. Who assesses your skin is always the doctor, through the nursing team. The app gives no diagnosis.</p>';
   if(qs.get('pes')==null&&meu()) h+='<p class="it">Demonstration: <button class="lk" onclick="try{localStorage.removeItem(\'dop_pac_cad\')}catch(e){};location.href=\'../?inicio=1\'">start again as a new person</button> · <button class="lk" onclick="try{localStorage.removeItem(\'dop_pac_cad\')}catch(e){};PES=null;tela()">see the example people</button></p>';
@@ -145,6 +164,11 @@ function vista(v){
     m.innerHTML=h; assIni(); return; }
   if(v.tipo==='exame'){ var x=p.exPed[v.i];
     h+='<h1>'+esc(x.nome)+'</h1><p>The nursing team asked for this exam on '+esc(x.dt)+'. When you have the result, send a photo or the file here. It goes to the nursing team, who checks it and passes it on.</p><input type="file" accept="image/*,application/pdf" onchange="pegaFoto(this)">'+(FOTO&&/^data:image/.test(FOTO)?'<img class="prev" src="'+FOTO+'" alt="Your exam">':'')+'<button class="bt" '+(FOTO?'':'disabled')+' onclick="enviaEx('+p.id+','+v.i+')">Send to the nursing team</button>';
+    m.innerHTML=h; return; }
+  if(v.tipo==='doc'){ var LL=fichas().filter(function(f){return !(f.aut&&f.aut.est==='ret');});
+    h+='<h1>Send a document or exam</h1>';
+    if(!LL.length){ h+='<p>To send a document, first make a consultation: the document goes into the record of that complaint.</p><button class="bt" onclick="novaQueixa()">+ New complaint</button>'; m.innerHTML=h; return; }
+    h+='<p>A result, a report or another document. It goes to the nursing team, who checks it and passes it on.</p><label>Which complaint is it about?<select id="d_f">'+LL.map(function(f){return '<option value="'+f.id+'">Record '+letra(f)+' · '+esc(tituloPac(f))+'</option>';}).join('')+'</select></label><label>What is it?<input type="text" id="d_n" placeholder="e.g. blood test, report from another doctor"></label><input type="file" accept="image/*,application/pdf" onchange="pegaFoto(this)">'+(FOTO&&/^data:image/.test(FOTO)?'<img class="prev" src="'+FOTO+'" alt="Your document">':'')+'<button class="bt" '+(FOTO?'':'disabled')+' onclick="enviaDoc()">Send to the nursing team</button>';
     m.innerHTML=h; return; }
   if(v.tipo==='cad'){ var c=pesCad(R,PES).cad;
     h+='<h1>My registration</h1><p class="it">It is the same for all your records: changing it here changes it in every one.</p><label>Phone<input type="tel" id="c_tel" value="'+esc(c.tel)+'"></label><label>Address<input type="text" id="c_end" value="'+esc(c.end)+'"></label><label>Health post<input type="text" id="c_posto" value="'+esc(c.posto)+'"></label><label class="ck"><input type="checkbox" id="c_wa" '+(c.wa?'checked':'')+'> This number receives WhatsApp</label><label class="ck"><input type="checkbox" id="c_cel" '+(c.cel!==false?'checked':'')+'> I use a mobile phone myself</label><button class="bt" onclick="salvaCad()">Save</button>';
@@ -199,6 +223,7 @@ function assIni(){ DESENHOU=false; var c=document.getElementById('cv'), x=c.getC
 function limpaAss(){ var c=document.getElementById('cv'); c.getContext('2d').clearRect(0,0,c.width,c.height); DESENHOU=false; confT(); }
 function assina(id){ var p=F(id), d=hoje(); p.bio=p.bio||{}; p.bio.termo={lido:true,assin:document.getElementById('cv').toDataURL('image/png'),dt:d,onde:'panel'}; p.h.push(d+' · '+fichaCod(p,P)+' · Biopsy consent form read and signed by the patient in the panel'); p.ev.push({dt:d,t:'You signed the biopsy consent form'}); salva(); ir({tipo:'ficha',id:id}); }
 function enviaEx(id,i){ var p=F(id), x=p.exPed[i], d=hoje(); x.est='enviado'; x.arq=FOTO; x.adt=d; p.h.push(d+' · '+fichaCod(p,P)+' · The patient sent the result of '+x.nome+' in the panel (to check)'); p.ev.push({dt:d,t:'You sent the result of '+x.nome}); salva(); ir(null); }
+function enviaDoc(){ var p=F(+document.getElementById('d_f').value), n=(document.getElementById('d_n').value||'').trim()||'Document', d=hoje(); p.exPed=p.exPed||[]; p.exPed.push({nome:n,por:'pac',dt:d,est:'enviado',arq:FOTO,adt:d}); p.h.push(d+' · '+fichaCod(p,P)+' · The patient sent a document in the panel: '+n+' (to check)'); p.ev.push({dt:d,t:'You sent a document: '+n}); salva(); ir(null); }
 function salvaCad(){ var c=pesCad(R,PES).cad, v=function(k){return document.getElementById(k).value.trim();}; var antes=c.posto;
   c.tel=v('c_tel'); c.end=v('c_end'); c.posto=v('c_posto'); c.wa=document.getElementById('c_wa').checked; c.cel=document.getElementById('c_cel').checked; c.falhou=false;
   var d=hoje(); fichas().forEach(function(p){ p.h.push(d+' · The patient updated the registration in the panel (valid for all records)'+(antes!==c.posto?' · health post: '+antes+' → '+c.posto:'')); }); salva(); ir(null); }
