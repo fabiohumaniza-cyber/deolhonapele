@@ -1,7 +1,7 @@
 /* 01/12/2026 (Fabio): invented data shared by the doctor's station and the nursing station (same site, same browser).
    Nothing is sent to any server. Each service would have its own base, linked to its records and regulation. */
 function st(t,e,q){ return {t:t,e:e||'pend',q:q||''}; }
-function M(de,quem,t,dt,est,para){ return {de:de,quem:quem,t:t,dt:dt,est:est||'resp',para:para||(de==='med'&&/you/.test(quem)?'enf':'med')}; }
+function M(de,quem,t,dt,est,para){ return {de:de,quem:quem,t:t,dt:dt,est:est||'resp',para:para||(de==='med'&&/you/.test(quem)?'enf':(de==='pac'?'enf':'med'))}; }
 var BASE=[
  {id:1,n:'José F.',i:64,l:'Spot · left forearm',mun:'Example municipality',cat:'ex_exames',it:'Blood count and coagulation arrived',d:9,s:'ver',ck:[st('Photo taken','ok','25 Nov'),st('Complementary exams in','ver','arrived, unchecked 9 days'),st('Treatment plan defined')],h:['25 Nov · You asked for a blood count and coagulation','22 Nov · Nursing sent the exams'],m:[M('enf','Nursing · Example health post','I asked for the exams as you requested.','24 Nov'),M('enf','Nursing · Example health post','Blood count and coagulation are attached; platelets normal.','22 Nov','aguarda')]},
  {id:2,n:'Antônio R.',i:61,l:'Pearly bump · chest',mun:'Second municipality',cat:'ex_exames',it:'Coagulation tests arrived',d:3,s:'ama',ck:[st('Photo taken','ok','20 Nov'),st('Complementary exams in','ama','arrived 3 days ago'),st('Treatment plan defined')],h:['24 Nov · You asked for exams','28 Nov · Exams arrived'],m:[M('lab','Laboratory','Coagulation tests: normal.','28 Nov','aguarda')]},
@@ -55,7 +55,7 @@ var SESSOES=[{dia:'Thu 10 Dec',med:'Dr. Paulo Matos',vagas:8},{dia:'Tue 15 Dec',
   if(p.id===9) p.sessao='Thu 10 Dec';
  }); })();
 var CHAVE_REDE='dop_rede_demo_v1';
-function redeCarrega(){ try{ var r=JSON.parse(localStorage.getItem(CHAVE_REDE)||'null'); if(r&&r.P){ r.P.forEach(function(p){ if(!p.pdfs){ var b=BASE.filter(function(x){return x.id===p.id;})[0]; if(b&&b.pdfs) p.pdfs=JSON.parse(JSON.stringify(b.pdfs)); } }); redeFichasMigra(r); if(r.MED) r.MED.forEach(function(m){ if(m.crm===undefined){ var b=MEDICOS.filter(function(x){return x.n===m.n;})[0]; if(b){ ['crm','uf','rqe','mail','hor'].forEach(function(k){ m[k]=b[k]; }); } } }); return r; } }catch(e){} var n0={P:JSON.parse(JSON.stringify(BASE)),F:{feito:false},MED:JSON.parse(JSON.stringify(MEDICOS)),SES:JSON.parse(JSON.stringify(SESSOES))}; redeFichasMigra(n0); return n0; }
+function redeCarrega(){ try{ var r=JSON.parse(localStorage.getItem(CHAVE_REDE)||'null'); if(r&&r.P){ r.P.forEach(function(p){ if(!p.pdfs){ var b=BASE.filter(function(x){return x.id===p.id;})[0]; if(b&&b.pdfs) p.pdfs=JSON.parse(JSON.stringify(b.pdfs)); } }); redeFichasMigra(r); if(typeof redePainelMigra==="function") redePainelMigra(r); if(r.MED) r.MED.forEach(function(m){ if(m.crm===undefined){ var b=MEDICOS.filter(function(x){return x.n===m.n;})[0]; if(b){ ['crm','uf','rqe','mail','hor'].forEach(function(k){ m[k]=b[k]; }); } } }); return r; } }catch(e){} var n0={P:JSON.parse(JSON.stringify(BASE)),F:{feito:false},MED:JSON.parse(JSON.stringify(MEDICOS)),SES:JSON.parse(JSON.stringify(SESSOES))}; redeFichasMigra(n0); redePainelMigra(n0); return n0; }
 function redeSalva(R){ try{ localStorage.setItem(CHAVE_REDE,JSON.stringify(R)); }catch(e){} }
 
 /* 01/12/2026 (Fabio): what the patient answered in the phone app, for the doctor and the nursing team to check (invented, derived from the case). */
@@ -121,7 +121,8 @@ function respostasHtml(p){
   var al=[]; if(/bleed/i.test(p.l+p.it)) al.push('Bleeding'); if(/not heal|sore/i.test(p.l)) al.push('Sore that does not heal'); if(/grew|changed/i.test(p.l)) al.push('New or changed lesion'); if(/back|shoulder|scalp/i.test(p.l)) al.push('Blind spot: the person cannot see it'); if(/nose|cheek|lip|ear|forehead/i.test(p.l)) al.push('H zone of the face'); if(/hand|foot|nail|palm|sole/i.test(p.l)) al.push('Hand, foot or nail'); if(!al.length) al.push('No alert');
   var rv=p.rev&&p.rev.estado==='aguarda'?'<tr><td colspan="2" style="background:#FFF6E0">⏳ The nursing team asked the patient to redo '+p.rev.itens.length+' answer(s)'+(p.rev.foto?' and a new photo':'')+' on '+esc(p.rev.data)+'.</td></tr>':'';
   function sec(t,k){ return '<tr><th colspan="2">'+t+'</th></tr>'+Q.filter(function(x){return x.sec===k;}).map(function(x){ return '<tr><td>'+x.q+'</td><td>'+respCel(x)+'</td></tr>'; }).join(''); }
-  if(p.rev&&p.rev.estado==='respondido') rv+='<tr><td colspan="2" style="background:#EAF5EE">✓ Corrected answers from the patient arrived on '+esc(p.rev.resp)+(p.rev.term?'. Attention thermometers changed: '+esc(p.rev.term):'')+'. Any assessment made before that date was based on the earlier answers, shown under each corrected one.</td></tr>';
+  if(p.rev&&(p.rev.estado==='respondido'||p.rev.estado==='reaberto')) rv+='<tr><td colspan="2" style="background:#FFF6E0">⏳ The patient sent corrections on '+esc(p.rev.resp)+'; the nursing team is checking them point by point.</td></tr>';
+  if(p.rev&&p.rev.estado==='fechado') rv+='<tr><td colspan="2" style="background:#EAF5EE">✓ Corrected answers from the patient, checked by the nursing team on '+esc(p.rev.fim||'')+', arrived on '+esc(p.rev.resp)+(p.rev.term?'. Attention thermometers changed: '+esc(p.rev.term):'')+'. Any assessment made before that date was based on the earlier answers, shown under each corrected one.</td></tr>';
   return '<table class="tab">'+rv+sec('This record · the lesion (ABCDE · EFG)','les')+sec('The person (risk factors and background · same in every record, latest answers)','pes')+
    '<tr><th colspan="2">Attention thermometers (never added together)</th></tr>'+termometrosHtml(p)+
    '<tr><th colspan="2">Alerts</th></tr>'+al.map(function(a){return '<tr><td colspan="2">⚠ '+a+'</td></tr>';}).join('')+
@@ -179,3 +180,67 @@ function fichasFaixa(p,abrirFn,L){
 }
 var FF_CSS='.fichas-faixa{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0 2px}.ff-rot{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6b6b66;margin-right:4px}.ff-b{border:1px solid #d8d6cf;background:#fff;border-radius:10px;padding:6px 10px;text-align:left;font:inherit;font-size:13px;cursor:pointer;line-height:1.25}.ff-b.on{border-color:#1f4d3a;background:#eaf3ee;box-shadow:inset 0 0 0 1px #1f4d3a}.ff-b small{color:#6b6b66}';
 (function(){ try{ var st=document.createElement('style'); st.textContent=FF_CSS; document.head.appendChild(st); }catch(e){} })();
+
+/* 02/12/2026 (Fabio, 05h46–06h41): the patient's panel and the team flow.
+   Person ("mother island"): registration and history answers, shared by every record (history valid for one month).
+   Record ("small island", one per complaint): lesion answers, authorisation, requests, deadlines, queue, doctor, refusal, new photo,
+   biopsy consent and preparation, exams. Everything goes through the nursing team; the only exception is an informal question the
+   doctor may send, which the patient answers once and the nursing team does not see. Sensitive steps (biopsy, report, referral to
+   oncology or surgery, the name of the lesion) reach the patient only after the nursing team records that it told the patient.
+   The attention thermometers are never shown to the patient. */
+var SENS_NOME={bio:'Biopsy indicated or scheduled',laudo:'Biopsy report',onco:'Referral to oncology',cir:'Referral to surgery'};
+function sensDe(p){ var c=p.cat||'', k=[];
+  if(/^bi_/.test(c)) k.push('bio'); if(c==='bi_laudos') k.push('laudo'); if(c==='en_onco'){ k.push('bio','laudo','onco'); } if(c==='en_cir'){ k.push('bio','laudo','cir'); }
+  return k; }
+function comunicado(p,k){ return (p.com||[]).some(function(c){return c.k===k;}); }
+function sensPendentes(p){ return sensDe(p).filter(function(k){return !comunicado(p,k);}); }
+function tituloPac(p){ if(p.lp) return p.lp; var l=String(p.l||'');
+  if(/melanoma|carcinoma|keratosis|bcc|scc|lentigo/i.test(l)) return 'Spot · '+(l.split('·')[1]||'').trim();
+  if(/after biopsy/i.test(l)) return 'Lesion · '+(l.split('·')[1]||'').trim();
+  return l; }
+function pesCad(R0,pes){ R0.PES=R0.PES||{}; var o=R0.PES[pes]=R0.PES[pes]||{}; o.corr=o.corr||{};
+  if(!o.cad){ var p=R0.P.filter(function(x){return x.pes===pes;}).sort(function(a,b){return a.id-b.id;})[0]||{};
+    o.cad={n:p.n,i:p.i,tel:p.tel,end:p.end,posto:p.posto,mun:p.mun,wa:true,cel:true,falhou:false}; }
+  if(!o.hist) o.hist='10 Nov';
+  return o; }
+function cadSync(R0){ R0.P.forEach(function(p){ var c=pesCad(R0,p.pes).cad; ['n','i','tel','end','posto','mun'].forEach(function(k){ if(c[k]!==undefined) p[k]=c[k]; }); }); }
+function redePainelMigra(r){
+  if(r.painelV===1) { cadSync(r); return; }
+  r.P.forEach(function(p){ (p.m||[]).forEach(function(x){ if(x.de==='pac') x.para='enf'; }); pesCad(r,p.pes); if(!p.aut) p.aut={dt:(p.ck&&p.ck[0]&&p.ck[0].q)||'Nov',est:'ok'}; p.com=p.com||[]; p.ev=p.ev||[]; p.exPed=p.exPed||[]; p.qinf=p.qinf||[]; });
+  var A=function(id){ return r.P.filter(function(p){return p.id===id;})[0]; };
+  var com=function(id,ks,dt,como){ var p=A(id); if(p) ks.forEach(function(k){ p.com.push({k:k,como:como||'In person at the health post',dt:dt,quem:'Nurse Ana (example)'}); }); };
+  com(18,['bio','laudo','onco'],'6 Oct'); com(12,['bio'],'28 Nov','By phone'); com(19,['bio','laudo','cir'],'20 Nov'); com(34,['bio'],'26 Nov'); com(14,['bio','laudo'],'29 Nov');
+  var p;
+  if((p=A(44))) p.aut={dt:'20 Nov',est:'ret',ret:'1 Dec'};
+  if((p=A(12))) p.bio={termo:null,prep:null};
+  if((p=A(5))){ p.rev={id:'R_demo5',data:'1 Dec',itens:[{k:'cor',sec:'les',q:'Does the mole have more than one colour?',op:'sn',antes:'No',obs:'In the photo there seems to be a darker part at the edge. Look again in good light.'}],foto:{obs:'Please take a new photo with the yellow dot beside the mole, without zoom.'},obs:'Thank you for sending everything. Only these two points.',estado:'aguarda',por:'enf'}; p.ev.push({dt:'1 Dec',t:'The nursing team asked you to check 1 answer and take a new photo'}); }
+  if((p=A(6))){ p.qinf.push({dt:'1 Dec',t:'Hello, Maria. Does the spot on your lip bleed only when you shave, or also on its own?',resp:null}); }
+  if((p=A(1))){ p.exPed.push({nome:'Blood count',por:'med',med:p.med,dt:'21 Nov',est:'conferido'},{nome:'Coagulation',por:'med',med:p.med,dt:'21 Nov',est:'conferido'}); }
+  if((p=A(3))){ p.exPed.push({nome:'Fasting glucose',por:'enf',dt:'26 Nov',est:'pedido'}); }
+  if((p=A(33))){ var c=pesCad(r,33).cad; c.wa=true; c.falhou=true; }
+  r.painelV=1; cadSync(r);
+}
+var PAC_STATUS={enf_conferir:'With the nursing team: checking what you sent',enf_parou:'You started and did not finish',ex_exames:'Exams arrived; the team is looking at them',ex_dermo:'The team is looking at the closer photo taken at the health post',ex_fotos:'Your new photo arrived; the team is looking at it',
+ mp_enviados:'The nursing team asked you for something',mp_devolvidos:'The nursing team is looking at what you sent',mp_orient:'Guidance given; follow what the nursing team told you',mp_semresp:'Waiting for you: the nursing team asked for something',
+ fu_tempo:'Follow-up: a new photo later on',fu_presencial:'An appointment at the health post',fechados:'Closed',q_medico:'Being assessed',n_sumidos:'The nursing team is trying to reach you'};
+function pacStatus(p){
+  if(p.aut&&p.aut.est==='ret') return 'Authorisation withdrawn: this record was taken out of the queues';
+  if(sensPendentes(p).length) return 'Your record is with the team. The nursing team will talk to you.';
+  var c=p.cat||'';
+  if(c==='bi_aguarda'||c==='bi_agendada') return 'Biopsy'+(p.sessao?' scheduled for '+p.sessao:' being scheduled')+(p.recusa?' · you decided not to do it':'');
+  if(c==='bi_espera') return 'Biopsy done; waiting for the result';
+  if(c==='bi_laudos') return 'The biopsy result arrived; the nursing team is following it';
+  if(c==='en_onco') return 'Referred to oncology; the nursing team is following it';
+  if(c==='en_cir') return 'Referred to surgery; the nursing team is following it';
+  return PAC_STATUS[c]||'With the team';
+}
+var PAC_CK={'Photo taken':'You sent the photos','Photos sent from the app':'You sent the photos','Nursing check':'The nursing team checked what you sent','Complementary exams in':'The exams arrived','Dermoscopy taken':'Closer photo taken at the health post','New photo of the same lesion':'New photo of the same lesion','Second photo with the ball':'Second photo with the yellow dot','Treatment plan defined':'The team defined what to do','Assessed by the doctor':'The doctor assessed','Guidance given':'The nursing team gave you guidance'};
+function pacLinha(p){
+  var ev=[], sp=sensPendentes(p);
+  (p.ck||[]).forEach(function(c){ if(c.e!=='ok') return; var s=/biops|report|oncolog|surg|referr/i.test(c.t); if(s&&sp.length) return; ev.push({dt:c.q,t:PAC_CK[c.t]||c.t}); });
+  (p.com||[]).forEach(function(c){ ev.push({dt:c.dt,t:SENS_NOME[c.k]+': talked with you ('+c.como.toLowerCase()+') by '+c.quem}); });
+  (p.ev||[]).forEach(function(e){ ev.push(e); });
+  (p.qinf||[]).forEach(function(q){ ev.push({dt:q.dt,t:'The doctor sent you a question'}); if(q.resp) ev.push({dt:q.rdt,t:'You answered the doctor'}); });
+  if(p.aut&&p.aut.est==='ret') ev.push({dt:p.aut.ret,t:'You withdrew the authorisation for this record'});
+  return ev;
+}

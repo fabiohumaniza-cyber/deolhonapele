@@ -364,19 +364,21 @@ function tudo(){
 }
 /* ---------- patient window ---------- */
 var PED=[
- ['foto','New photo'],['dermo','New dermoscopy'],['exames','Complementary exams'],['bio','Indicate biopsy'],['pres','In-person / minor procedure'],['tempo','Watch over time'],['fim','Advise and close'],['enc','Refer'],['fala','Talk to the nursing team']
+ ['foto','New photo'],['dermo','New dermoscopy'],['exames','Complementary exams'],['bio','Indicate biopsy'],['pres','In-person / minor procedure'],['tempo','Watch over time'],['fim','Advise and close'],['enc','Refer'],['fala','Talk to the nursing team'],['revisar','Nursing: review with the patient'],['qinf','Simple question to the patient']
 ];
 function formPed(k){
   var f={
-   foto:'<span class="rot">What to photograph</span><select id="f1"><option>The same lesion, close up</option><option>The same lesion, wider</option><option>Another angle</option></select><label><input type="checkbox" id="f2" checked> With the ball</label><span class="rot">Message to the patient, in plain language</span><textarea id="f3">Please take a new photo of the spot, with the ball beside it, in daylight.</textarea>',
+   foto:'<span class="rot">What to photograph</span><select id="f1"><option>The same lesion, close up</option><option>The same lesion, wider</option><option>Another angle</option></select><label><input type="checkbox" id="f2" checked> With the ball</label><span class="rot">Note for the nursing team to pass to the patient, in plain language</span><textarea id="f3">Please take a new photo of the spot, with the ball beside it, in daylight.</textarea>',
    dermo:'<span class="rot">Which lesion and note to the nursing team</span><textarea id="f1">Dermoscopy of the lesion, with the ball.</textarea>',
    exames:'<span class="rot">Exams</span><div class="linha"><label><input type="checkbox" value="Blood count"> Blood count</label><label><input type="checkbox" value="Coagulation"> Coagulation</label><label><input type="checkbox" value="Glucose"> Glucose</label><label><input type="checkbox" value="Serologies"> Serologies</label></div><span class="rot">Other and reason</span><textarea id="f1"></textarea>',
    bio:'<div class="linha"><div style="flex:1"><span class="rot">Type</span><select id="f1"><option>Punch</option><option>Excisional</option><option>Shave</option><option>Incisional</option></select></div><div style="flex:1"><span class="rot">Priority</span><select id="f2"><option>Routine</option><option>Priority</option></select></div></div><label><input type="checkbox" id="f3" checked> Check anticoagulants</label><label><input type="checkbox" id="f4" checked> Check allergies</label><span class="rot">Site and note (the nursing team schedules the session day)</span><textarea id="f5"></textarea>',
    pres:'<span class="rot">What</span><select id="f1"><option>In-person assessment</option><option>Cryotherapy</option><option>Curettage</option><option>Excision</option></select><textarea id="f2" placeholder="Note"></textarea>',
    tempo:'<span class="rot">New photo in</span><select id="f1"><option>1 month</option><option selected>3 months</option><option>6 months</option><option>12 months</option></select><span class="rot">What to compare</span><textarea id="f2">Size, colour and border, side by side with the first photo.</textarea>',
-   fim:'<span class="rot">Guidance to the patient</span><select id="f0" onchange="if(this.value) document.getElementById(\'f1\').value=this.value"><option value="">Templates…</option><option>Your lesion looks benign. Use sunscreen and check your skin once a month.</option><option>No change needed now. If it grows, bleeds or changes colour, come back to the health post.</option></select><textarea id="f1"></textarea>',
+   fim:'<span class="rot">Guidance for the nursing team to pass to the patient</span><select id="f0" onchange="if(this.value) document.getElementById(\'f1\').value=this.value"><option value="">Templates…</option><option>Your lesion looks benign. Use sunscreen and check your skin once a month.</option><option>No change needed now. If it grows, bleeds or changes colour, come back to the health post.</option></select><textarea id="f1"></textarea>',
    enc:'<div class="linha"><div style="flex:1"><span class="rot">To</span><select id="f1"><option>Oncology</option><option>Surgery</option><option>Plastic surgery</option></select></div><div style="flex:1"><span class="rot">Urgency</span><select id="f2"><option>Routine</option><option>Urgent</option></select></div></div><span class="rot">Case summary (the report goes attached)</span><textarea id="f3"></textarea>',
-   fala:'<span class="rot">Message to the nursing team</span><textarea id="f1"></textarea>'
+   fala:'<span class="rot">Message to the nursing team</span><textarea id="f1"></textarea>',
+   revisar:'<span class="rot">What the nursing team should review with the patient (answers or photo)</span><textarea id="f1" placeholder="e.g. Ask again about the colour, and a new photo in daylight"></textarea><p class="nota">The nursing team asks the patient, gives “Ok” or “Not resolved” to each point, and you see the result.</p>',
+   qinf:'<span class="rot">A simple question, straight to the patient</span><textarea id="f1" placeholder="e.g. You are a driver, right? Did you work in the sun without protection?"></textarea><p class="nota">The patient answers once. Only you and the patient see it. Anything else goes through the nursing team.</p>'
   }[k];
   return '<div class="form">'+f+'<div><button class="bt" onclick="envia(\''+k+'\')">Send</button> <button class="bt claro" onclick="PEDIDO=null;ficha()">Cancel</button></div></div>';
 }
@@ -385,9 +387,11 @@ function envia(k){
   var p=ATUAL, txt='', cat=null, passo=null, ok=false;
   p.ck=p.ck.filter(function(x){ return !(x.t==='Treatment plan defined'&&x.e!=='ok'); });
   p.ck.forEach(function(x){ if(x.e==='ama'||x.e==='ver'){ if(/waiting for you|arrived|unchecked|your last patient|days$/.test(x.q)||k==='fim'){ x.e='ok'; x.q=hoje(); } } });
-  if(k==='foto'){ txt='New photo: '+v('f1')+(document.getElementById('f2').checked?', with the ball':'')+'. To the patient: '+v('f3'); cat='mp_enviados'; passo='New photo of the same lesion'; p.it='New photo asked'; }
+  if(k==='revisar'){ if(!v('f1')){ toast('Write what to review.'); return; } p.revPedido={dt:hoje(),med:'Dr. Marina Alves',t:v('f1')}; p.m.unshift(M('med','Dr. Marina Alves (you)','Please review with the patient: '+v('f1'),hoje(),'aguarda','enf')); p.h.push(hoje()+' · You asked the nursing team to review with the patient: '+v('f1')); PEDIDO=null; salva(); ficha(); tudo(); toast('Sent to the nursing team.'); return; }
+  if(k==='qinf'){ if(!v('f1')){ toast('Write the question.'); return; } p.qinf=p.qinf||[]; p.qinf.push({dt:hoje(),t:v('f1'),resp:null}); p.h.push(hoje()+' · You sent a simple question to the patient (only you and the patient see it)'); PEDIDO=null; salva(); ficha(); tudo(); toast('Sent to the patient’s panel.'); return; }
+  if(k==='foto'){ txt='New photo: '+v('f1')+(document.getElementById('f2').checked?', with the ball':'')+'. For the patient, through the nursing team: '+v('f3'); cat='mp_enviados'; passo='New photo of the same lesion'; p.it='New photo asked'; }
   if(k==='dermo'){ txt='Dermoscopy: '+v('f1'); cat='mp_enviados'; passo='Dermoscopy taken'; p.it='Dermoscopy asked'; }
-  if(k==='exames'){ var e=[].map.call(document.querySelectorAll('.form input[type=checkbox]:checked'),function(c){return c.value;}); if(!e.length&&!v('f1')){ toast('Choose the exams.'); return; } txt='Exams: '+e.join(', ')+(v('f1')?' · '+v('f1'):''); cat='mp_enviados'; passo='Complementary exams in'; p.it='Exams asked: '+e.join(', '); }
+  if(k==='exames'){ var e=[].map.call(document.querySelectorAll('.form input[type=checkbox]:checked'),function(c){return c.value;}); if(!e.length&&!v('f1')){ toast('Choose the exams.'); return; } txt='Exams (the nursing team asks the patient): '+e.join(', ')+(v('f1')?' · '+v('f1'):''); p.exPed=p.exPed||[]; e.forEach(function(n){ p.exPed.push({nome:n,por:'med',med:'Dr. Marina Alves',dt:hoje(),est:'aguardaEnf'}); }); cat='mp_enviados'; passo='Complementary exams in'; p.it='Exams asked: '+e.join(', '); }
   if(k==='bio'){ txt='Biopsy: '+v('f1')+' · '+v('f2')+(document.getElementById('f3').checked?' · check anticoagulants':'')+(document.getElementById('f4').checked?' · check allergies':'')+(v('f5')?' · '+v('f5'):''); cat='bi_aguarda'; p.ck.push(st('Biopsy indicated','ok',hoje())); passo='Biopsy waiting for confirmation by the nursing team'; p.it=v('f1')+' · '+v('f2'); }
   if(k==='pres'){ txt=v('f1')+(v('f2')?' · '+v('f2'):''); cat='fu_presencial'; passo='In-person procedure confirmed'; p.it=v('f1')+' · not yet confirmed'; }
   if(k==='tempo'){ txt='New photo in '+v('f1')+'. '+v('f2'); cat='fu_tempo'; passo='New photo of the same lesion'; p.it='New photo in '+v('f1'); }
@@ -405,6 +409,7 @@ function ficha(){
   var p=ATUAL; if(!p) return;
   document.getElementById('ficT').textContent=p.n+fichaTag(p); document.getElementById('ficLes').href='../ferramenta/?caso='+p.id; document.getElementById('ficS').textContent=p.i+' years · '+fichaCod(p)+' · '+p.l+' · '+p.mun+' · now in '+nomeCat(p.cat);
   var c=fichasFaixa(p,'abre')+'<div class="h3">Answers from the app</div><div class="resp-app">'+respostasHtml(p)+'</div>'+'<div class="h3">Exam results</div>'+pdfsHtml(p,'med')+'<div class="h3">The cycle of this patient</div><ul class="ck">'+p.ck.map(function(x){ return '<li class="'+(x.e==='pend'?'':x.e)+'"><span class="mk">'+(x.e==='ok'?'✓':(x.e==='pend'?'':'!'))+'</span>'+esc(x.t)+'<small>'+esc(x.q)+'</small></li>'; }).join('')+'</ul><p class="nota">Example steps. Each service writes its own cycle.</p>';
+  c+=painelMed(p);
   var ms=p.m||[];
   c+='<div class="h3" id="msgsP">Messages about this patient</div>';
   if(!ms.length) c+='<p class="vazio">No messages yet.</p>';
@@ -415,6 +420,13 @@ function ficha(){
   c+='<div class="h3">History</div><ul class="hist">'+p.h.slice().reverse().map(function(x){ var i=x.indexOf(' · '); return '<li><span>'+esc(x.slice(0,i))+'</span>'+esc(x.slice(i+3))+'</li>'; }).join('')+'</ul>';
   document.getElementById('ficC').innerHTML=c;
 }
+function painelMed(p){ var h='', s=sensDe(p);
+  if(s.length) h+='<div class="h3">Patient told?</div>'+s.map(function(k){ var c=(p.com||[]).filter(function(x){return x.k===k;})[0]; return '<p class="nota">'+(c?'✓ '+esc(SENS_NOME[k])+': told on '+esc(c.dt)+' by '+esc(c.quem):'⏳ '+esc(SENS_NOME[k])+': patient not yet told; the panel does not show it')+'</p>'; }).join('');
+  if(p.recusa) h+='<div class="h3">Biopsy refused</div><p>The patient refused on '+esc(p.recusa.dt)+' ('+esc(p.recusa.mot||'no reason given')+'), after talking with the nursing team. Choose below: <b>Watch over time</b>, <b>In-person</b>, or <b>Advise and close</b> with the refusal recorded.</p>';
+  if(p.bio&&(p.bio.termo||p.bio.prep)) h+='<p class="nota">Biopsy: '+(p.bio.prep&&p.bio.prep.conf?'preparation read and attendance confirmed':'preparation not confirmed')+' · '+(p.bio.termo?'consent signed ('+esc(p.bio.termo.onde==='panel'?'panel':(p.bio.termo.onde==='papel'?'paper':'at the post'))+')':'consent not signed')+'</p>';
+  if((p.qinf||[]).length) h+='<div class="h3">Your simple questions to the patient</div>'+p.qinf.map(function(q){ return '<p><b>'+esc(q.dt)+':</b> '+esc(q.t)+'<br>'+(q.resp?'<i>Answer ('+esc(q.rdt)+'):</i> '+esc(q.resp):'<span class="nota">not answered yet</span>')+'</p>'; }).join('');
+  if(p.aut&&p.aut.est==='ret') h+='<p class="nota">⚠ The patient withdrew the authorisation for this record on '+esc(p.aut.ret)+'.</p>';
+  return h; }
 function mHtml(m,i,nova){
   var est=aMim(m)?'waiting for you':(m.est==='resolvida'?'resolved':(m.est==='aguarda'&&m.para==='enf'?'waiting for the nursing team':'answered'));
   return '<div class="mant'+(nova&&aMim(m)?' nova':'')+'"><div class="q"><span class="de '+m.de+'" style="padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:800;text-transform:uppercase">'+({enf:'Nursing',med:'Doctor',pac:'Patient',lab:'Exam'}[m.de])+'</span>'+esc(m.quem)+' · '+esc(m.dt)+'<span class="est">'+est+'</span></div>'+esc(m.t)+
@@ -422,7 +434,7 @@ function mHtml(m,i,nova){
 }
 function pdfAbre(i){ pdfAbreSrc(ATUAL.pdfs[i]); }
 function pdfObs(i){ var t=v('po'+i); if(!t){ toast('Write the observation.'); return; } var p=ATUAL, f=p.pdfs[i]; f.obs=f.obs||[]; f.obs.push({quem:'Dr. Marina Alves',t:t,data:hoje()}); p.h.push(hoje()+' · Observation on '+f.nome+': '+t); p.ck.forEach(function(x){ if((/exam/i.test(x.t)||/reported/i.test(x.t))&&x.e!=='ok'){ x.e='ok'; x.q='checked '+hoje(); } }); if(p.s==='ver'||p.s==='ama'){ if(!p.prazo) p.s='verd'; } p.m.forEach(function(m){ if(aMim(m)&&m.de==='lab') m.est='resp'; }); salva(); ficha(); tudo(); toast('Observation saved. The nursing team sees it in the record.'); }
-function responde(i){ var t=v('r'+i); if(!t){ toast('Write the reply.'); return; } var p=ATUAL; p.m[i].est='resp'; var pa=p.m[i].de==='pac'?'pac':'enf'; p.m.unshift(M('med','Dr. Marina Alves (you)',t,hoje(),pa==='enf'?'aguarda':'resp',pa)); p.h.push(hoje()+' · You replied to '+p.m[i+1].quem); salva(); ficha(); tudo(); toast('Reply sent.'); }
+function responde(i){ var t=v('r'+i); if(!t){ toast('Write the reply.'); return; } var p=ATUAL; p.m[i].est='resp'; var pa='enf'; p.m.unshift(M('med','Dr. Marina Alves (you)',t,hoje(),'aguarda',pa)); p.h.push(hoje()+' · You replied to '+p.m[i+1].quem); salva(); ficha(); tudo(); toast('Reply sent.'); }
 function resolve(i){ var p=ATUAL; p.m[i].est='resolvida'; p.h.push(hoje()+' · Message from '+p.m[i].quem+' closed as resolved'); salva(); ficha(); tudo(); toast('Closed as resolved.'); }
 document.getElementById('busca').addEventListener('change',function(){ var q=this.value.trim().toLowerCase(), p=P.filter(function(x){return x.n.toLowerCase()===q;})[0]; if(p){ abre(p.id); this.value=''; } });
 document.getElementById('data').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});

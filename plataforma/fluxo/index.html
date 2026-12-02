@@ -100,12 +100,12 @@ ul{margin:6px 0 0;padding-left:18px}
     <div class="blueprint-lane-label"><span class="blueprint-lane-title">Frontstage</span><span class="blueprint-lane-sub">Paciente (ex.: Maria, 49 anos, pinta no lábio)</span></div>
     <div class="blueprint-lane-nodes">
       <div class="blueprint-node"><div class="blueprint-node-step">1</div><div class="blueprint-node-label">Abre o app: pele ou unha, perguntas, fotos com a bolinha, seta</div></div><div class="blueprint-connector"></div>
-      <div class="blueprint-node"><div class="blueprint-node-step">2</div><div class="blueprint-node-label">Espera (não vê nada acontecer)</div></div><div class="blueprint-connector"></div>
-      <div class="blueprint-node"><div class="blueprint-node-step">3</div><div class="blueprint-node-label">Espera</div></div><div class="blueprint-connector"></div>
-      <div class="blueprint-node"><div class="blueprint-node-step">4</div><div class="blueprint-node-label">Recebe o pedido: nova foto, dermatoscopia, exame ou orientação</div></div><div class="blueprint-connector"></div>
-      <div class="blueprint-node"><div class="blueprint-node-step">5</div><div class="blueprint-node-label">Vai ao posto / faz o exame / manda a foto (lembrete no WhatsApp)</div></div><div class="blueprint-connector"></div>
-      <div class="blueprint-node"><div class="blueprint-node-step">6</div><div class="blueprint-node-label">Espera</div></div><div class="blueprint-connector"></div>
-      <div class="blueprint-node"><div class="blueprint-node-step">7</div><div class="blueprint-node-label">Preparo da biópsia: consentimento, AAS, exames; confirma pelo WhatsApp</div></div><div class="blueprint-connector"></div>
+      <div class="blueprint-node"><div class="blueprint-node-step">2</div><div class="blueprint-node-label">Acompanha no painel: vê cada passo da ficha, sem termômetro nem pontuação</div></div><div class="blueprint-connector"></div>
+      <div class="blueprint-node"><div class="blueprint-node-step">3</div><div class="blueprint-node-label">Acompanha no painel; corrige ali o que a enfermagem pedir</div></div><div class="blueprint-connector"></div>
+      <div class="blueprint-node"><div class="blueprint-node-step">4</div><div class="blueprint-node-label">Recebe o pedido no painel, pela enfermagem: nova foto, dermatoscopia, exame ou orientação</div></div><div class="blueprint-connector"></div>
+      <div class="blueprint-node"><div class="blueprint-node-step">5</div><div class="blueprint-node-label">Vai ao posto / faz o exame / manda a foto e o resultado pelo painel (WhatsApp só como recado)</div></div><div class="blueprint-connector"></div>
+      <div class="blueprint-node"><div class="blueprint-node-step">6</div><div class="blueprint-node-label">Acompanha no painel; passo sensível só aparece depois que a enfermagem conversou com ele</div></div><div class="blueprint-connector"></div>
+      <div class="blueprint-node"><div class="blueprint-node-step">7</div><div class="blueprint-node-label">Preparo e termo da biópsia no painel: lê, confirma que vai e assina com o dedo (sem celular, no posto)</div></div><div class="blueprint-connector"></div>
       <div class="blueprint-node"><div class="blueprint-node-step">8</div><div class="blueprint-node-label">Vai ao mutirão</div></div><div class="blueprint-connector"></div>
       <div class="blueprint-node"><div class="blueprint-node-step">9</div><div class="blueprint-node-label">“Seu resultado chegou, passe no posto”</div></div><div class="blueprint-connector"></div>
       <div class="blueprint-node blueprint-node-end"><div class="blueprint-node-step">10</div><div class="blueprint-node-label">Tratamento, encaminhamento, nova foto no tempo, ou alta</div></div>
@@ -180,21 +180,22 @@ ul{margin:6px 0 0;padding-left:18px}
 
 <h2>Onde o paciente pode se perder</h2>
 <p class="nota">Cada linha é uma passagem de uma mão para outra. A coluna “hoje no painel” diz se o que construímos já cobre; “falta” é o que a enfermagem nova precisa resolver.</p>
+<p class="nota"><b>Ligações entre as faixas (02/12/2026):</b> tudo passa pela enfermagem, que conhece o paciente. A única ligação direta é tracejada, do médico para o paciente: uma pergunta simples (ex.: “você trabalhava ao sol sem proteção?”), que o paciente responde uma vez. O paciente nunca inicia conversa com o médico; o que ele escreve vai para a enfermagem. O termômetro de atenção aparece só para a enfermagem e o médico.</p>
 <table>
 <tr><th>#</th><th>Onde</th><th>O que acontece</th><th>Quem percebe</th><th>Hoje no painel</th></tr>
-<tr><td class="n">1</td><td>App do paciente</td><td>Começa e não termina, ou a foto sai ruim e o motor recusa</td><td>Ninguém, se não houver aviso</td><td class="falta">falta: fila “começou e parou” e pedido de nova foto automático</td></tr>
-<tr><td class="n">2</td><td>Conferência da enfermagem</td><td>Caso novo fica dias sem ser conferido</td><td>Ninguém de fora</td><td class="meio">em parte: “Needs attention”; falta relógio na fila “To check”</td></tr>
+<tr><td class="n">1</td><td>App do paciente</td><td>Começa e não termina, ou a foto sai ruim e o motor recusa</td><td>Ninguém, se não houver aviso</td><td class="meio">em parte: fila “Started the app and stopped” e pedido de nova foto pelo painel; falta o pedido automático quando o motor recusa</td></tr>
+<tr><td class="n">2</td><td>Conferência da enfermagem</td><td>Caso novo fica dias sem ser conferido</td><td>Ninguém de fora</td><td class="meio">em parte: fila “New cases to check” com dias de espera; prazos configuráveis por serviço</td></tr>
 <tr><td class="n">3</td><td>Pescaria</td><td>Médico pega e larga no meio</td><td>A trava impede</td><td class="ok">coberto: trava única</td></tr>
-<tr><td class="n">4</td><td>Pedido do médico</td><td>Paciente não faz o que foi pedido</td><td>Enfermagem, se houver relógio</td><td class="meio">em parte: “No answer”; falta a busca ativa completa</td></tr>
+<tr><td class="n">4</td><td>Pedido do médico</td><td>Paciente não faz o que foi pedido</td><td>Enfermagem, se houver relógio</td><td class="ok">coberto: “Missing: active search” e o vai e volta “Ok / Not resolved” pelo painel</td></tr>
 <tr><td class="n">5</td><td>Exame chega</td><td>Resultado fica sem ninguém ler</td><td>Médico, pelo quadro</td><td class="ok">coberto: “Exams to check” com dias</td></tr>
-<tr><td class="n">6</td><td>Biópsia indicada</td><td>Enfermagem não marca o dia</td><td>Médico, se vir</td><td class="meio">em parte: “waiting for nursing confirmation”; falta prazo e alerta na enfermagem</td></tr>
+<tr><td class="n">6</td><td>Biópsia indicada</td><td>Enfermagem não marca o dia</td><td>Médico, se vir</td><td class="ok">coberto: “Biopsies to schedule” na enfermagem; prazos configuráveis</td></tr>
 <tr><td class="n">7</td><td>Mutirão</td><td>Paciente falta</td><td>Enfermagem</td><td class="falta">falta: agenda do mutirão com “faltou” indo para a busca ativa</td></tr>
-<tr><td class="n">8</td><td>Laudo da patologia</td><td>Vai para o médico que fez a biópsia, não para o responsável</td><td>Ninguém</td><td class="meio">regra decidida (vai ao responsável); falta mostrar na enfermagem</td></tr>
-<tr><td class="n">9</td><td>Encaminhamento</td><td>Oncologia não confirma; prazo da lei correndo</td><td>Médico e enfermagem</td><td class="ok">coberto na estação; falta na enfermagem</td></tr>
-<tr><td class="n">10</td><td>Médico sai ou entra de férias</td><td>Casos ficam órfãos</td><td>Ninguém</td><td class="falta">falta: transferência em lote no cadastro de profissionais</td></tr>
-<tr><td class="n">11</td><td>Paciente muda de posto ou município</td><td>Some da lista do posto antigo e não aparece no novo</td><td>Ninguém</td><td class="falta">falta: transferência de vínculo (o VacineSemErro já tem)</td></tr>
-<tr><td class="n">12</td><td>Sem celular ou número errado</td><td>WhatsApp não chega</td><td>Enfermagem, se a mensagem falhar</td><td class="falta">falta: “falhou o envio” → agente comunitário</td></tr>
-<tr><td class="n">13</td><td>Acompanhar no tempo</td><td>Data da nova foto passa e o paciente não manda</td><td>Ninguém, se não virar atraso</td><td class="meio">em parte: etiqueta existe; falta virar atraso na busca ativa</td></tr>
+<tr><td class="n">8</td><td>Laudo da patologia</td><td>Vai para o médico que fez a biópsia, não para o responsável</td><td>Ninguém</td><td class="ok">coberto: a enfermagem registra “laudo chegou” e manda ao médico responsável; prazo de 60 dias correndo</td></tr>
+<tr><td class="n">9</td><td>Encaminhamento</td><td>Oncologia não confirma; prazo da lei correndo</td><td>Médico e enfermagem</td><td class="ok">coberto: “Referrals not yet confirmed” na enfermagem e na estação do médico</td></tr>
+<tr><td class="n">10</td><td>Médico sai ou entra de férias</td><td>Casos ficam órfãos</td><td>Ninguém</td><td class="ok">coberto: “transfer” dos casos abertos no cadastro de médicos</td></tr>
+<tr><td class="n">11</td><td>Paciente muda de posto ou município</td><td>Some da lista do posto antigo e não aparece no novo</td><td>Ninguém</td><td class="ok">coberto: “Transfer to this health post” no cadastro da pessoa; todas as fichas vão juntas, com o histórico</td></tr>
+<tr><td class="n">12</td><td>Sem celular ou número errado</td><td>WhatsApp não chega</td><td>Enfermagem, se a mensagem falhar</td><td class="ok">coberto: “Sending failed → community health agent” no cadastro; aparece na busca ativa; correção também “no posto com o paciente”</td></tr>
+<tr><td class="n">13</td><td>Acompanhar no tempo</td><td>Data da nova foto passa e o paciente não manda</td><td>Ninguém, se não virar atraso</td><td class="ok">coberto: nova foto vencida vai sozinha para a busca ativa (é prazo, não termômetro)</td></tr>
 <tr><td class="n">14</td><td>Mensagens</td><td>Mensagem solta, sem paciente</td><td>—</td><td class="ok">coberto: toda mensagem tem paciente ao lado</td></tr>
 </table>
 
