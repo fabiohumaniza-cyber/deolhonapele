@@ -181,6 +181,7 @@ function enviaCorr(id){
   p.m=p.m||[]; p.m.unshift(M('pac',p.n+' (patient)','I corrected '+mud.length+' answer'+(mud.length===1?'':'s')+(FOTO?' and sent a new photo':'')+'. '+txt,d,'aguarda','enf'));
   p.h.push(d+' · '+fichaCod(p,P)+' · The patient corrected '+mud.length+' answer(s)'+(FOTO?' and sent a new photo':'')+' in the panel: '+txt);
   if(rv.term) p.h.push(d+' · '+fichaCod(p,P)+' · Attention thermometers recalculated after the correction (team only): '+rv.term);
+  if(rv.itens.some(function(it){return it.sec==='pes'&&mud.some(function(x){return x.q===it.q;});})) fichas().forEach(function(f){ if(f!==p) f.h.push(d+' · '+fichaCod(f,P)+' · The person’s history was corrected in record '+letra(p)+': the risk-factor thermometer changes in every record of this person (team only)'); });
   p.ev.push({dt:d,t:'You corrected '+mud.length+' answer'+(mud.length===1?'':'s')+(FOTO?' and sent a new photo':'')});
   salva(); m.innerHTML=topoVolta()+'<h1>Thank you!</h1><p>Your corrections went to the nursing team, who will tell you if everything is resolved.</p><p class="it">Demonstration: open the nursing station to see them arrive, with “Ok” or “Not resolved” for each point.</p>';
 }
