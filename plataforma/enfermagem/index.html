@@ -157,6 +157,8 @@ details.antigas summary{cursor:pointer;font-size:13px;color:var(--verde);font-we
 .form{border:1px solid var(--linha);border-radius:12px;padding:12px;margin-top:10px;background:#FBFAF6;display:flex;flex-direction:column;gap:8px}
 .form label{font-size:13.5px;display:flex;gap:8px;align-items:center}
 .form .rot{font-size:12px;color:var(--tinta2);font-weight:700}
+#medF input,#medF select,#medF textarea{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid var(--linha);border-radius:8px;font:inherit;background:#fff}
+.crmc{white-space:nowrap}
 .form select,.form textarea,.form input[type=text]{width:100%;padding:8px 10px;border:1px solid #D9D2C3;border-radius:9px;font:inherit;font-size:14px;background:#fff}
 .form textarea{min-height:64px}
 .form .linha{display:flex;gap:12px;flex-wrap:wrap}
@@ -522,9 +524,37 @@ function faltou(id){ var p=pp(id); p.antes='bi_aguarda'; p.cat='mp_semresp'; p.d
 /* ---------- professionals ---------- */
 function vProf(k){
   if(k==='prof_apoio') return '<div class="lista"><h3>Support professionals</h3><p class="ds">Referral from the patient’s record, in “Support network”.</p><table class="tab"><tr><th>Professional</th><th>Where</th><th>How to refer</th></tr><tr><td>Social worker</td><td>CRAS · Example municipality</td><td>Form in the record</td></tr><tr><td>Psychologist</td><td>Health post · Tuesdays</td><td>Form in the record</td></tr><tr><td>Psychiatrist</td><td>CAPS · regional</td><td>Through regulation</td></tr><tr><td>Nutritionist</td><td>Health post · Thursdays</td><td>Form in the record</td></tr></table><p class="nota">Example list. Each service writes its own network.</p></div>';
-  return '<div class="lista"><h3>Doctors</h3><p class="ds">Registered by the nursing team. Each case stays linked to its responsible doctor; turning a doctor off asks where the cases go.</p><table class="tab"><tr><th>Name</th><th>Specialty</th><th>Municipalities</th><th>Biopsy day</th><th>Cases now</th><th>Active</th></tr>'+
+  return '<div class="lista"><h3>Doctors</h3><p class="ds">Registered by the nursing team. Each case stays linked to its responsible doctor; turning a doctor off asks where the cases go.</p><div class="resp" style="margin-bottom:10px"><button class="bt" onclick="medForm(-1)">+ Register a doctor</button></div><div id="medF"></div><table class="tab"><tr><th>Name</th><th>CRM · RQE</th><th>Specialty</th><th>Municipalities</th><th>Biopsy day</th><th>Cases now</th><th>Active</th></tr>'+
    R.MED.map(function(m,i){ var n=P.filter(function(p){return p.med===m.n&&p.cat!=='fechados';}).length;
-     return '<tr><td><b>'+esc(m.n)+'</b><br><span class="it">'+esc(m.tel)+'</span></td><td>'+esc(m.esp)+'</td><td>'+esc(m.mun)+'</td><td>'+esc(m.bio)+'</td><td>'+n+(n?' <button class="lk" onclick="transfere('+i+')">transfer</button>':'')+'</td><td><button class="tog'+(m.ativo?' on':'')+'" aria-pressed="'+m.ativo+'" onclick="ativa('+i+')"><i></i></button></td></tr>'; }).join('')+'</table><div id="trf"></div></div>';
+     return '<tr><td><b>'+esc(m.n)+'</b><br><span class="it">'+esc(m.tel||'')+(m.mail?' · '+esc(m.mail):'')+'</span><br><button class="lk" onclick="medForm('+i+')">edit</button></td><td class="crmc">'+(m.crm?'CRM-'+esc(m.uf||'')+' '+esc(m.crm):'—')+'<br><span class="it">'+(m.rqe?'RQE '+esc(m.rqe):'no RQE')+'</span></td><td>'+esc(m.esp)+'</td><td>'+esc(m.mun)+'</td><td>'+esc(m.bio)+'</td><td>'+n+(n?' <button class="lk" onclick="transfere('+i+')">transfer</button>':'')+'</td><td><button class="tog'+(m.ativo?' on':'')+'" aria-pressed="'+m.ativo+'" onclick="ativa('+i+')"><i></i></button></td></tr>'; }).join('')+'</table><div id="trf"></div></div>';
+}
+var UFS='AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
+function medForm(i){
+  var m=i>=0?R.MED[i]:{n:'',crm:'',uf:'SP',rqe:'',esp:'Dermatology',tel:'',mail:'',mun:'',bio:'—',hor:'',ativo:true,obs:''};
+  function inp(id,val,ph){ return '<input id="'+id+'" value="'+esc(val||'')+'" placeholder="'+esc(ph||'')+'">'; }
+  document.getElementById('medF').innerHTML='<div class="form"><b>'+(i>=0?'Edit doctor':'Register a doctor')+'</b>'+
+   '<span class="rot">Full name *</span>'+inp('mfN',m.n,'Dr. ...')+
+   '<div style="display:flex;gap:8px;flex-wrap:wrap"><div style="flex:2;min-width:140px"><span class="rot">CRM number *</span>'+inp('mfC',m.crm,'000000')+'</div><div style="flex:1;min-width:90px"><span class="rot">State (UF) *</span><select id="mfU">'+UFS.map(function(u){return '<option'+(u===(m.uf||'SP')?' selected':'')+'>'+u+'</option>';}).join('')+'</select></div><div style="flex:2;min-width:140px"><span class="rot">RQE (specialist registration)</span>'+inp('mfR',m.rqe,'00000')+'</div></div>'+
+   '<span class="rot">Specialty</span>'+inp('mfE',m.esp,'Dermatology')+
+   '<div style="display:flex;gap:8px;flex-wrap:wrap"><div style="flex:1;min-width:160px"><span class="rot">Phone / WhatsApp *</span>'+inp('mfT',m.tel,'(00) 00000-0000')+'</div><div style="flex:1;min-width:160px"><span class="rot">E-mail</span>'+inp('mfM',m.mail,'name@example.org')+'</div></div>'+
+   '<span class="rot">Municipalities and health units served</span>'+inp('mfMu',m.mun,'Example, Second')+
+   '<div style="display:flex;gap:8px;flex-wrap:wrap"><div style="flex:1;min-width:160px"><span class="rot">Days and hours for fishing</span>'+inp('mfH',m.hor,'Mon–Fri, 8–12')+'</div><div style="flex:1;min-width:120px"><span class="rot">Biopsy session day</span>'+inp('mfB',m.bio,'Tue')+'</div></div>'+
+   '<span class="rot">Notes</span><textarea id="mfO" rows="2">'+esc(m.obs||'')+'</textarea>'+
+   '<p class="nota">Telediagnosis in dermatology is done by a doctor with a specialist registration (RQE) in Brazil (CFM Resolution 2.314/2022; each service checks the rules in force). Demonstration: no password, the data stay only in this browser. In real use, each professional’s access is set up by the municipality.</p>'+
+   '<p class="nota" id="mfErr" style="color:#B23B2E"></p>'+
+   '<div class="resp"><button class="bt claro" onclick="document.getElementById(\'medF\').innerHTML=\'\'">Cancel</button><button class="bt" onclick="medSalva('+i+')">Save</button></div></div>';
+  document.getElementById('mfN').focus();
+}
+function medSalva(i){
+  var d={n:v('mfN').trim(),crm:v('mfC').replace(/\D/g,''),uf:v('mfU'),rqe:v('mfR').replace(/\D/g,''),esp:v('mfE').trim()||'—',tel:v('mfT').trim(),mail:v('mfM').trim(),mun:v('mfMu').trim()||'—',hor:v('mfH').trim()||'—',bio:v('mfB').trim()||'—',obs:v('mfO').trim()};
+  var err=[]; if(!d.n) err.push('the name'); if(!d.crm) err.push('the CRM number'); if(!d.tel) err.push('a phone');
+  if(err.length){ document.getElementById('mfErr').textContent='Fill in '+err.join(', ')+'.'; return; }
+  var dup=R.MED.some(function(x,j){ return j!==i&&x.crm===d.crm&&x.uf===d.uf; });
+  if(dup){ document.getElementById('mfErr').textContent='This CRM is already registered.'; return; }
+  if(i>=0){ var old=R.MED[i].n; Object.keys(d).forEach(function(k){ R.MED[i][k]=d[k]; });
+    if(old!==d.n){ P.forEach(function(p){ if(p.med===old) p.med=d.n; }); (R.SES||[]).forEach(function(s){ if(s.med===old) s.med=d.n; }); } }
+  else { d.ativo=true; R.MED.push(d); }
+  salva(); tudo(); toast(i>=0?'Doctor updated.':d.n+' registered. Now in the doctors list and in the transfer options.');
 }
 function ativa(i){ var m=R.MED[i]; m.ativo=!m.ativo; salva(); tudo(); if(!m.ativo&&P.some(function(p){return p.med===m.n&&p.cat!=='fechados';})) transfere(i); }
 function transfere(i){ var m=R.MED[i], ops=R.MED.filter(function(x,j){return j!==i&&x.ativo;}).map(function(x){return '<option>'+esc(x.n)+'</option>';}).join('');
