@@ -204,8 +204,10 @@ function pesCad(R0,pes){ R0.PES=R0.PES||{}; var o=R0.PES[pes]=R0.PES[pes]||{}; o
     o.cad={n:p.n,i:p.i,tel:p.tel,end:p.end,posto:p.posto,mun:p.mun,wa:true,cel:true,falhou:false}; }
   if(!o.hist) o.hist='10 Nov';
   return o; }
-function cadSync(R0){ R0.P.forEach(function(p){ var c=pesCad(R0,p.pes).cad; ['n','i','tel','end','posto','mun'].forEach(function(k){ if(c[k]!==undefined) p[k]=c[k]; }); }); }
+function ecoSync(R0){ var eco={}; R0.P.forEach(function(p){ if(p.eco&&!eco[p.pes]) eco[p.pes]=p.eco; }); R0.P.forEach(function(p){ if(!p.eco&&eco[p.pes]) p.eco=JSON.parse(JSON.stringify(eco[p.pes])); }); }
+function cadSync(R0){ ecoSync(R0); R0.P.forEach(function(p){ var c=pesCad(R0,p.pes).cad; ['n','i','tel','end','posto','mun'].forEach(function(k){ if(c[k]!==undefined) p[k]=c[k]; }); }); }
 function redePainelMigra(r){
+  if(!r.ecoDemo){ var t=r.P.filter(function(p){return p.id===18;})[0]; if(t&&!t.eco) t.eco={centro:{x:320,y:220},d:'2026-11-20T12:00:00',nos:[{nome:'Daughter (lives nearby)',tipo:'forte',dir:'para',x:320,y:60},{nome:'Church group',tipo:'moderado',dir:'para',x:560,y:150},{nome:'Health post',tipo:'forte',dir:'ambos',x:560,y:330},{nome:'Transport to the city',tipo:'estresse',dir:'de',x:80,y:330},{nome:'Neighbour',tipo:'fraco',dir:'nenhuma',x:80,y:150}]}; r.ecoDemo=1; }
   if(r.painelV===1) { cadSync(r); return; }
   r.P.forEach(function(p){ (p.m||[]).forEach(function(x){ if(x.de==='pac') x.para='enf'; }); pesCad(r,p.pes); if(!p.aut) p.aut={dt:(p.ck&&p.ck[0]&&p.ck[0].q)||'Nov',est:'ok'}; p.com=p.com||[]; p.ev=p.ev||[]; p.exPed=p.exPed||[]; p.qinf=p.qinf||[]; });
   var A=function(id){ return r.P.filter(function(p){return p.id===id;})[0]; };
