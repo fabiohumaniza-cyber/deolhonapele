@@ -936,6 +936,7 @@ document.getElementById('ePng').addEventListener('click',function(){
 document.getElementById('eFecha').addEventListener('click',function(){ dE.close(); });
 document.getElementById('eSalva').addEventListener('click',function(){
   var c=ATUAL, novo=!c.eco; c.eco=ecoCopia(ED); c.eco.d=new Date();
+  fichasDe(c,P).forEach(function(f){ if(f!==c) f.eco=ecoCopia(c.eco); }); /* 02/12 (Fabio): the ecomap belongs to the person, the same in every record; never shown to the patient */
   var fortes=ED.nos.filter(function(n){return n.tipo==='forte';}).map(function(n){return n.nome;}), est=ED.nos.filter(function(n){return n.tipo==='estresse';}).map(function(n){return n.nome;});
   h(c,'enf',(novo?'Ecomap built':'Ecomap updated')+(fortes.length?' · strong bonds: '+fortes.join(', '):'')+(est.length?' · stressful: '+est.join(', '):''));
   dE.close(); desenha();

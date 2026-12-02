@@ -422,11 +422,33 @@ function ficha(){
   c+='<div class="h3">History</div><ul class="hist">'+p.h.slice().reverse().map(function(x){ var i=x.indexOf(' · '); return '<li><span>'+esc(x.slice(0,i))+'</span>'+esc(x.slice(i+3))+'</li>'; }).join('')+'</ul>';
   document.getElementById('ficC').innerHTML=c;
 }
+var EW=640, EH=440, ESEL=null;
+function svgEcoDados(E,nome,editor){
+  var s='', cx=E.centro.x, cy=E.centro.y;
+  s+='<defs><marker id="ponta'+(editor?'E':'F')+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f7a5c"/></marker><marker id="pontaR'+(editor?'E':'F')+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b5462f"/></marker></defs>';
+  E.nos.forEach(function(n){
+    var dx=n.x-cx, dy=n.y-cy, L=Math.sqrt(dx*dx+dy*dy)||1, ux=dx/L, uy=dy/L;
+    var x1=cx+ux*58, y1=cy+uy*36, x2=n.x-ux*64, y2=n.y-uy*26, cor=n.tipo==='estresse'?'#b5462f':'#2f7a5c', mk=n.tipo==='estresse'?'pontaR':'ponta';
+    mk+=(editor?'E':'F');
+    var ini=(n.dir==='de'||n.dir==='ambos')?' marker-end="url(#'+mk+')"':'', fim=(n.dir==='para'||n.dir==='ambos')?' marker-start="url(#'+mk+')"':'';
+    if(n.tipo==='estresse'){ var k=10, pts=[]; for(var j=0;j<=k;j++){ var px=x1+(x2-x1)*j/k, py=y1+(y2-y1)*j/k, off=(j===0||j===k)?0:(j%2?6:-6); pts.push((px-off*uy).toFixed(1)+','+(py+off*ux).toFixed(1)); }
+      s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+cor+'" stroke-width="2.5"'+ini+fim+'/>'; }
+    else s+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+cor+'" stroke-width="'+(n.tipo==='forte'?4:2)+'"'+(n.tipo==='fraco'?' stroke-dasharray="7 6"':'')+ini+fim+'/>';
+  });
+  E.nos.forEach(function(n,i){
+    var t=n.nome.length>26?n.nome.slice(0,25)+'…':n.nome;
+    s+='<g class="no" data-i="'+i+'"><ellipse cx="'+n.x+'" cy="'+n.y+'" rx="64" ry="26" fill="#fff" stroke="'+(editor&&ESEL===i?'#2f7a5c':'#c9c3b5')+'" stroke-width="'+(editor&&ESEL===i?3:1.5)+'"/><text x="'+n.x+'" y="'+(n.y+4)+'" text-anchor="middle" font-size="11.5" fill="#1f2a26" font-family="Source Sans 3, sans-serif">'+esc(t)+'</text></g>';
+  });
+  s+='<g class="no" data-i="c"><ellipse cx="'+cx+'" cy="'+cy+'" rx="58" ry="36" fill="#e8f4ef" stroke="#2f7a5c" stroke-width="2.5"/><text x="'+cx+'" y="'+(cy+5)+'" text-anchor="middle" font-size="14" font-weight="600" fill="#22604a" font-family="Source Sans 3, sans-serif">'+esc(nome)+'</text></g>';
+  if(!E.nos.length) s+='<text x="'+cx+'" y="'+(cy+70)+'" text-anchor="middle" font-size="13" fill="#5f6b66">Add people and places around the patient</text>';
+  return s;
+}
 function painelMed(p){ var h='', s=sensDe(p);
   if(s.length) h+='<div class="h3">Patient told?</div>'+s.map(function(k){ var c=(p.com||[]).filter(function(x){return x.k===k;})[0]; return '<p class="nota">'+(c?'✓ '+esc(SENS_NOME[k])+': told on '+esc(c.dt)+' by '+esc(c.quem):'⏳ '+esc(SENS_NOME[k])+': patient not yet told; the panel does not show it')+'</p>'; }).join('');
   if(p.recusa) h+='<div class="h3">Biopsy refused</div><p>The patient refused on '+esc(p.recusa.dt)+' ('+esc(p.recusa.mot||'no reason given')+'), after talking with the nursing team. Choose below: <b>Watch over time</b>, <b>In-person</b>, or <b>Advise and close</b> with the refusal recorded.</p>';
   if(p.bio&&(p.bio.termo||p.bio.prep)) h+='<p class="nota">Biopsy: '+(p.bio.prep&&p.bio.prep.conf?'preparation read and attendance confirmed':'preparation not confirmed')+' · '+(p.bio.termo?'consent signed ('+esc(p.bio.termo.onde==='panel'?'panel':(p.bio.termo.onde==='papel'?'paper':'at the post'))+')':'consent not signed')+'</p>';
   if((p.qinf||[]).length) h+='<div class="h3">Your simple questions to the patient</div>'+p.qinf.map(function(q){ return '<p><b>'+esc(q.dt)+':</b> '+esc(q.t)+'<br>'+(q.resp?'<i>Answer ('+esc(q.rdt)+'):</i> '+esc(q.resp):'<span class="nota">not answered yet</span>')+'</p>'; }).join('');
+  if(p.eco&&p.eco.nos&&p.eco.nos.length){ var E=p.eco; if(!E.centro){ E={centro:{x:320,y:220},nos:Object.keys(E.lig||{}).map(function(k,n){ var an=-Math.PI/2+n*0.9; return {nome:k,tipo:E.lig[k],dir:'nenhuma',x:Math.round(320+206*Math.cos(an)),y:Math.round(220+157*Math.sin(an))}; })}; } h+='<div class="h3">Support network (ecomap by the nursing team'+(p.eco.d?', '+esc(new Date(p.eco.d).toLocaleDateString('en-GB',{day:'numeric',month:'short'})):'')+')</div><div style="max-width:520px;border:1px solid #ddd;border-radius:10px"><svg viewBox="0 0 640 440" role="img" aria-label="Ecomap of '+esc(p.n)+'">'+svgEcoDados(E,p.n,false)+'</svg></div><p class="nota">The same for every record of this person. The patient does not see it.</p>'; }
   if(p.aut&&p.aut.est==='ret') h+='<p class="nota">⚠ The patient withdrew the authorisation for this record on '+esc(p.aut.ret)+'.</p>';
   return h; }
 function mHtml(m,i,nova){
