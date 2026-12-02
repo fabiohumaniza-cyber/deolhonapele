@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>De Olho na Pele · my panel</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--verde:#1f4d3a;--verde2:#2f7a5c;--fundo:#f3f2ee;--tinta:#1d211f;--tinta2:#5c625f;--linha:#dcd9d1;--aviso:#FFF6E0;--acao:#FDF1DC}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.tel{max-width:430px;margin:0 auto;min-height:100vh;background:#fff;box-shadow:0 0 0 1px var(--linha)}
+.topo{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--linha)}
+.topo i{width:26px;height:26px;border-radius:50%;background:var(--verde2);box-shadow:inset 0 0 0 6px #d8ece2;flex:none}
+.topo b{display:block}.topo small{color:var(--tinta2)}
+.topo .lk{margin-left:auto}
+.demo{background:var(--aviso);color:#6b5414;font-size:13px;text-align:center;padding:6px 12px}
+main{padding:14px 16px 40px}
+h1{font-size:22px;margin:4px 0 6px}
+h2{font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--tinta2);margin:22px 0 8px}
+h3{font-size:17px;margin:0 0 4px}
+.banner{border:1px dashed #9cb8aa;background:#f2f8f4;border-radius:14px;padding:12px 14px;margin:10px 0}
+.banner .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:#fff;border:1px solid #9cb8aa;color:var(--verde);border-radius:99px;padding:1px 8px;margin-bottom:4px}
+.cx{border:1px solid var(--linha);border-radius:14px;padding:13px 14px;margin:10px 0;background:#fff}
+.cx.acao{background:var(--acao);border-color:#E8C88A}
+.cx .rot{font-size:12px;font-weight:700;color:#8a5a12;text-transform:uppercase;letter-spacing:.04em}
+.cx .sub{font-size:14px;color:var(--tinta2)}
+.ficha .letra{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--verde);color:#fff;font-weight:700;font-size:13px;margin-right:6px}
+.st{font-size:14px;background:#f1f0ec;border-radius:8px;padding:6px 9px;margin:8px 0}
+.lt{list-style:none;padding:0;margin:8px 0 0;border-left:2px solid #cfe2d7}
+.lt li{padding:3px 0 3px 12px;font-size:14px;position:relative}
+.lt li:before{content:"";position:absolute;left:-6px;top:10px;width:10px;height:10px;border-radius:50%;background:#cfe2d7}
+.lt b{color:var(--tinta2);font-weight:600;margin-right:4px}
+.bt{display:block;width:100%;border:0;border-radius:12px;background:var(--verde);color:#fff;font:inherit;font-weight:700;padding:13px;margin-top:12px;cursor:pointer}
+.bt.claro{background:#fff;color:var(--verde);box-shadow:inset 0 0 0 1px var(--verde)}
+.bt:disabled{opacity:.45;cursor:default}
+.lk{background:none;border:0;color:var(--verde2);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:4px 0}
+.op{display:block;width:100%;text-align:left;border:1px solid var(--linha);background:#fff;border-radius:10px;padding:10px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.op.on{border-color:var(--verde);background:#eaf3ee;box-shadow:inset 0 0 0 1px var(--verde)}
+textarea,input[type=text],input[type=tel],select{width:100%;border:1px solid var(--linha);border-radius:10px;padding:10px;font:inherit;margin:4px 0}
+label.ck{display:flex;gap:8px;align-items:flex-start;font-size:15px;margin:8px 0}
+.obs{font-size:14px;background:#FFF6E0;border-radius:8px;padding:6px 8px;margin:6px 0}
+.obs.nao{background:#FBE3E1}
+.nota-enf{background:#EAF5EE;border:1px solid #A8D3B8;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:15px}
+.nota-enf b{display:block;font-size:13px;color:var(--verde)}
+.it{font-size:13px;color:var(--tinta2)}
+.prev{max-width:100%;border-radius:10px;margin-top:8px}
+canvas.ass{width:100%;height:140px;border:1px dashed #9a9a92;border-radius:10px;background:#fcfcfa;touch-action:none}
+.pessoas button{display:block;width:100%;text-align:left;border:1px solid var(--linha);background:#fff;border-radius:10px;padding:10px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.voltar{margin:0 0 6px}
+</style>
+</head>
+<body>
+<div class="tel">
+  <div class="topo"><i></i><div><b>De Olho na Pele</b><small id="sub">My panel</small></div></div>
+  <div class="demo">Research demo · made-up cases · nothing leaves this browser</div>
+  <main id="m"></main>
+</div>
+<script>
+function esc(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function hoje(){ return new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'}); }
+var R, P;
+</script>
+<script src="../../rede-demo.js"></script>
+<script>
+R=redeCarrega(); P=R.P;
+var qs=new URLSearchParams(location.search), PES=qs.get('pes')!=null?+qs.get('pes'):null, VISTA=qs.get('f')?{tipo:'corr',id:+qs.get('f')}:null;
+var m=document.getElementById('m'), RESP={}, FOTO=null, SIG=null;
+/* old WhatsApp links (../revisar/?p=ID&r=RID) arrive here too */
+if(PES==null&&qs.get('p')){ var _p=P.filter(function(x){return x.id===+qs.get('p');})[0]; if(_p){ PES=_p.pes; VISTA={tipo:'corr',id:_p.id}; } }
+function meu(){ try{ return JSON.parse(localStorage.getItem('dop_pac_cad')||'null'); }catch(e){ return null; } }
+function fichas(){ if(!R.P) return []; return P.filter(function(p){return p.pes===PES;}).sort(function(a,b){return a.id-b.id;}); }
+function F(id){ return P.filter(function(p){return p.id===id;})[0]; }
+function salva(){ cadSync(R); redeSalva(R); }
+function ir(v){ VISTA=v; RESP={}; FOTO=null; SIG=null; tela(); window.scrollTo(0,0); }
+
+/* actions waiting for the patient, per record: they go to the top */
+function acoes(p){
+  var a=[]; if(p.aut&&p.aut.est==='ret') return a;
+  var rv=p.rev; if(rv&&(rv.estado==='aguarda'||rv.estado==='reaberto')){ var n=rv.itens.filter(function(it){return it.ok!==true;}).length;
+    a.push({t:(rv.estado==='reaberto'?'Still not resolved: ':'')+'the nursing team asked you to check '+(n?n+' answer'+(n>1?'s':''):'')+(n&&rv.foto&&!rv.fotoOk?' and ':'')+(rv.foto&&!rv.fotoOk?'take a new photo':''),v:{tipo:'corr',id:p.id}}); }
+  (p.qinf||[]).forEach(function(q,i){ if(!q.resp) a.push({t:'The doctor sent you a question. You can answer once.',v:{tipo:'qinf',id:p.id,i:i}}); });
+  if(/^bi_(aguarda|agendada)$/.test(p.cat)&&comunicado(p,'bio')){ p.bio=p.bio||{};
+    if(!(p.bio.prep&&p.bio.prep.conf)) a.push({t:'Biopsy: read how to prepare and confirm you will come',v:{tipo:'prep',id:p.id}});
+    else if(!p.bio.termo) a.push({t:'Biopsy: read and sign the consent form',v:{tipo:'termo',id:p.id}}); }
+  (p.exPed||[]).forEach(function(x,i){ if(x.est==='pedido') a.push({t:'The nursing team asked for an exam: '+x.nome+'. Send the result here when you have it.',v:{tipo:'exame',id:p.id,i:i}}); });
+  return a;
+}
+function letra(p){ return fichaLetra(p,P); }
+
+function tela(){
+  if(PES==null){ var me=meu(); if(me){ if(me.pes==null){ me.pes=900+Math.floor(Math.random()*90); R.PES=R.PES||{}; R.PES[me.pes]={corr:{},hist:me.dt,cad:{n:me.nome||'You',i:me.idade||'',tel:me.tel||'',end:'',posto:'Your health post',mun:'',wa:true,cel:true}}; redeSalva(R); try{ localStorage.setItem('dop_pac_cad',JSON.stringify(me)); }catch(e){} } PES=me.pes; } }
+  if(PES==null){ return escolher(); }
+  var L=fichas(), cad=pesCad(R,PES).cad;
+  document.getElementById('sub').textContent=cad.posto||'My panel';
+  if(VISTA) return vista(VISTA);
+  var h='<h1>Hello, '+esc(String(cad.n||'').split(' ')[0])+'!</h1>';
+  h+='<div class="banner"><span class="tag">Example · each service decides this message</span><div>Look at your skin once a month, in good light. If a spot changes, bleeds or does not heal, tell your health post.</div></div>';
+  var todas=[]; L.forEach(function(p){ acoes(p).forEach(function(a){ a.p=p; todas.push(a); }); });
+  if(todas.length){ h+='<h2>For you to do</h2>'; todas.forEach(function(a,k){ h+='<div class="cx acao"><div class="rot">Record '+letra(a.p)+' · '+esc(tituloPac(a.p))+'</div><div>'+esc(a.t)+'</div><button class="bt" onclick=\'ir('+JSON.stringify(a.v)+')\'>Open</button></div>'; }); }
+  var dias=[]; L.forEach(function(p){ if(p.sessao&&/^bi_/.test(p.cat)&&comunicado(p,'bio')&&!p.recusa) dias.push({p:p,t:'Biopsy · '+p.sessao}); if(p.cat==='fu_presencial') dias.push({p:p,t:'Appointment at the health post · the nursing team will tell you the day'}); if(p.cat==='fu_tempo') dias.push({p:p,t:'New photo of this lesion · '+(p.it||'later on')}); });
+  if(dias.length){ h+='<h2>Dates</h2>'; dias.forEach(function(d){ h+='<div class="cx"><b>'+esc(d.t)+'</b><div class="sub">Record '+letra(d.p)+' · '+esc(tituloPac(d.p))+'</div></div>'; }); }
+  if(L.length){ h+='<h2>My complaints</h2>'; L.forEach(function(p){ h+='<div class="cx ficha"><h3><span class="letra">'+letra(p)+'</span>'+esc(tituloPac(p))+'</h3><div class="st">'+esc(pacStatus(p))+'</div><button class="lk" onclick=\'ir({tipo:"ficha",id:'+p.id+'})\'>See everything in this record ›</button></div>'; }); }
+  var ex=[]; L.forEach(function(p){ (p.exPed||[]).forEach(function(x){ if(x.est!=='pedido') ex.push({p:p,x:x}); }); });
+  if(ex.length){ h+='<h2>My exams</h2>'; ex.forEach(function(e){ h+='<div class="cx"><b>'+esc(e.x.nome)+'</b> · '+(e.x.est==='enviado'?'sent, the nursing team is checking':'checked by the nursing team')+'<div class="sub">Record '+letra(e.p)+' · asked on '+esc(e.x.dt)+'</div></div>'; }); }
+  h+='<button class="bt" onclick="novaQueixa()">+ New complaint</button><p class="it">A new spot, mole, lump or sore is a new record: it has its own authorisation, questions and photo. Your registration is not asked again'+(cad?'; your history only after one month':'')+'.</p>';
+  h+='<button class="bt claro" onclick=\'ir({tipo:"cad"})\'>Change my registration</button>';
+  h+='<p class="it" style="margin-top:22px">Everything you send goes to the nursing team of your health post. Who assesses your skin is always the doctor, through the nursing team. The app gives no diagnosis.</p>';
+  if(qs.get('pes')==null&&meu()) h+='<p class="it">Demonstration: <button class="lk" onclick="try{localStorage.removeItem(\'dop_pac_cad\')}catch(e){};location.href=\'../?inicio=1\'">start again as a new person</button> · <button class="lk" onclick="try{localStorage.removeItem(\'dop_pac_cad\')}catch(e){};PES=null;tela()">see the example people</button></p>';
+  if(qs.get('pes')!=null) h+='<p class="it">Demonstration: you are seeing the panel as this patient sees it. <button class="lk" onclick="PES=null;history.replaceState(null,\'\',location.pathname);tela()">Choose another example</button></p>';
+  m.innerHTML=h;
+}
+function escolher(){
+  var vis={}, h='<h1>My panel</h1><p>In the real app, the panel opens for the person who registered on this phone. In this demonstration, choose an example person to see the panel as they see it.</p><div class="pessoas">';
+  P.forEach(function(p){ if(vis[p.pes]) return; vis[p.pes]=1; var n=fichasDe(p,P).length; h+='<button onclick="PES='+p.pes+';tela()"><b>'+esc(p.n)+'</b> · '+n+' record'+(n>1?'s':'')+'</button>'; });
+  h+='</div><p class="it">Suggestions: Clara V. (two records, one correction pending), Raul D. (a sensitive step not yet told), Sônia T. (biopsy preparation and consent), Antônio R. (one record with the authorisation withdrawn), Maria S. (a question from the doctor).</p>';
+  m.innerHTML=h;
+}
+function novaQueixa(){ var cad=pesCad(R,PES); location.href='../en/?nova=1&pes='+PES+'&hist='+encodeURIComponent(cad.hist||''); }
+function topoVolta(){ return '<p class="voltar"><button class="lk" onclick="ir(null)">‹ My panel</button></p>'; }
+
+function vista(v){
+  var p=v.id!=null?F(v.id):null, h=topoVolta();
+  if(v.tipo==='ficha'){
+    h+='<h1><span class="letra" style="display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--verde);color:#fff;font-size:15px;margin-right:6px">'+letra(p)+'</span>'+esc(tituloPac(p))+'</h1><div class="st">'+esc(pacStatus(p))+'</div>';
+    acoes(p).forEach(function(a){ h+='<div class="cx acao"><div>'+esc(a.t)+'</div><button class="bt" onclick=\'ir('+JSON.stringify(a.v)+')\'>Open</button></div>'; });
+    h+='<h2>What happened</h2><ul class="lt">'+pacLinha(p).map(function(e){ return '<li><b>'+esc(e.dt||'')+'</b>'+esc(e.t)+'</li>'; }).join('')+'</ul>';
+    var msE=(p.m||[]).filter(function(x){return x.de==='enf'&&x.para==='pac';}); if(msE.length) h+='<h2>From the nursing team</h2>'+msE.map(function(x){ return '<div class="nota-enf"><b>'+esc(x.dt)+'</b>'+esc(x.t)+'</div>'; }).join('');
+    if(p.aut&&p.aut.est!=='ret') h+='<h2>Write to the nursing team</h2><textarea id="msg" rows="2" placeholder="Your message about this record"></textarea><button class="bt claro" onclick="manda('+p.id+')">Send to the nursing team</button>';
+    h+='<h2>My authorisation for this record</h2><div class="cx">'+(p.aut&&p.aut.est==='ret'?'You withdrew it on '+esc(p.aut.ret)+'. This record left the queues; your other records continue.':'Given on '+esc(p.aut&&p.aut.dt)+' for the photos and answers of this lesion.<br><button class="lk" onclick="alert(\'Demonstration: here the person sees the data kept in this record and can ask the nursing team to correct something.\')">See my data / ask for a correction</button><br><button class="lk" onclick="retira('+p.id+')">Withdraw the authorisation for this record</button>')+'</div>';
+    m.innerHTML=h; return;
+  }
+  if(v.tipo==='corr') return corr(p,h);
+  if(v.tipo==='qinf'){ var q=p.qinf[v.i];
+    h+='<h1>A question from the doctor</h1><div class="nota-enf"><b>The doctor wrote ('+esc(q.dt)+')</b>'+esc(q.t)+'</div>'+(q.resp?'<p>You answered on '+esc(q.rdt)+': '+esc(q.resp)+'</p>':'<textarea id="qr" rows="3" placeholder="Your answer"></textarea><p class="it">You can answer this message once. For anything else, write to the nursing team.</p><button class="bt" onclick="respQ('+p.id+','+v.i+')">Send my answer</button>');
+    m.innerHTML=h; return; }
+  if(v.tipo==='prep'){
+    h+='<h1>Preparing for the biopsy</h1><div class="banner"><span class="tag">Example · the text is the service’s and the doctor’s</span><ul style="margin:6px 0 0;padding-left:18px"><li>If you take aspirin or another blood thinner, follow what the nursing team told you. Do not stop on your own.</li><li>Eat normally. Bring an ID, your SUS card and a companion.</li><li>Day: '+esc(p.sessao||'the nursing team will confirm')+'.</li></ul></div>'+
+      '<label class="ck"><input type="checkbox" id="pl" onchange="document.getElementById(\'pc\').disabled=!this.checked"> I read how to prepare</label><button class="bt" id="pc" disabled onclick="confPrep('+p.id+')">I confirm I will come</button><p class="it">If you cannot come, write to the nursing team. Without a mobile phone, this is confirmed at the health post.</p>';
+    m.innerHTML=h; return; }
+  if(v.tipo==='termo'){
+    h+='<h1>Consent form for the biopsy</h1><div class="cx" style="max-height:220px;overflow:auto;font-size:14px"><span class="tag" style="font-size:11px;font-weight:700;color:var(--verde)">EXAMPLE TEXT</span><p>I was told that a small piece of the lesion will be removed for examination, under local anaesthesia, at the health post. I was told about the possible effects (pain, bleeding, a small scar) and that I can ask questions and change my mind before the procedure.</p></div>'+
+      '<label class="ck"><input type="checkbox" id="tl" onchange="confT()"> I read the form and I consent</label><p class="it" style="margin:0">Sign with your finger:</p><canvas class="ass" id="cv" width="800" height="280"></canvas><button class="lk" onclick="limpaAss()">Clear</button>'+
+      '<button class="bt" id="tb" disabled onclick="assina('+p.id+')">Sign</button><p class="it">Digital signature or paper, as the law and the service decide. Signing does not replace your conversation with the team. Without a mobile phone, you sign at the health post.</p>';
+    m.innerHTML=h; assIni(); return; }
+  if(v.tipo==='exame'){ var x=p.exPed[v.i];
+    h+='<h1>'+esc(x.nome)+'</h1><p>The nursing team asked for this exam on '+esc(x.dt)+'. When you have the result, send a photo or the file here. It goes to the nursing team, who checks it and passes it on.</p><input type="file" accept="image/*,application/pdf" onchange="pegaFoto(this)">'+(FOTO&&/^data:image/.test(FOTO)?'<img class="prev" src="'+FOTO+'" alt="Your exam">':'')+'<button class="bt" '+(FOTO?'':'disabled')+' onclick="enviaEx('+p.id+','+v.i+')">Send to the nursing team</button>';
+    m.innerHTML=h; return; }
+  if(v.tipo==='cad'){ var c=pesCad(R,PES).cad;
+    h+='<h1>My registration</h1><p class="it">It is the same for all your records: changing it here changes it in every one.</p><label>Phone<input type="tel" id="c_tel" value="'+esc(c.tel)+'"></label><label>Address<input type="text" id="c_end" value="'+esc(c.end)+'"></label><label>Health post<input type="text" id="c_posto" value="'+esc(c.posto)+'"></label><label class="ck"><input type="checkbox" id="c_wa" '+(c.wa?'checked':'')+'> This number receives WhatsApp</label><label class="ck"><input type="checkbox" id="c_cel" '+(c.cel!==false?'checked':'')+'> I use a mobile phone myself</label><button class="bt" onclick="salvaCad()">Save</button>';
+    m.innerHTML=h; return; }
+  m.innerHTML=h;
+}
+/* the correction tab: only the points the nursing team asked for */
+function corr(p,h){
+  var rv=p.rev;
+  if(!rv||(rv.estado!=='aguarda'&&rv.estado!=='reaberto')){ m.innerHTML=h+'<h1>Nothing to correct</h1><p>'+(rv&&rv.estado==='respondido'?'You sent your answers on '+esc(rv.resp)+'. The nursing team is looking at them.':'There is nothing pending in this record.')+'</p>'; return; }
+  h+='<h1>For you to correct</h1><p>Record '+letra(p)+' · <b>'+esc(tituloPac(p))+'</b>. Changing these answers changes only this record'+(rv.itens.some(function(it){return it.sec==='pes';})?', except your history, which is the same in all your records':'')+'.</p>';
+  if(rv.obs) h+='<div class="nota-enf"><b>From the nursing team</b>'+esc(rv.obs)+'</div>';
+  rv.itens.forEach(function(it,i){ if(it.ok===true) return; var ops=OPC[it.op];
+    h+='<div class="cx"><h3>'+esc(it.q)+'</h3><div class="it">Your answer now: '+esc(it.antes)+'</div>'+(it.obs?'<div class="obs">'+esc(it.obs)+'</div>':'')+(it.ok===false?'<div class="obs nao"><b>Still not resolved.</b> '+esc(it.obs2||'')+'</div>':'')+
+      (ops?ops.map(function(o,j){ return '<button type="button" class="op'+(RESP[i]===o?' on':'')+'" onclick="esc1('+p.id+','+i+','+j+')">'+esc(o)+'</button>'; }).join(''):'<textarea rows="2" oninput="RESP['+i+']=this.value.trim();confere('+p.id+')" placeholder="Write your answer">'+esc(RESP[i]||'')+'</textarea>')+'</div>'; });
+  if(rv.foto&&!rv.fotoOk) h+='<div class="cx"><h3>A new photo of this lesion</h3>'+(rv.foto.obs?'<div class="obs">'+esc(rv.foto.obs)+'</div>':'')+(rv.fotoNaoObs?'<div class="obs nao"><b>Still not resolved.</b> '+esc(rv.fotoNaoObs)+'</div>':'')+'<p class="it">Stick the yellow dot beside the lesion, without touching it, and take the photo without zoom.</p><input type="file" accept="image/*" capture="environment" onchange="pegaFoto(this,'+p.id+')">'+(FOTO?'<img class="prev" src="'+FOTO+'" alt="Your new photo">':'')+'</div>';
+  h+='<button class="bt" id="env" disabled onclick="enviaCorr('+p.id+')">Send to the nursing team</button><p class="it">Your old answers are kept, so the team can see what changed. The nursing team will tell you if everything is resolved.</p>';
+  m.innerHTML=h; confere(p.id);
+}
+function esc1(id,i,j){ RESP[i]=OPC[F(id).rev.itens[i].op][j]; corr(F(id),topoVolta()); }
+function confere(id){ var rv=F(id).rev, ok=rv.itens.every(function(it,i){return it.ok===true||RESP[i];})&&(!rv.foto||rv.fotoOk||FOTO); var b=document.getElementById('env'); if(b) b.disabled=!ok; }
+function pegaFoto(inp,id){ var f=inp.files&&inp.files[0]; if(!f) return; var rd=new FileReader();
+  rd.onload=function(){ if(!/^image\//.test(f.type)){ FOTO=rd.result; tela(); return; } var im=new Image(); im.onload=function(){ var k=Math.min(1,800/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext('2d').drawImage(im,0,0,c.width,c.height); FOTO=c.toDataURL('image/jpeg',0.8); if(id!=null) corr(F(id),topoVolta()); else tela(); }; im.src=rd.result; }; rd.readAsDataURL(f); }
+function enviaCorr(id){
+  var p=F(id), rv=p.rev, d=hoje(), t0=termometros(p), mud=[];
+  rv.itens.forEach(function(it,i){ if(it.ok===true||!RESP[i]) return; var alvo=it.sec==='pes'?(pessoaDe(p).corr=pessoaDe(p).corr||{}):(p.corr=p.corr||{}); alvo[it.k]={a:RESP[i],antes:it.antes,quando:d}; mud.push({q:it.q,antes:it.antes,a:RESP[i]}); it.a=RESP[i]; it.ok=null; });
+  if(FOTO){ rv.fotoNova=FOTO; rv.fotoNaoObs=''; }
+  rv.estado='respondido'; rv.resp=d; rv.respostas=mud; rv.rodada=(rv.rodada||0)+1;
+  /* thermometers are recalculated for the team only; the patient never sees them */
+  var t1=termometros(p), nm={abc:'ABCDE',efg:'EFG',blk:'Reference-photo block',rf:'Risk factors'}, dif=[];
+  Object.keys(nm).forEach(function(k){ if(t0[k]!==t1[k]) dif.push(nm[k]+' '+(t0[k]==null?'—':t0[k])+' → '+(t1[k]==null?'—':t1[k])); });
+  rv.term=dif.length?dif.join('; ')+' ('+d+')':'';
+  var txt=mud.map(function(x){return x.q+': '+x.a+' (before: '+x.antes+')';}).join('; ');
+  p.m=p.m||[]; p.m.unshift(M('pac',p.n+' (patient)','I corrected '+mud.length+' answer'+(mud.length===1?'':'s')+(FOTO?' and sent a new photo':'')+'. '+txt,d,'aguarda','enf'));
+  p.h.push(d+' · '+fichaCod(p,P)+' · The patient corrected '+mud.length+' answer(s)'+(FOTO?' and sent a new photo':'')+' in the panel: '+txt);
+  if(rv.term) p.h.push(d+' · '+fichaCod(p,P)+' · Attention thermometers recalculated after the correction (team only): '+rv.term);
+  p.ev.push({dt:d,t:'You corrected '+mud.length+' answer'+(mud.length===1?'':'s')+(FOTO?' and sent a new photo':'')});
+  salva(); m.innerHTML=topoVolta()+'<h1>Thank you!</h1><p>Your corrections went to the nursing team, who will tell you if everything is resolved.</p><p class="it">Demonstration: open the nursing station to see them arrive, with “Ok” or “Not resolved” for each point.</p>';
+}
+function manda(id){ var t=(document.getElementById('msg').value||'').trim(); if(!t) return; var p=F(id), d=hoje(); p.m=p.m||[]; p.m.unshift(M('pac',p.n+' (patient)',t,d,'aguarda','enf')); p.ev.push({dt:d,t:'You wrote to the nursing team'}); salva(); alert('Sent to the nursing team.'); tela(); }
+function respQ(id,i){ var t=(document.getElementById('qr').value||'').trim(); if(!t) return; var p=F(id), q=p.qinf[i], d=hoje(); q.resp=t; q.rdt=d; salva(); ir({tipo:'ficha',id:id}); }
+function retira(id){ if(!confirm('Withdraw the authorisation for this record only? It leaves the queues and the nursing team will contact you. Your other records continue.')) return; var p=F(id), d=hoje(); p.aut={dt:p.aut&&p.aut.dt,est:'ret',ret:d}; p.h.push(d+' · '+fichaCod(p,P)+' · The patient withdrew the authorisation for this record in the panel'); p.m=p.m||[]; p.m.unshift(M('pac',p.n+' (patient)','I withdrew the authorisation for record '+letra(p)+'.',d,'aguarda','enf')); salva(); ir({tipo:'ficha',id:id}); }
+function confPrep(id){ var p=F(id), d=hoje(); p.bio=p.bio||{}; p.bio.prep={lido:true,conf:true,dt:d,onde:'panel'}; p.h.push(d+' · '+fichaCod(p,P)+' · Biopsy preparation read and attendance confirmed by the patient in the panel'); p.ev.push({dt:d,t:'You read the preparation and confirmed you will come'}); salva(); ir({tipo:'termo',id:id}); }
+var DESENHOU=false;
+function confT(){ var b=document.getElementById('tb'); if(b) b.disabled=!(document.getElementById('tl').checked&&DESENHOU); }
+function assIni(){ DESENHOU=false; var c=document.getElementById('cv'), x=c.getContext('2d'), on=false; x.lineWidth=5; x.lineCap='round'; x.strokeStyle='#1d211f';
+  function pt(e){ var r=c.getBoundingClientRect(); return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]; }
+  c.onpointerdown=function(e){ on=true; var q=pt(e); x.beginPath(); x.moveTo(q[0],q[1]); };
+  c.onpointermove=function(e){ if(!on) return; var q=pt(e); x.lineTo(q[0],q[1]); x.stroke(); DESENHOU=true; confT(); };
+  c.onpointerup=c.onpointerleave=function(){ on=false; }; }
+function limpaAss(){ var c=document.getElementById('cv'); c.getContext('2d').clearRect(0,0,c.width,c.height); DESENHOU=false; confT(); }
+function assina(id){ var p=F(id), d=hoje(); p.bio=p.bio||{}; p.bio.termo={lido:true,assin:document.getElementById('cv').toDataURL('image/png'),dt:d,onde:'panel'}; p.h.push(d+' · '+fichaCod(p,P)+' · Biopsy consent form read and signed by the patient in the panel'); p.ev.push({dt:d,t:'You signed the biopsy consent form'}); salva(); ir({tipo:'ficha',id:id}); }
+function enviaEx(id,i){ var p=F(id), x=p.exPed[i], d=hoje(); x.est='enviado'; x.arq=FOTO; x.adt=d; p.h.push(d+' · '+fichaCod(p,P)+' · The patient sent the result of '+x.nome+' in the panel (to check)'); p.ev.push({dt:d,t:'You sent the result of '+x.nome}); salva(); ir(null); }
+function salvaCad(){ var c=pesCad(R,PES).cad, v=function(k){return document.getElementById(k).value.trim();}; var antes=c.posto;
+  c.tel=v('c_tel'); c.end=v('c_end'); c.posto=v('c_posto'); c.wa=document.getElementById('c_wa').checked; c.cel=document.getElementById('c_cel').checked; c.falhou=false;
+  var d=hoje(); fichas().forEach(function(p){ p.h.push(d+' · The patient updated the registration in the panel (valid for all records)'+(antes!==c.posto?' · health post: '+antes+' → '+c.posto:'')); }); salva(); ir(null); }
+tela();
+</script>
+</body>
+</html>
