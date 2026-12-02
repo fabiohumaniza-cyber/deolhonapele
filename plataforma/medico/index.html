@@ -388,7 +388,7 @@ function envia(k){
   p.ck=p.ck.filter(function(x){ return !(x.t==='Treatment plan defined'&&x.e!=='ok'); });
   p.ck.forEach(function(x){ if(x.e==='ama'||x.e==='ver'){ if(/waiting for you|arrived|unchecked|your last patient|days$/.test(x.q)||k==='fim'){ x.e='ok'; x.q=hoje(); } } });
   if(k==='revisar'){ if(!v('f1')){ toast('Write what to review.'); return; } p.revPedido={dt:hoje(),med:'Dr. Marina Alves',t:v('f1')}; p.m.unshift(M('med','Dr. Marina Alves (you)','Please review with the patient: '+v('f1'),hoje(),'aguarda','enf')); p.h.push(hoje()+' · You asked the nursing team to review with the patient: '+v('f1')); PEDIDO=null; salva(); ficha(); tudo(); toast('Sent to the nursing team.'); return; }
-  if(k==='qinf'){ if(!v('f1')){ toast('Write the question.'); return; } p.qinf=p.qinf||[]; p.qinf.push({dt:hoje(),t:v('f1'),resp:null}); p.h.push(hoje()+' · You sent a simple question to the patient (only you and the patient see it)'); PEDIDO=null; salva(); ficha(); tudo(); toast('Sent to the patient’s panel.'); return; }
+  if(k==='qinf'){ if(!v('f1')){ toast('Write the question.'); return; } p.qinf=p.qinf||[]; p.qinf.push({dt:hoje(),t:v('f1'),resp:null}); p.hMed=p.hMed||[]; p.hMed.push(hoje()+' · You sent a simple question to the patient (only you and the patient see it)'); PEDIDO=null; salva(); ficha(); tudo(); toast('Sent to the patient’s panel.'); return; }
   if(k==='foto'){ txt='New photo: '+v('f1')+(document.getElementById('f2').checked?', with the ball':'')+'. For the patient, through the nursing team: '+v('f3'); cat='mp_enviados'; passo='New photo of the same lesion'; p.it='New photo asked'; }
   if(k==='dermo'){ txt='Dermoscopy: '+v('f1'); cat='mp_enviados'; passo='Dermoscopy taken'; p.it='Dermoscopy asked'; }
   if(k==='exames'){ var e=[].map.call(document.querySelectorAll('.form input[type=checkbox]:checked'),function(c){return c.value;}); if(!e.length&&!v('f1')){ toast('Choose the exams.'); return; } txt='Exams (the nursing team asks the patient): '+e.join(', ')+(v('f1')?' · '+v('f1'):''); p.exPed=p.exPed||[]; e.forEach(function(n){ p.exPed.push({nome:n,por:'med',med:'Dr. Marina Alves',dt:hoje(),est:'aguardaEnf'}); }); cat='mp_enviados'; passo='Complementary exams in'; p.it='Exams asked: '+e.join(', '); }
@@ -419,7 +419,7 @@ function ficha(){
   if(p.cat!=='fechados'){
     c+='<div class="h3">Requests</div><div class="ped">'+PED.map(function(x){ return '<button class="'+(PEDIDO===x[0]?'on':'')+'" onclick="PEDIDO=\''+x[0]+'\';ficha()">'+x[1]+'</button>'; }).join('')+'</div>'+(PEDIDO?formPed(PEDIDO):'');
   }
-  c+='<div class="h3">History</div><ul class="hist">'+p.h.slice().reverse().map(function(x){ var i=x.indexOf(' · '); return '<li><span>'+esc(x.slice(0,i))+'</span>'+esc(x.slice(i+3))+'</li>'; }).join('')+'</ul>';
+  c+='<div class="h3">History</div><ul class="hist">'+p.h.concat(p.hMed||[]).reverse().map(function(x){ var i=x.indexOf(' · '); return '<li><span>'+esc(x.slice(0,i))+'</span>'+esc(x.slice(i+3))+'</li>'; }).join('')+'</ul>';
   document.getElementById('ficC').innerHTML=c;
 }
 var EW=640, EH=440, ESEL=null;
