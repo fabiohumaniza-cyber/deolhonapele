@@ -76,8 +76,10 @@ footer{border-top:1px solid var(--li);margin-top:44px;padding:22px 0 40px;font-s
 .livro .lv-n{font-size:13px;color:var(--tinta2);text-align:right;margin:4px 0 0}
 .livro table{font-size:14px}.livro th,.livro td{border-bottom:1px solid #cdb98f}.livro th{color:var(--tinta2)}
 .livro .lv-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
-.livro .lv-nav button{font:inherit;font-size:15px;background:var(--cx);color:var(--fg);border:1px solid var(--li);border-radius:999px;padding:7px 14px;cursor:pointer;min-width:44px}
-.livro .lv-nav button:disabled{opacity:.4;cursor:default}
+.livro .lv-nav button{font:inherit;font-size:26px;line-height:1;font-weight:700;background:#8a6a2f;color:#fff;border:1px solid #6f5423;border-radius:999px;width:48px;height:48px;padding:0 0 3px;cursor:pointer;box-shadow:0 2px 6px rgba(80,55,15,.35);transition:background .15s,transform .15s}
+.livro .lv-nav button:hover:not(:disabled){background:#6f5423;transform:scale(1.06)}
+.livro .lv-nav button:focus-visible{outline:3px solid #c9a55a;outline-offset:2px}
+.livro .lv-nav button:disabled{opacity:.35;cursor:default;box-shadow:none}
 .livro .lv-nav .c{font-size:13.5px;color:var(--mut)}
 .livro .lv-nav select{font:inherit;font-size:13.5px;max-width:52%;background:var(--cx);color:var(--fg);border:1px solid var(--li);border-radius:8px;padding:5px}
 .livro:not(.js) .lv-nav{display:none}
