@@ -279,6 +279,7 @@ details.antigas summary{cursor:pointer;font-size:13px;color:var(--verde);font-we
 .espera:before{content:'';width:14px;height:14px;border-radius:50%;border:3px solid var(--azul);border-top-color:transparent;animation:gira 1s linear infinite}
 @keyframes gira{to{transform:rotate(360deg)}}
 .credito{font-size:11.5px;color:var(--tinta3);margin-top:6px}
+.camv{position:relative;background:#111;border-radius:10px;overflow:hidden;min-height:220px;display:grid;place-items:center}.camv video{width:100%;max-height:52vh;display:block}.camv .espera{position:absolute;color:#fff;padding:12px;text-align:center}
 </style>
 </head>
 <body>
@@ -722,19 +723,35 @@ function salvaMarcas(){ var p=ATUAL; p.fotos[TMP.i].marcas=TMP.marcas; p.h.push(
 var CAPT=null;
 function qr(){ var s='', seed=7; for(var i=0;i<441;i++){ seed=(seed*9301+49297)%233280; var r=Math.floor(i/21), c=i%21, f=(r<7&&c<7)||(r<7&&c>13)||(r>13&&c<7); var on=f?((r%6===0||c%6===0||(r>13?((r-14)%6===0):false))||((r%7>=2&&r%7<=4)&&(c%7>=2&&c%7<=4))):seed/233280>0.55; s+='<i class="'+(on?'p':'')+'"></i>'; } return '<div class="qr" aria-label="QR code (example)">'+s+'</div>'; }
 function captura(tipo){ var p=ATUAL; CAPT={tipo:tipo,passo:1,fotos:[]}; MODO='circulo';
-  document.getElementById('capT').textContent=(tipo==='dermo'?'Dermoscopy':'Photo')+' with the post phone · '+p.n; document.getElementById('capS').textContent='The phone belongs to the Health Department; the photos go straight into this record';
+  document.getElementById('capT').textContent=(tipo==='dermo'?'Dermoscopy':'Photo')+' at the post · '+p.n; document.getElementById('capS').textContent='The camera belongs to the Health Department; the photos go straight into this record';
   passoCap(); document.getElementById('cap').showModal(); }
-function passoCap(){ var c=document.getElementById('capC'), t=CAPT.tipo, n=t==='dermo'?['1 · Connect the post phone','2 · Photos arrive','3 · Mark the lesion']:['1 · Connect the post phone','2 · Photo arrives','3 · Mark the lesion'];
+function passoCap(){ var c=document.getElementById('capC'), t=CAPT.tipo, n=t==='dermo'?['1 · Take the photos','2 · Check','3 · Mark the lesion']:['1 · Take the photo','2 · Check','3 · Mark the lesion'];
   var bar='<div class="passos3">'+n.map(function(x,i){return '<span class="'+(CAPT.passo===i+1?'on':(CAPT.passo>i+1?'ok':''))+'">'+x+'</span>';}).join('')+'</div>';
+  if(CAPT.passo===1&&!CAPT.sim){ camTela(c,bar); return; }
   if(CAPT.passo===1){ c.innerHTML=bar+'<div class="cel">'+qr()+'<div><p><b>Post phone · Example health post</b><br>Health Department device'+(t==='dermo'?', attached to the dermatoscope':'')+'.</p><p>Open the De Olho na Pele camera on the phone and read this code. '+(t==='dermo'?'First the photo of the ball alone (for the measure), then the lesion through the dermatoscope.':'Take the photo with the ball beside the lesion.')+'</p><p class="nota">Nothing stays in the phone’s gallery.</p><div class="espera" id="esp">Waiting for the post phone…</div></div></div><p class="nota">Demonstration: the phone is simulated; the photos arrive in a few seconds as example images.</p>';
     clearTimeout(CAPT.t); CAPT.t=setTimeout(function(){ if(!CAPT) return; CAPT.passo=2; CAPT.fotos=t==='dermo'?[{src:'',tipo:'Ball alone (12 mm)',bola:true},{src:IMG.d1,tipo:'Dermoscopy'}]:[{src:IMG.cel,tipo:'Photo at the post'}]; passoCap(); },2600); }
-  else if(CAPT.passo===2){ c.innerHTML=bar+'<p><b>'+(t==='dermo'?'Two photos arrived from the post phone:':'The photo arrived from the post phone:')+'</b></p><div class="galeria">'+CAPT.fotos.map(function(f){ return '<div class="gfoto" style="cursor:default"><div class="im" style="display:grid;place-items:center;background:'+(f.bola?'#E9E4D8':'#222')+'">'+(f.bola?'<svg viewBox="0 0 100 75" width="100%" height="100%"><circle cx="50" cy="37" r="14" fill="#fff" stroke="#999"/><text x="50" y="66" font-size="7" text-anchor="middle" fill="#555">ball alone · 12 mm</text></svg>':'<img src="'+f.src+'" alt="">')+'</div><span><b>'+f.tipo+'</b>'+hoje()+'</span></div>'; }).join('')+'</div><div class="resp"><button class="bt" onclick="CAPT.passo=3;passoCap()">Check and mark the lesion</button><button class="bt claro" onclick="CAPT.passo=1;passoCap()">Take again</button></div>'; }
+  else if(CAPT.passo===2){ c.innerHTML=bar+'<p><b>'+(t==='dermo'?'The two photos:':'The photo:')+'</b></p><div class="galeria">'+CAPT.fotos.map(function(f){ return '<div class="gfoto" style="cursor:default"><div class="im" style="display:grid;place-items:center;background:'+(f.bola?'#E9E4D8':'#222')+'">'+(f.bola?'<svg viewBox="0 0 100 75" width="100%" height="100%"><circle cx="50" cy="37" r="14" fill="#fff" stroke="#999"/><text x="50" y="66" font-size="7" text-anchor="middle" fill="#555">ball alone · 12 mm</text></svg>':'<img src="'+f.src+'" alt="">')+'</div><span><b>'+f.tipo+'</b>'+hoje()+'</span></div>'; }).join('')+'</div><div class="resp"><button class="bt" onclick="CAPT.passo=3;passoCap()">Check and mark the lesion</button><button class="bt claro" onclick="CAPT.passo=1;CAPT.fotos=[];CAPT.sim=0;passoCap()">Take again</button></div>'; }
   else { var f=CAPT.fotos[CAPT.fotos.length-1]; TMP={src:f.src,marcas:[]};
     c.innerHTML=bar+visorHtml(f.src,[])+'<div id="ferrBox">'+ferramentas()+'</div><div class="resp"><button class="bt" onclick="salvaCap()">Save in the record'+(ATUAL.cat==='mp_enviados'?' and return to '+esc(ATUAL.med):'')+'</button></div><p class="credito">'+CRED+'</p>'; }
 }
-function fechaCap(){ if(CAPT) clearTimeout(CAPT.t); CAPT=null; TMP=null; document.getElementById('cap').close(); }
+/* camera de quem esta vendo (04/12/2026): a foto e tirada aqui, com a camera deste computador ou do celular ligado nele; fica so neste navegador */
+var CAM=null;
+function camPara(){ if(CAM&&CAM.s){ CAM.s.getTracks().forEach(function(k){k.stop();}); } CAM=null; }
+function camTela(c,bar){ var t=CAPT.tipo, alvo=t==='dermo'?['the 12 mm ball alone (for the measure)','the lesion through the dermatoscope']:['the lesion with the ball beside it'], k=CAPT.fotos.length;
+  c.innerHTML=bar+'<p><b>Photo '+(k+1)+' of '+alvo.length+':</b> '+alvo[k]+'.</p><div class="camv"><video id="camV" autoplay playsinline muted></video><div class="espera" id="camE">Opening the camera… the browser may ask for permission.</div></div><div class="resp"><select id="camS" style="display:none" onchange="camLiga(this.value)"></select><button class="bt" id="camB" disabled onclick="camTira()">📸 Take the photo</button><button class="bt claro" onclick="camPara();CAPT.sim=1;CAPT.fotos=[];passoCap()">No camera here: use the example images</button></div><p class="nota">Demonstration: the camera is the one on the device you are using now (or a phone or dermatoscope connected to it). The photo stays only in this browser; nothing is sent.</p>';
+  camLiga(); }
+function camLiga(id){ var e=document.getElementById('camE'); if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ e.textContent='This browser cannot open a camera. Use the example images.'; return; }
+  if(CAM&&CAM.s) CAM.s.getTracks().forEach(function(k){k.stop();});
+  navigator.mediaDevices.getUserMedia({video:id?{deviceId:{exact:id}}:{facingMode:'environment'},audio:false}).then(function(st){ if(!CAPT){ st.getTracks().forEach(function(k){k.stop();}); return; } CAM={s:st}; var v=document.getElementById('camV'); if(!v) return; v.srcObject=st; e.style.display='none'; document.getElementById('camB').disabled=false;
+    navigator.mediaDevices.enumerateDevices().then(function(L){ L=L.filter(function(d){return d.kind==='videoinput';}); var sel=document.getElementById('camS'); if(!sel||L.length<2) return; var cur=st.getVideoTracks()[0].getSettings().deviceId; sel.innerHTML=L.map(function(d,i){return '<option value="'+d.deviceId+'"'+(d.deviceId===cur?' selected':'')+'>'+esc(d.label||('Camera '+(i+1)))+'</option>';}).join(''); sel.style.display=''; }).catch(function(){}); })
+  .catch(function(){ e.textContent='The camera did not open (no camera, or permission refused). Use the example images.'; }); }
+function camTira(){ var v=document.getElementById('camV'); if(!v||!v.videoWidth) return; var W=Math.min(900,v.videoWidth), H=Math.round(v.videoHeight*W/v.videoWidth), cv=document.createElement('canvas'); cv.width=W; cv.height=H; cv.getContext('2d').drawImage(v,0,0,W,H);
+  var src=cv.toDataURL('image/jpeg',0.72), t=CAPT.tipo, nomes=t==='dermo'?['Ball alone (12 mm)','Dermoscopy']:['Photo at the post'];
+  CAPT.fotos.push({src:src,tipo:nomes[CAPT.fotos.length],bola:false,cam:true});
+  if(CAPT.fotos.length<nomes.length){ passoCap(); return; } camPara(); CAPT.passo=2; passoCap(); }
+function fechaCap(){ camPara(); if(CAPT) clearTimeout(CAPT.t); CAPT=null; TMP=null; document.getElementById('cap').close(); }
 function salvaCap(){ var p=ATUAL, t=CAPT.tipo; fotosDe(p);
-  if(t==='dermo') p.fotos.push({src:'',tipo:'Ball alone (12 mm)',quando:hoje(),exame:'Photo of the ball alone, used for the measure.'});
+  if(t==='dermo') p.fotos.push({src:(CAPT.fotos[0]&&CAPT.fotos[0].cam)?CAPT.fotos[0].src:'',tipo:'Ball alone (12 mm)',quando:hoje(),exame:'Photo of the ball alone, used for the measure.'});
   p.fotos.push({src:TMP.src,tipo:t==='dermo'?'Dermoscopy at the post':'Photo at the post',quando:hoje(),marcas:TMP.marcas});
   var nome=t==='dermo'?'Dermoscopy taken':'Photo taken at the post', achou=false;
   p.ck.forEach(function(x){ if(x.t===nome||(t==='cel'&&/photo/i.test(x.t)&&x.e!=='ok')){ x.e='ok'; x.q=hoje(); achou=true; } }); if(!achou) p.ck.push({t:nome,e:'ok',q:hoje()});
