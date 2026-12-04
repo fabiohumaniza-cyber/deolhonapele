@@ -115,6 +115,7 @@ button{font:inherit;color:inherit}
 .msg .pac{flex:0 0 190px;font-size:12.5px;border-left:1px solid var(--linha);padding-left:10px}
 .msg .pac b{display:block;font-size:13.5px}
 .pesca-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cx.demo-pesca{margin-top:14px;background:#FFF8E6;border:1px dashed #C9A54A}.demo-pesca h3{margin:0 0 6px}.demo-pesca ol{margin:0;padding-left:20px;line-height:1.6}
 @media (max-width:900px){.pesca-g{grid-template-columns:1fr}}
 .cx{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:16px 18px}
 .cx.escuro{background:linear-gradient(160deg,#5E6E66,#7D8A83);color:#fff;border:0}
@@ -253,7 +254,7 @@ var MENU=[
 ];
 var NOMEX={mp_all:'All my patients',bi_prazo:'Legal deadline (60 days)',en_aguarda:'Waiting for the other service',cfg_tags:'Tags',cfg_prazos:'Deadlines and colours',cfg_passos:'Cycle steps'};
 function nomeCat(k){ return CAT[k]||NOMEX[k]||k; }
-var CHAVE=CHAVE_REDE, ME='Dr. Marina Alves', R, P, F={feito:false}, VISTA='visao', SUBK=null, MUN='', ABAMSG='aguarda', ATUAL=null, PEDIDO=null;
+var CHAVE=CHAVE_REDE, ME='Dr. Marina Alves', R, P, F={feito:false}, VISTA='pesca', SUBK=null, MUN='', ABAMSG='aguarda', ATUAL=null, PEDIDO=null;
 function carrega(){ R=redeCarrega(); P=R.P; F=R.F||F; R.F=F; }
 function salva(){ R.P=P; R.F=F; redeSalva(R); }
 function esc(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -339,7 +340,8 @@ function vMsgs(){
 }
 function vPesca(){
   return '<div class="pesca-g"><div class="cx"><h3>My last patient</h3><p><b>Aparecida R.</b> · lump, right collarbone · 57 years</p><p>'+(F.feito?'Assessment recorded. Fishing is open.':'Until you record the assessment and give the destination, fishing stays closed. No patient is left half done.')+'</p><button class="bt claro" onclick="abre(20)">Open the patient</button></div>'+
-   '<div class="cx escuro'+(F.feito?' livre':'')+'"><h3>Shall we fish?</h3><p><b style="font-size:30px">23</b> lesions waiting for a report now</p><p>Fishing is blind: by priority and waiting time. The next lesion opens in the contour tool, where you outline, report and make every request without leaving it.</p><a class="bt" id="btPesca" href="../ferramenta/?pescar=1" '+(F.feito?'':'aria-disabled="true" onclick="event.preventDefault();abre(20)"')+'>Fetch the next patient for report</a></div></div>';
+   '<div class="cx escuro'+(F.feito?' livre':'')+'"><h3>Shall we fish?</h3><p><b style="font-size:30px">23</b> lesions waiting for a report now</p><p>Fishing is blind: by priority and waiting time. The next lesion opens in the contour tool, where you outline, report and make every request without leaving it.</p><a class="bt" id="btPesca" href="../ferramenta/?pescar=1" '+(F.feito?'':'aria-disabled="true" onclick="event.preventDefault();abre(20)"')+'>Fetch the next patient for report</a></div></div>'+
+   (F.feito?'':'<div class="cx demo-pesca"><h3>Try it in this demo</h3><ol><li>In <b>My last patient</b>, click <b>Open the patient</b> (Aparecida R.).</li><li>Record the assessment and choose a destination.</li><li>Come back to <b>Fishing</b>: <b>Fetch the next patient for report</b> unlocks and opens the next lesion in the contour tool.</li></ol></div>');
 }
 function vEst(){
   var C=Object.keys(CAT).map(function(k){ return [CAT[k],daCat(k).length]; }), mx=Math.max.apply(null,C.map(function(c){return c[1];}))||1;
