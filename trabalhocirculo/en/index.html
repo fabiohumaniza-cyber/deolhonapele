@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Circle the lesion: task demonstration</title>
+<style>
+:root{--fundo:#f3f1ee;--papel:#fff;--tinta:#1f1b18;--tinta2:#5d554e;--linha:#d5cfc8;--acao:#1d4f5c;--acao-tinta:#fff;--aviso:#8a4a12;--aviso-fundo:#fbefd9}
+@media (prefers-color-scheme:dark){:root{--fundo:#171513;--papel:#211e1b;--tinta:#efe9e2;--tinta2:#b3a99e;--linha:#3b3631;--acao:#8fc4d1;--acao-tinta:#10262c;--aviso:#f0c48a;--aviso-fundo:#3a2a14;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--fundo);color:var(--tinta);font-family:Verdana,Arial,sans-serif;font-size:17px;line-height:1.5}
+.casca{max-width:560px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-right,0px)) 28px max(16px,env(safe-area-inset-left,0px))}
+.pilha{display:flex;flex-direction:column;gap:14px}
+h1{font-family:Georgia,serif;font-weight:normal;font-size:29px;line-height:1.15;margin:0}
+h2{font-family:Georgia,serif;font-weight:normal;font-size:22px;margin:0}
+p{margin:0}
+.menor{font-size:15px;color:var(--tinta2)}
+form{display:flex;flex-direction:column;gap:14px}
+label{display:flex;flex-direction:column;gap:4px;font-weight:bold;font-size:15px}
+label span{font-weight:normal;color:var(--tinta2)}
+input[type=text]{font:inherit;padding:11px 12px;border:1px solid var(--linha);border-radius:6px;background:var(--papel);color:var(--tinta);width:100%}
+.marca{flex-direction:row;align-items:flex-start;gap:10px;font-weight:normal;font-size:16px}
+.marca input{width:22px;height:22px;margin-top:2px;flex:none}
+button{font:inherit;font-weight:bold;border-radius:8px;padding:13px 16px;border:1px solid var(--linha);background:var(--papel);color:var(--tinta);cursor:pointer;min-height:48px}
+button.principal{background:var(--acao);color:var(--acao-tinta);border-color:var(--acao)}
+button:disabled{opacity:.45;cursor:default}
+button[aria-pressed="true"]{border-color:var(--acao);box-shadow:inset 0 0 0 2px var(--acao)}
+:focus-visible{outline:3px solid var(--acao);outline-offset:2px}
+.topo{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.conta{font-variant-numeric:tabular-nums;color:var(--tinta2);white-space:nowrap}
+.instr{font-family:Georgia,serif;font-size:20px;line-height:1.3}
+.palco{display:flex;justify-content:center;background:#000;border-radius:8px;overflow:hidden;min-height:120px}
+.quadro{position:relative;display:inline-block;line-height:0;touch-action:none;user-select:none;-webkit-user-select:none}
+.quadro img{display:block;max-width:100%;max-height:62vh;-webkit-user-drag:none;pointer-events:none}
+.quadro svg{position:absolute;inset:0;width:100%;height:100%}
+.linha-b{display:flex;gap:10px;flex-wrap:wrap}
+.linha-b button{flex:1 1 140px}
+.opc button{font-weight:normal;font-size:15px;min-height:44px;padding:9px 12px;color:var(--tinta2)}
+.erro{color:var(--aviso);font-size:15px}
+.exemplos{display:flex;gap:10px}
+.ex{flex:1 1 0;min-width:0;margin:0}
+.ex svg{display:block;width:100%;height:auto;border-radius:6px;border:3px solid var(--linha)}
+.ex.ok svg{border-color:#2e7d4f}
+.ex.nao svg{border-color:#b3402e}
+.ex figcaption{font-size:13px;line-height:1.35;margin-top:5px;color:var(--tinta2)}
+.ex figcaption b{display:block;color:var(--tinta)}
+.faixa{background:var(--aviso-fundo);color:var(--aviso);border-radius:6px;padding:10px 12px;font-size:15px}
+textarea{font:13px/1.4 monospace;width:100%;min-height:150px;padding:10px;border:1px solid var(--linha);border-radius:6px;background:var(--papel);color:var(--tinta)}
+details summary{cursor:pointer;color:var(--tinta2);font-size:15px}
+</style>
+</head>
+<body>
+<div class="casca">
+
+<section id="espera" class="pilha">
+  <h1>This page is not ready yet</h1>
+  <p>Thank you for opening it. The demonstration is not available yet.</p>
+  <p>Please come back later.</p>
+  <p class="menor">Fabio da Camara Oliveira Ferreira, RN, independent researcher.</p>
+</section>
+
+<section id="entrada" class="pilha" hidden>
+  <div class="faixa">Demonstration. This is the task used in the study, shown in English. Nothing you do here is saved.</div>
+  <h1>Mark where the lesion is</h1>
+  <p>You will see 10 skin photographs, one at a time. Each one comes with a ready-made circle: drag the circle until the crosshair sits in the middle of the lesion, then pull the white dot until the circle goes around the lesion, leaving a little skin in between. It takes about 5 minutes.</p>
+  <div class="exemplos">
+    <figure class="ex ok"><svg viewBox="0 0 120 90" role="img" aria-label="Right: crosshair in the middle, a little skin left around."><rect width="120" height="90" fill="#c99a78"/><path d="M52 33c6-5 16-3 19 5 3 8-3 16-12 17-9 1-16-6-15-13 1-4 4-7 8-9z" fill="#5a3320"/><circle cx="59" cy="44" r="30" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="3.5"/><circle cx="59" cy="44" r="30" fill="none" stroke="#fff" stroke-width="2"/><path d="M53 44h12M59 38v12" stroke="#000" stroke-opacity=".6" stroke-width="3.5" stroke-linecap="round"/><path d="M53 44h12M59 38v12" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg><figcaption><b>✓ Right.</b> Crosshair in the middle, a little skin left around.</figcaption></figure>
+    <figure class="ex nao"><svg viewBox="0 0 120 90" role="img" aria-label="Wrong: the circle cuts the lesion."><rect width="120" height="90" fill="#c99a78"/><path d="M52 33c6-5 16-3 19 5 3 8-3 16-12 17-9 1-16-6-15-13 1-4 4-7 8-9z" fill="#5a3320"/><circle cx="68" cy="40" r="13" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="3.5"/><circle cx="68" cy="40" r="13" fill="none" stroke="#fff" stroke-width="2"/><path d="M62 40h12M68 34v12" stroke="#000" stroke-opacity=".6" stroke-width="3.5" stroke-linecap="round"/><path d="M62 40h12M68 34v12" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg><figcaption><b>✗ Wrong.</b> The circle cuts the lesion.</figcaption></figure>
+    <figure class="ex nao"><svg viewBox="0 0 120 90" role="img" aria-label="Wrong: the circle is too large."><rect width="120" height="90" fill="#c99a78"/><path d="M52 33c6-5 16-3 19 5 3 8-3 16-12 17-9 1-16-6-15-13 1-4 4-7 8-9z" fill="#5a3320"/><circle cx="59" cy="44" r="58" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="3.5"/><circle cx="59" cy="44" r="58" fill="none" stroke="#fff" stroke-width="2"/><path d="M53 44h12M59 38v12" stroke="#000" stroke-opacity=".6" stroke-width="3.5" stroke-linecap="round"/><path d="M53 44h12M59 38v12" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg><figcaption><b>✗ Wrong.</b> The circle is too large.</figcaption></figure>
+  </div>
+  <p class="menor">Apart from that, there is no right answer to hit. What matters is where you, looking at the photograph, say the lesion is.</p>
+  <div id="retomar" class="pilha" hidden>
+    <p>You stopped halfway last time.</p>
+    <div class="linha-b"><button type="button" class="principal" id="btRetomar">Continue where I stopped</button><button type="button" id="btZerar">Start again</button></div>
+  </div>
+  <form id="ficha" novalidate>
+    <p class="menor">In the study, participants entered their full name and occupation here. The demonstration asks for nothing.</p>
+    <p class="erro" id="erroFicha" hidden></p>
+    <button class="principal" type="submit">Start</button>
+  </form>
+</section>
+
+<section id="tarefa" class="pilha" hidden>
+  <div class="topo"><p class="instr">Put the crosshair in the middle of the lesion.</p><p class="conta" id="conta"></p></div>
+  <div class="palco"><div class="quadro" id="quadro"><img id="foto" alt="Skin photograph with a lesion" draggable="false"><svg id="camada"></svg></div></div>
+  <div class="faixa" id="semFoto" hidden>The photograph did not load. Check your connection. <button type="button" id="btDeNovoFoto" style="margin-top:8px">Try again</button></div>
+  <p class="menor">The circle goes around the lesion, leaving a little skin between the circle and the lesion. Only the crosshair touches the lesion. Pull the white dot to make the circle larger or smaller.</p>
+  <button type="button" class="principal" id="btProx" disabled>All good. Next</button>
+  <p class="menor" style="margin-top:8px">Only if it applies (not required):</p>
+  <div class="linha-b opc">
+    <button type="button" id="btNaoVejo" aria-pressed="false">I see no lesion</button>
+    <button type="button" id="btMais" aria-pressed="false">There is more than one lesion</button>
+    <button type="button" id="btMeio">Put the circle back in the middle</button>
+  </div>
+  <p class="menor" id="credito"></p>
+</section>
+
+<section id="fim" class="pilha" hidden>
+  <h2 id="fimTitulo">Done</h2>
+  <p id="fimTexto"></p>
+  </section>
+
+</div>
+<script>
+(function(){
+  // ===== O QUE O OTSU PREENCHE =====
+  var CONFIG={
+    FORM_ACTION:"",   // https://docs.google.com/forms/d/e/XXXXXXXX/formResponse
+    FORM_CAMPO:"",    // entry.123456789  (a pergunta "dados", tipo parágrafo)
+    LISTA:"../lista.json",
+    PASTA:"../fotos/"
+  };
+  // ===== REGRA FIXA (vai no adendo) =====
+  var VERSAO="demo-en-v1", N_FIXAS=5, N_VAR=5, RAIO_INICIAL=0.16, CHAVE="trabalhocirculo-demo-en";
+
+  var NS="http://www.w3.org/2000/svg";
+  var $=function(id){return document.getElementById(id)};
+  function mostra(q){["espera","entrada","tarefa","fim"].forEach(function(s){$(s).hidden=(s!==q)});window.scrollTo(0,0)}
+  function el(tag,at){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);return e}
+  function embaralha(v){v=v.slice();for(var i=v.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=v[i];v[i]=v[j];v[j]=t}return v}
+  function salvaLocal(){try{localStorage.setItem(CHAVE,JSON.stringify(E))}catch(e){}}
+  function leLocal(){try{var s=localStorage.getItem(CHAVE);return s?JSON.parse(s):null}catch(e){return null}}
+  function limpaLocal(){try{localStorage.removeItem(CHAVE)}catch(e){}}
+
+  var LISTA=null,E=null,circ=null,mexeu=false,tent=0,naoVejo=false,mais=false,modo=null,dx=0,dy=0,t0=0,pronta=false;
+
+  // só abre a tarefa se o formulário e a lista de fotos estiverem no lugar; senão fica a página de espera
+  
+  fetch(CONFIG.LISTA,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+    if(!j||!Array.isArray(j.fixas)||!Array.isArray(j.variadas)||j.fixas.length!==N_FIXAS||j.variadas.length<N_VAR)throw 0;
+    LISTA=j;$("credito").textContent=j.credito||"";abreEntrada();
+  }).catch(function(){});
+
+  function abreEntrada(){
+    var a=leLocal();
+    if(a&&a.versao===VERSAO&&a.lista===LISTA.versao&&a.recs&&a.recs.length>0&&a.recs.length<a.ordem.length){
+      $("retomar").hidden=false;$("ficha").hidden=true;
+      $("btRetomar").onclick=function(){E=a;mostra("tarefa");abreFoto()};
+      $("btZerar").onclick=function(){limpaLocal();$("retomar").hidden=true;$("ficha").hidden=false};
+    }
+    mostra("entrada");
+  }
+
+  $("ficha").addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var fuso="";try{fuso=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+    var ordem=embaralha(LISTA.fixas.concat(embaralha(LISTA.variadas).slice(0,N_VAR)));
+    E={versao:VERSAO,lista:LISTA.versao||"",sessao:Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8),
+       inicio:new Date().toISOString(),fuso:fuso,
+       
+       aparelho:{tela:screen.width+"x"+screen.height,janela:innerWidth+"x"+innerHeight,toque:(window.matchMedia&&matchMedia("(pointer:coarse)").matches)?"sim":"nao"},
+       circulo_inicial:{cx:0.5,cy:0.5,r:RAIO_INICIAL},ordem:ordem,recs:[]};
+    salvaLocal();mostra("tarefa");abreFoto();
+  });
+
+  // ----- a foto e o círculo -----
+  var quadro=$("quadro"),foto=$("foto"),camada=$("camada");
+  function caixa(){return quadro.getBoundingClientRect()}
+  function novoCirc(){circ={nx:0.5,ny:0.5,nr:RAIO_INICIAL};mexeu=false}
+  function alca(b){var k=Math.SQRT1_2,r=circ.nr*b.width;return{x:circ.nx*b.width+r*k,y:circ.ny*b.height+r*k}}
+  function pinta(){
+    while(camada.firstChild)camada.removeChild(camada.firstChild);
+    if(!pronta||!circ||naoVejo)return;
+    var b=caixa();camada.setAttribute("viewBox","0 0 "+b.width+" "+b.height);
+    var cx=circ.nx*b.width,cy=circ.ny*b.height,r=circ.nr*b.width,a=alca(b);
+    camada.appendChild(el("circle",{cx:cx,cy:cy,r:r,fill:"none",stroke:"#000","stroke-width":7,"stroke-opacity":"0.55"}));
+    camada.appendChild(el("circle",{cx:cx,cy:cy,r:r,fill:"none",stroke:"#fff","stroke-width":3.5}));
+    [[7,"#000","0.6"],[3,"#fff","1"]].forEach(function(m){
+      camada.appendChild(el("path",{d:"M"+(cx-15)+" "+cy+"h30M"+cx+" "+(cy-15)+"v30",stroke:m[1],"stroke-width":m[0],"stroke-opacity":m[2],"stroke-linecap":"round",fill:"none"}));
+    });
+    camada.appendChild(el("circle",{cx:a.x,cy:a.y,r:13,fill:"#fff",stroke:"#000","stroke-width":2.5}));
+  }
+  function botoes(){
+    $("btProx").disabled=!pronta||!(mexeu||naoVejo);
+    $("btNaoVejo").setAttribute("aria-pressed",naoVejo?"true":"false");
+    $("btMais").setAttribute("aria-pressed",mais?"true":"false");
+    $("btMeio").disabled=!mexeu;
+  }
+  function abreFoto(){
+    var i=E.recs.length;
+    if(i>=E.ordem.length){termina();return}
+    pronta=false;novoCirc();tent=0;naoVejo=false;mais=false;pinta();botoes();
+    $("semFoto").hidden=true;
+    $("conta").textContent=(i+1)+" of "+E.ordem.length;
+    $("btProx").textContent=(i+1===E.ordem.length)?"All good. Finish":"All good. Next";
+    foto.onload=function(){pronta=true;pinta();botoes();t0=performance.now();
+      if(i+1<E.ordem.length){var p=new Image();p.src=CONFIG.PASTA+E.ordem[i+1]}};
+    foto.onerror=function(){$("semFoto").hidden=false};
+    foto.src=CONFIG.PASTA+E.ordem[i];
+  }
+  $("btDeNovoFoto").addEventListener("click",function(){$("semFoto").hidden=true;foto.src=CONFIG.PASTA+E.ordem[E.recs.length]+"?t="+Date.now()});
+  function ponto(ev){var b=caixa();return{px:ev.clientX-b.left,py:ev.clientY-b.top,b:b}}
+  function prende(v,a,b){return Math.max(a,Math.min(b,v))}
+  quadro.addEventListener("pointerdown",function(ev){
+    ev.preventDefault();if(!pronta||naoVejo||!circ)return;
+    try{quadro.setPointerCapture(ev.pointerId)}catch(e){}
+    var p=ponto(ev),a=alca(p.b),cx=circ.nx*p.b.width,cy=circ.ny*p.b.height;
+    tent++;mexeu=true;
+    if(Math.hypot(p.px-a.x,p.py-a.y)<=30){modo="tam"}
+    else{modo="move";
+      if(Math.hypot(p.px-cx,p.py-cy)<=circ.nr*p.b.width+14){dx=p.px-cx;dy=p.py-cy}
+      else{dx=0;dy=0;circ.nx=prende(p.px/p.b.width,0,1);circ.ny=prende(p.py/p.b.height,0,1)}
+    }
+    pinta();botoes();
+  });
+  quadro.addEventListener("pointermove",function(ev){
+    if(!modo||!circ)return;var p=ponto(ev);
+    if(modo==="move"){circ.nx=prende((p.px-dx)/p.b.width,0,1);circ.ny=prende((p.py-dy)/p.b.height,0,1)}
+    else{var r=Math.hypot(p.px-circ.nx*p.b.width,p.py-circ.ny*p.b.height);circ.nr=prende(r/p.b.width,0.02,0.9)}
+    pinta();
+  });
+  function solta(){modo=null}
+  quadro.addEventListener("pointerup",solta);quadro.addEventListener("pointercancel",solta);
+  window.addEventListener("resize",pinta);
+
+  $("btMeio").addEventListener("click",function(){novoCirc();pinta();botoes()});
+  $("btNaoVejo").addEventListener("click",function(){naoVejo=!naoVejo;pinta();botoes()});
+  $("btMais").addEventListener("click",function(){mais=!mais;botoes()});
+  $("btProx").addEventListener("click",function(){
+    var b=caixa();
+    var rec={img:E.ordem[E.recs.length],ms:Math.round(performance.now()-t0),toques:tent,nao_vejo:naoVejo,mais_de_uma:mais,
+             foto_px:foto.naturalWidth+"x"+foto.naturalHeight,na_tela:Math.round(b.width)+"x"+Math.round(b.height)};
+    // cx e r em fração da largura da foto; cy em fração da altura
+    if(!naoVejo){rec.cx=+circ.nx.toFixed(4);rec.cy=+circ.ny.toFixed(4);rec.r=+circ.nr.toFixed(4)}
+    E.recs.push(rec);salvaLocal();
+    abreFoto();
+  });
+
+  // ----- salvar sozinho -----
+  function pacote(final){
+    var soma=0;E.recs.forEach(function(r){soma+=r.ms});
+    var p=JSON.parse(JSON.stringify(E));p.completo=!!final;p.feitas=E.recs.length;p.tempo_total_s=Math.round(soma/1000);p.enviado=new Date().toISOString();
+    return p;
+  }
+  function envia(final){
+    var corpo=new URLSearchParams();corpo.append(CONFIG.FORM_CAMPO,JSON.stringify(pacote(final)));
+    return fetch(CONFIG.FORM_ACTION,{method:"POST",mode:"no-cors",body:corpo}).then(function(){return true},function(){return false});
+  }
+  function termina(){
+    var soma=0,cortes=0;E.recs.forEach(function(r){soma+=r.ms});
+    var seg=Math.round(soma/1000),min=Math.floor(seg/60);
+    $("fimTitulo").textContent="Done. Thank you for trying it.";
+    $("fimTexto").textContent="You marked "+E.recs.length+" photographs in "+(min?min+" min ":"")+(seg%60)+" s. Nothing was saved: this page only demonstrates the task.";
+    limpaLocal();mostra("fim");
+  }
+})();
+</script>
+</body>
+</html>
